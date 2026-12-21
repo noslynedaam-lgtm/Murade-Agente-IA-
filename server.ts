@@ -15,6 +15,7 @@ import { agendarConferidor } from './src/server/consultor/conferidor';
 import { criarArmazem } from './src/server/consultor/registro';
 import { registrarRotasConsultor, registrarRotasDonoConsultor } from './src/server/consultor/rotas';
 import { criarConsultor } from './src/server/consultor/servico';
+import { instrucaoComALei, trechosDaLegislacao } from './src/server/legislacaoGuardada';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -161,7 +162,7 @@ app.post('/api/chat', async (req, res) => {
     const message = pedido.mensagem;
 
     const { instruction: instrucaoBase, matchedDocs } = buildSystemInstruction(message, category);
-    const dynamicInstruction = instrucaoBase + REGRA_PEDIDO_LONGO;
+    const dynamicInstruction = instrucaoBase + REGRA_PEDIDO_LONGO + (ai ? instrucaoComALei(await trechosDaLegislacao(message)) : ''); // 57 i: texto oficial guardado
 
     // If Gemini API is available, invoke it
     if (ai) {
