@@ -1,6 +1,6 @@
 # ICMS - Regras Fundamentais, DIFAL e Substituição Tributária
 
-> **Status de conferência (21/10/2026):** conferido o que está na seção 0 abaixo (LC 87/1996 no Planalto e alíquotas interestaduais no portal DIFAL das SEFAZ). **Também conferida em 21/10/2026:** a LC 190/2022 (seção 0-A). **Não foram reconferidos:** o restante deste documento (EC 87/2015, fórmulas de DIFAL, MVA e base dupla) nem a alíquota interna de Goiás. Diante de dúvida, o agente deve dizer "preciso confirmar" e indicar a fonte oficial.
+> **Status de conferência (21/10/2026):** conferido o que está na seção 0 abaixo (LC 87/1996 no Planalto e alíquotas interestaduais no portal DIFAL das SEFAZ). **Também conferida em 21/10/2026:** a LC 190/2022 (seção 0-A). **Não foram reconferidos:** o restante deste documento (EC 87/2015, fórmulas de DIFAL, MVA e base dupla). A alíquota interna de Goiás (19%) está no documento "icms-goias". Diante de dúvida, o agente deve dizer "preciso confirmar" e indicar a fonte oficial.
 
 > **Legislação Base:** Lei Complementar nº 87/1996 (Lei Kandir), Emenda Constitucional nº 87/2015, Lei Complementar nº 190/2022 e Convênios ICMS / CONFAZ.
 
@@ -24,7 +24,7 @@
 - **4%:** operações interestaduais com bens e mercadorias importados (ou com conteúdo importado superior a 40%).
 - **7%:** saídas das regiões Sul e Sudeste (exceto Espírito Santo) para Centro-Oeste, Norte, Nordeste e Espírito Santo.
 - **12%:** saídas do Centro-Oeste, Norte, Nordeste e Espírito Santo para os demais estados, e entre Sul e Sudeste (exceto ES). Goiás está no Centro-Oeste, então suas saídas interestaduais são, em regra, de 12% (exceto importados, a 4%): confirme a regra do produto.
-- A página não traz a data de atualização nem a alíquota interna de Goiás: **preciso confirmar** a alíquota interna na Lei 11.651/1991 (art. 27). A Lei estadual 19.925/2017, lida na Casa Civil de Goiás, **não fixa 17% nem 19%**; ela trata de itens como 23% (inciso IX do art. 27), 14% para óleo diesel e um acréscimo de dois pontos percentuais para o fundo Protege Goiás em certos produtos e serviços.
+- A página não traz a data de atualização. Pelo RCTE, a alíquota interna de Goiás é **19%** desde 01/04/2024 (RCTE, art. 20, I); as exceções estão no documento "icms-goias".
 
 ---
 

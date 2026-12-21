@@ -390,6 +390,70 @@ Até o limite de R$ 50.000,00 mensais por pagadora e beneficiário, e para os lu
 2. A empresa mantenha **escrituração contábil regular (Livro Diário e Razão)** demonstrando que o lucro contábil efetivo foi superior ao presumido. Essa é a melhor prática recomendada pela consultoria Murade.`
   },
   {
+    id: 'icms-goias',
+    category: 'fiscal',
+    categoryLabel: 'Fiscal / Tributário',
+    filePath: 'fiscal/icms-goias.md',
+    title: 'ICMS em Goiás: Alíquotas, Prazos, DIFAL do Simples, ST e Benefícios',
+    summary: 'Regras de Goiás conferidas em 21/12/2026: alíquota interna de 19%, prazos (IN 155/94), EFD, DIFAL do Simples na compra de outro estado (código 4502), ST, benefícios do Anexo IX, PROTEGE e FUNDEINFRA.',
+    tags: ['ICMS', 'Goiás', 'RCTE', 'DIFAL', '4502', 'PROTEGE', 'FUNDEINFRA', 'crédito outorgado', 'substituição tributária', 'CEST', 'atacadista'],
+    lastUpdated: '2026-12-21',
+    officialLink: 'https://appasp.economia.go.gov.br/legislacao/arquivos/Rcte/RCTE.htm',
+    officialLinkLabel: 'Economia de Goiás — RCTE',
+    content: `# ICMS em Goiás: alíquotas, prazos, Simples, ST e benefícios
+
+> **Conferido em 21/12/2026** no pacote oficial da legislação da SEFAZ-GO (versão de 15/12/2026). Lei muda: em caso de dúvida, abra o link do item. O que não está aqui, diga "preciso confirmar" e indique a [Economia de Goiás](https://goias.gov.br/economia).
+
+## 1. Alíquotas (RCTE, Decreto 4.852/1997, art. 20; Lei 11.651/1991, art. 27)
+Fonte: [RCTE](https://appasp.economia.go.gov.br/legislacao/arquivos/Rcte/RCTE.htm)
+- **19%** na operação e na prestação internas, desde 01/04/2024 (art. 20, I; Decreto 10.485/2024). Antes era 17%.
+- **12%** na operação interestadual (art. 20, II) e **4%** na interestadual com importado ou com conteúdo importado acima de 40% (art. 20, III, "b").
+- **12%** na operação interna com: açúcar, arroz, café, farinhas de mandioca, de milho e de trigo, feijão, fubá, iogurte, macarrão, margarina vegetal, manteiga de leite, milho, óleo vegetal comestível (menos oliva), queijo, rapadura, sal iodado, vinagre, hortifrutícola em estado natural, pão francês, ovo, leite, carne e miúdo, absorvente higiênico, água sanitária, fósforo, papel higiênico, pasta dental, sabão em barra e sabonete (art. 20, § 1º, II, "a"). A carga pode ser menor com benefício do Anexo IX.
+- **25%** na operação interna com os produtos do Anexo I do RCTE (art. 20, § 1º, I, "c").
+- **Mais 2 pontos** (adicional do PROTEGE GOIÁS) na gasolina e nos produtos do Anexo XIV, como cerveja, vinho e outras bebidas alcoólicas (art. 20, § 6º).
+- Energia elétrica e comunicação: as alíquotas maiores (25% e 27%) foram declaradas inconstitucionais pelo STF (ADI 7.123).
+
+## 2. Prazos de pagamento (IN 155/1994-GSF, art. 2º)
+Fonte: [IN 155/94](https://appasp.economia.go.gov.br/legislacao/arquivos/Secretario/IN/IN_0155_1994.htm)
+- **Dia 20** do mês seguinte: ICMS próprio de comércio, indústria, transporte e comunicação.
+- **Dia 9**: substituto tributário inscrito em Goiás, no regime normal. **Dia 10**: cimento.
+- **Dia 2 do 2º mês seguinte**: substituto tributário do Simples Nacional.
+- **Dia 10 do 2º mês seguinte**: DIFAL do Simples na compra de outro estado (item 4).
+- Sem expediente no dia, vale o dia útil seguinte (art. 5º).
+
+## 3. EFD ICMS/IPI (RCTE, art. 356-N; IN 1.020/2010-GSF)
+- Entrega até o **dia 15** do mês seguinte. O optante pelo Simples é dispensado, mas quem é excluído fica obrigado desde a data do efeito da exclusão (IN 1.020/2010, art. 2º).
+- Fonte: [IN 1.020/2010](https://appasp.economia.go.gov.br/legislacao/arquivos/Secretario/IN/IN_1020_2010.htm).
+
+## 4. DIFAL do Simples na compra de outro estado para revender (RCTE, Anexo XX)
+Fonte: [Decreto 10.611/2024](https://appasp.economia.go.gov.br/legislacao/arquivos/Decretos/D_10611.htm) e Lei 22.424/2023, com efeito desde 29/02/2024
+- Paga a empresa do **Simples** (o MEI fica abaixo do limite) com receita dos 12 meses anteriores **acima de R$ 360 mil** (10% do sublimite, art. 2º, IV).
+- Conta com a redução para 11%, que não depende de pedido (arts. 3º e 4º): **0,0449 × valor**; se a alíquota de origem for 4%, **0,0787 × valor**. IPI e frete não entram.
+- **Não paga** (art. 2º): mercadoria da substituição tributária; tecidos, aviamentos, calçados e motor de popa (Apêndice I); franqueado com compra exclusiva da franqueadora. Matéria-prima para fabricar produto novo é isenta (Anexo IX, art. 6º, CXXIV).
+- A redução para 11% não vale para combustível, milho, sorgo e soja em grãos, cana e couro verde ou salgado (art. 3º).
+- DARE separado, código **4502**, até o dia 10 do 2º mês seguinte ao da entrada (art. 5º). A devolução desconta (art. 7º).
+- No Murad Fiscal: Módulo Federal, quadro "Simples Nacional · DIFAL de Goiás na compra de outro estado".
+
+## 5. Venda para consumidor final de Goiás por empresa de outro estado
+- O remetente paga a diferença entre a alíquota interna e a interestadual (RCTE, Anexo XV, art. 1º; art. 20, § 1º, IV, "c").
+
+## 6. Substituição tributária e CEST
+- A lista de mercadorias da ST está no [Anexo VIII, Apêndice II](https://appasp.economia.go.gov.br/legislacao/arquivos/Rcte/Anexos/ANEXO_08_Substituicao_Tributaria.htm). O CEST está no Anexo V-B.
+- Autopeça, material de construção e material elétrico saíram da ST de Goiás em 01/03/2018 (Decreto 9.108/2017).
+- O contribuinte substituído emite a nota sem destaque do imposto, com a frase "IMPOSTO RETIDO NOS TERMOS DO ANEXO VIII DO RCTE" (Anexo VIII, art. 56).
+
+## 7. Benefícios (RCTE, Anexo IX)
+Fonte: [Anexo IX](https://appasp.economia.go.gov.br/legislacao/arquivos/Rcte/Anexos/ANEXO_09_Beneficio_Fiscal.htm)
+- **Atacadista: crédito outorgado de 3%** da base de cálculo na venda interestadual para revenda, produção ou indústria; indústria, 1% (art. 11, III). Varejista com 30% das saídas para revenda é equiparado. A [IN 1.237/2015](https://appasp.economia.go.gov.br/legislacao/arquivos/Secretario/IN/IN_1237_2015.htm) lista o que não tem o crédito e o estorno das compras acima do limite.
+- **Atacadista na venda interna:** redução para que a carga seja de 11% (art. 8º, VIII).
+- **Comércio eletrônico:** 41,5% do ICMS (alíquota de 4%) ou 80,5% (alíquota de 12%), com termo de acordo (art. 11, LXXVI).
+- **PROTEGE GOIÁS:** vários benefícios exigem 15% sobre a diferença entre o imposto cheio e o com benefício (art. 1º, § 3º, I). Sem pagar, o benefício do mês é perdido (§ 4º, III).
+- Operação interestadual de 4% não tem redução nem crédito outorgado, salvo regra expressa (art. 1º, § 8º). Só um benefício por operação (§ 6º).
+
+## 8. FUNDEINFRA
+- O Anexo XVI do RCTE, com os percentuais por mercadoria (soja, milho, cana, gado e minério), valeu até **31/12/2025** e está revogado.`
+  },
+  {
     id: 'icms-regras',
     category: 'fiscal',
     categoryLabel: 'Fiscal / Tributário',
@@ -402,7 +466,7 @@ Até o limite de R$ 50.000,00 mensais por pagadora e beneficiário, e para os lu
     officialLinkLabel: 'SEFAZ Goiás — Consulta NFe',
     content: `# ICMS - Regras Fundamentais, DIFAL e Substituição Tributária
 
-> **Status de conferência (21/10/2026):** conferido o que está na seção 0 abaixo (LC 87/1996 no Planalto e alíquotas interestaduais no portal DIFAL das SEFAZ). **Também conferida em 21/10/2026:** a LC 190/2022 (seção 0-A). **Não foram reconferidos:** o restante deste documento (EC 87/2015, fórmulas de DIFAL, MVA e base dupla) nem a alíquota interna de Goiás. Diante de dúvida, o agente deve dizer "preciso confirmar" e indicar a fonte oficial.
+> **Status de conferência (21/10/2026):** conferido o que está na seção 0 abaixo (LC 87/1996 no Planalto e alíquotas interestaduais no portal DIFAL das SEFAZ). **Também conferida em 21/10/2026:** a LC 190/2022 (seção 0-A). **Não foram reconferidos:** o restante deste documento (EC 87/2015, fórmulas de DIFAL, MVA e base dupla). A alíquota interna de Goiás (19%) está no documento "icms-goias". Diante de dúvida, o agente deve dizer "preciso confirmar" e indicar a fonte oficial.
 
 > **Legislação Base:** Lei Complementar nº 87/1996 (Lei Kandir), Emenda Constitucional nº 87/2015, Lei Complementar nº 190/2022 e Convênios ICMS / CONFAZ.
 
@@ -426,7 +490,7 @@ Até o limite de R$ 50.000,00 mensais por pagadora e beneficiário, e para os lu
 - **4%:** operações interestaduais com bens e mercadorias importados (ou com conteúdo importado superior a 40%).
 - **7%:** saídas das regiões Sul e Sudeste (exceto Espírito Santo) para Centro-Oeste, Norte, Nordeste e Espírito Santo.
 - **12%:** saídas do Centro-Oeste, Norte, Nordeste e Espírito Santo para os demais estados, e entre Sul e Sudeste (exceto ES). Goiás está no Centro-Oeste, então suas saídas interestaduais são, em regra, de 12% (exceto importados, a 4%): confirme a regra do produto.
-- A página não traz a data de atualização nem a alíquota interna de Goiás: **preciso confirmar** a alíquota interna na Lei 11.651/1991 (art. 27). A Lei estadual 19.925/2017, lida na Casa Civil de Goiás, **não fixa 17% nem 19%**; ela trata de itens como 23% (inciso IX do art. 27), 14% para óleo diesel e um acréscimo de dois pontos percentuais para o fundo Protege Goiás em certos produtos e serviços.
+- A página não traz a data de atualização. Pelo RCTE, a alíquota interna de Goiás é **19%** desde 01/04/2024 (RCTE, art. 20, I); as exceções estão no documento "icms-goias".
 
 ---
 
@@ -1391,7 +1455,7 @@ Fonte: [Agência Câmara, 06/01/2026](https://www.camara.leg.br/noticias/1237089
     content: `# Tributos Indiretos e Federais — ICMS, IPI, ISS e Lucro Presumido
 
 > **Status de conferência (21/10/2026):** este é um resumo anterior, **não reconferido artigo por artigo** em fonte oficial. Em caso de divergência, **prevalecem os documentos marcados como conferidos** (ids: iss-ipi, multas-juros-tributos-federais). Pontos específicos abaixo marcados com "preciso confirmar" devem ser confirmados antes de afirmar. Diante de dúvida, o agente deve dizer "preciso confirmar" e indicar a fonte oficial.
-> **Observações:** A **alíquota modal de 19% do ICMS em Goiás** **não foi confirmada**: a Lei estadual 19.925/2017 não fixa 17% nem 19%. Preciso confirmar na Lei 11.651/1991, art. 27 (SEFAZ-GO). As alíquotas interestaduais (4%, 7% e 12%) foram conferidas no portal DIFAL; a LC 87/1996 está no documento "icms-regras". ISS (LC 116) e IPI (Tipi, Decreto 11.158/2022) estão conferidos no documento "iss-ipi".
+> **Observações:** A **alíquota interna de 19% do ICMS em Goiás** foi confirmada em 21/12/2026 (RCTE, art. 20, I, desde 01/04/2024): ver o documento "icms-goias". As alíquotas interestaduais (4%, 7% e 12%) foram conferidas no portal DIFAL; a LC 87/1996 está no documento "icms-regras". ISS (LC 116) e IPI (Tipi, Decreto 11.158/2022) estão conferidos no documento "iss-ipi".
 
 > **Fontes Oficiais:** Receita Federal do Brasil (RFB) e Secretaria de Estado da Economia de Goiás (SEFAZ-GO).
 > **Legislação Base:** Lei Complementar nº 87/1996 (Kandir), LC nº 190/2022 (DIFAL), Lei nº 11.651/1991 (CTE-GO), Decreto nº 7.212/2010 (RIPI), LC nº 116/2003 (ISS) e Decreto nº 9.580/2018 (RIR/2018).
