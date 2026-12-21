@@ -133,7 +133,7 @@ Em seguida, aplicam-se os percentuais de repartição dos tributos (IRPJ, CSLL, 
 
 1. **Vencimento do DAS:** Dia 20 do mês subsequente ao de competência (se cair em dia não útil, prorroga-se para o primeiro dia útil seguinte).
 2. **PGDAS-D:** Declaração mensal obrigatória transmitida até o vencimento do DAS, mesmo sem faturamento (declaração zerada).
-3. **DEFIS (Declaração de Informações Socioeconômicas e Fiscais):** Entrega anual até 31 de março do ano-calendário subsequente. **ATENÇÃO:** a Receita noticiou em 11/08/2026 que, segundo as Resoluções CGSN 190 e 191/2026, a Defis será substituída por informações no PGDAS-D entre janeiro e março, com efeitos em regra a partir de 2027. Veja "Novidades de 2026" e **preciso confirmar** a data de início.
+3. **DEFIS (Declaração de Informações Socioeconômicas e Fiscais):** Entrega anual até 31 de março do ano-calendário subsequente. **A Defis dos fatos de 2026 ainda é entregue separada, até 31/03/2027**, no módulo do PGDAS-D 2018 (Resolução CGSN 140/2018, art. 144-F, incluído pela Resolução CGSN 196/2026). A partir dos fatos de 2027, as informações vão dentro do PGDAS-D, de janeiro a março (art. 38-B, Resolução CGSN 190/2026). (Receita Federal, notícia sobre a Resolução CGSN 196/2026: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria, conferida em 20/12/2026).
 4. **Segregação de Receitas com Substituição Tributária (ST) e Monofásicos:**
    - Produtos sujeitos a PIS/COFINS monofásico (autopeças, farmácia, cosméticos, bebidas) ou ICMS-ST devem ser segregados no PGDAS-D para não pagar esses tributos em duplicidade.`
   },
@@ -1660,7 +1660,7 @@ Fonte: [Agência Câmara, 06/01/2026](https://www.camara.leg.br/noticias/1237089
     categoryLabel: 'Fiscal / Tributário',
     filePath: 'fiscal/novidades-2026-cgsn-lc236.md',
     title: 'Novidades de 2026: LC 236 (CTN, multas e acordos) e CGSN 190/191 (Simples e CBS/IBS)',
-    summary: 'LC 236/2026 limita multas a 75%, 100% e 150% e traz mediação e arbitragem no CTN; Resoluções CGSN 190 e 191/2026 incluem CBS e IBS no Simples, com prazos de opção e fim da Defis.',
+    summary: 'LC 236/2026 limita multas a 75%, 100% e 150% e traz mediação e arbitragem no CTN; Resoluções CGSN 190 e 191/2026 incluem CBS e IBS no Simples, com prazos de opção; a Defis de 2026 ainda vai até 31/03/2027 (Resolução CGSN 196/2026).',
     tags: ['LC 236/2026', 'CTN', 'Multas', 'CGSN 190', 'CGSN 191', 'Simples Nacional', 'CBS', 'IBS'],
     lastUpdated: '2026-10-21',
     officialLink: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm',
@@ -1695,7 +1695,8 @@ Fonte: [Agência Câmara, 06/01/2026](https://www.camara.leg.br/noticias/1237089
 - **Sublimite:** o sublimite de **R$ 3,6 milhões** passa a abranger também o IBS (além de ICMS e ISS). O limite adicional de exportação também fica em R$ 3,6 milhões, substituindo a referência anterior de R$ 1,8 milhão.
 - **Receita bruta:** CBS e IBS pagos pelo regime regular são excluídos da receita bruta para fins do Simples.
 - **Reconhecimento da receita** passa a ser ligado à emissão do documento fiscal.
-- **DEFIS:** segundo a notícia, a Defis é **substituída por informações enviadas no PGDAS-D entre janeiro e março de cada ano**. O documento "Simples Nacional" desta base ainda cita a Defis até 31 de março: **preciso confirmar** a partir de quando a mudança vale (a notícia fala em efeitos, em regra, a partir de 2027).
+- **DEFIS:** segundo a notícia, a Defis é **substituída por informações enviadas no PGDAS-D entre janeiro e março de cada ano**. **Confirmado depois:** a Defis dos fatos de 2026 ainda é separada, até **31/03/2027** (art. 144-F, Resolução CGSN 196/2026); a mudança vale para os fatos de 2027 em diante. (Receita Federal, notícia sobre a Resolução CGSN 196/2026: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria, conferida em 20/12/2026).
+- **Regime de caixa (Resolução CGSN 196/2026, art. 144-C):** o que foi vendido ou prestado até 31/12/2026 e ainda não foi recebido, até parcela a vencer, entra na receita de **dezembro de 2026**; quando for recebido depois, não entra de novo.
 - **Atenção a prazos:** a janela de 1 a 30 de setembro de 2026 já passou; o cancelamento da opção vai até **30/11/2026**.
 
 ## 3. Cronograma dos documentos fiscais eletrônicos da Reforma (Ato Conjunto RFB/CGIBS nº 4, de 30/07/2026, divulgado em 31/07/2026)

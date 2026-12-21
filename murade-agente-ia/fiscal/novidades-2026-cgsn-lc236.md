@@ -28,7 +28,8 @@
 - **Sublimite:** o sublimite de **R$ 3,6 milhões** passa a abranger também o IBS (além de ICMS e ISS). O limite adicional de exportação também fica em R$ 3,6 milhões, substituindo a referência anterior de R$ 1,8 milhão.
 - **Receita bruta:** CBS e IBS pagos pelo regime regular são excluídos da receita bruta para fins do Simples.
 - **Reconhecimento da receita** passa a ser ligado à emissão do documento fiscal.
-- **DEFIS:** segundo a notícia, a Defis é **substituída por informações enviadas no PGDAS-D entre janeiro e março de cada ano**. O documento "Simples Nacional" desta base ainda cita a Defis até 31 de março: **preciso confirmar** a partir de quando a mudança vale (a notícia fala em efeitos, em regra, a partir de 2027).
+- **DEFIS:** segundo a notícia, a Defis é **substituída por informações enviadas no PGDAS-D entre janeiro e março de cada ano**. **Confirmado depois:** a Defis dos fatos de 2026 ainda é separada, até **31/03/2027** (art. 144-F, Resolução CGSN 196/2026); a mudança vale para os fatos de 2027 em diante. (Receita Federal, notícia sobre a Resolução CGSN 196/2026: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria, conferida em 20/12/2026).
+- **Regime de caixa (Resolução CGSN 196/2026, art. 144-C):** o que foi vendido ou prestado até 31/12/2026 e ainda não foi recebido, até parcela a vencer, entra na receita de **dezembro de 2026**; quando for recebido depois, não entra de novo.
 - **Atenção a prazos:** a janela de 1 a 30 de setembro de 2026 já passou; o cancelamento da opção vai até **30/11/2026**.
 
 ## 3. Cronograma dos documentos fiscais eletrônicos da Reforma (Ato Conjunto RFB/CGIBS nº 4, de 30/07/2026, divulgado em 31/07/2026)
