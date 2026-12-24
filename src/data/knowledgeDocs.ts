@@ -159,7 +159,7 @@ Em seguida, aplicam-se os percentuais de repartição dos tributos (IRPJ, CSLL, 
 
 ## 1. MEI: limite e requisitos
 - Limite de receita bruta: **R$ 81.000,00 por ano-calendário** (Perguntas e Respostas MEI, item 1.2). **Atenção (LC 238/2026, conferida em 20/11/2026):** o limite passa a **R$ 110.000,00 em 2027** e **R$ 140.000,00 a partir de 1º/1/2028**; ver o bloco "MEI: limite..." conferido. No ano de início de atividade é proporcional: **R$ 6.750,00 por mês**, contando fração de mês como mês inteiro. Não existe limite maior para exportação.
-- Requisitos: ser empresário individual (sociedade não pode ser MEI); um único estabelecimento; não ser titular, sócio ou administrador de outra empresa; não ser startup; no máximo **um empregado**, que receba até um salário mínimo ou o piso da categoria; não prestar serviço por cessão ou locação de mão de obra; exercer só ocupações do Anexo XI da Resolução CGSN nº 140/2018.
+- Requisitos: ser empresário individual (sociedade não pode ser MEI); um único estabelecimento; não ser titular, sócio ou administrador de outra empresa; não ser startup; no máximo **um empregado** (a partir de 1º/1/2027, até **2**: LC 238/2026 e Resolução CGSN 198/2026), que receba até um salário mínimo ou o piso da categoria; não prestar serviço por cessão ou locação de mão de obra; exercer só ocupações do Anexo XI da Resolução CGSN nº 140/2018.
 
 ## 2. DAS-MEI em 2026 (salário mínimo R$ 1.621,00, Decreto nº 12.797/2025)
 - INSS: **R$ 81,05** (5% do salário mínimo). Transportador autônomo de cargas: **R$ 194,52** (12%).
@@ -549,10 +549,12 @@ Na Substituição Tributária, a responsabilidade pelo recolhimento do ICMS de t
     title: 'Reforma Tributária: IVA Dual (IBS/CBS), IS e Cronograma 2026-2033',
     summary: 'Substituição do PIS, COFINS, IPI, ICMS e ISS por CBS (Federal) e IBS (Estados/Municípios), teste de 0,9%/0,1% em 2026 e split payment.',
     tags: ['Reforma Tributária', 'EC 132/2023', 'IBS', 'CBS', 'Split Payment'],
-    lastUpdated: '2026-10-20',
+    lastUpdated: '2026-12-24',
     officialLink: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm',
     officialLinkLabel: 'Portal da Câmara (Reforma Tributária)',
     content: `# Reforma Tributária sobre o Consumo - Guia de Transição e Impactos
+
+> **MUDOU EM DEZEMBRO/2026 (conferido em 24/12/2026):** a cobrança da CBS, do IBS e do Imposto Seletivo **começa em 1º/3/2027**, e não em 1º/1/2027. Acordo homologado no STF em 21/12/2026 (ADIs 8.053 e 8.071), com efeito imediato e **ainda sujeito a referendo do Plenário**. Até **28/02/2027** seguem PIS/Cofins, IPI e IOF-Seguros; o destaque de CBS (10,4%) e IBS (0,1%) nas notas de janeiro e fevereiro é teste, sem recolhimento; o optante do Simples que não escolheu o regime regular não muda nada até 28/02/2027. Fonte: [comunicado conjunto Receita Federal e Comitê Gestor do IBS](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs). Onde este texto disser "a partir de 1º/1/2027" para esses tributos, leia 1º/3/2027.
 
 > **Legislação Base:** Emenda Constitucional nº 132/2023, Leis Complementares regulamentadoras e Diretrizes do Comitê Gestor do IBS.
 >
@@ -594,7 +596,7 @@ Os textos do ADCT falam em "imposto previsto no art. 156-A" (IBS) e "contribuiç
 | Ano | O que diz a Constituição (ADCT) |
 | :--- | :--- |
 | **2026** (art. 125) | IBS cobrado à alíquota estadual de **0,1%** e a contribuição do art. 195, V (CBS) a **0,9%**. Os valores recolhidos são **compensados com contribuições federais**. O texto não usa a palavra "teste". A Agência Senado (16/12/2024) descreve 2026 como ano de testes, com destaque do valor na nota, sem arrecadação efetiva. |
-| **2027** (arts. 126 e 127) | Passa a ser cobrada a contribuição do art. 195, V (CBS) e são extintas algumas contribuições federais (a Agência Senado cita PIS, Cofins e IOF-seguros). **IPI com alíquota zero**, exceto na Zona Franca de Manaus. IBS: **0,05% estadual e 0,05% municipal** (2027 e 2028), e a CBS é reduzida em **0,1 ponto percentual**. A Agência Senado informa que o Imposto Seletivo passa a vigorar em 2027. |
+| **2027** (arts. 126 e 127) | **Começa em 1º/3/2027 (adiado; ver aviso no início).** Passa a ser cobrada a contribuição do art. 195, V (CBS) e são extintas algumas contribuições federais (a Agência Senado cita PIS, Cofins e IOF-seguros). **IPI com alíquota zero**, exceto na Zona Franca de Manaus. IBS: **0,05% estadual e 0,05% municipal** (2027 e 2028), e a CBS é reduzida em **0,1 ponto percentual**. A Agência Senado informa que o Imposto Seletivo passa a vigorar em 2027. |
 | **2028** (art. 127) | Mesmas alíquotas de 2027 (IBS 0,05% + 0,05%, CBS reduzida em 0,1 ponto percentual). |
 | **2029 a 2032** (art. 128) | As alíquotas do **ICMS e do ISS** passam a ser aplicadas em **9/10, 8/10, 7/10 e 6/10**, ou seja, reduzidas em 10%, 20%, 30% e 40% (2029, 2030, 2031 e 2032). O IBS cresce na mesma medida (alíquotas de referência fixadas por **resolução do Senado**, com cálculo do TCU: art. 130). |
 | **2033** (art. 129) | **ICMS e ISS extintos.** |
@@ -1400,10 +1402,12 @@ $$\\text{Alíquota Efetiva} = \\frac{(\\text{RBT12} \\times \\text{Alíquota Nom
     title: 'Reforma Tributária: EC 132/2023, LC 214/2025 e LC 227/2026',
     summary: 'Novo sistema tributário brasileiro sobre o consumo: IVA Dual com CBS (Federal) e IBS (Estados e Municípios), Imposto Seletivo, Split Payment, extinção de PIS, COFINS, IPI, ICMS e ISS e cronograma 2026-2033.',
     tags: ['Reforma Tributária', 'EC 132/2023', 'LC 214/2025', 'LC 227/2026', 'IBS', 'CBS', 'Split Payment', 'IVA Dual', 'Congresso Nacional'],
-    lastUpdated: '2026-10-21',
+    lastUpdated: '2026-12-24',
     officialLink: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm',
     officialLinkLabel: 'Portal da Reforma Tributária (Câmara e Senado)',
     content: `# Reforma Tributária do Consumo — EC nº 132/2023 e Leis Complementares
+
+> **MUDOU EM DEZEMBRO/2026 (conferido em 24/12/2026):** a cobrança da CBS, do IBS e do Imposto Seletivo **começa em 1º/3/2027**, e não em 1º/1/2027. Acordo homologado no STF em 21/12/2026 (ADIs 8.053 e 8.071), com efeito imediato e **ainda sujeito a referendo do Plenário**. Até **28/02/2027** seguem PIS/Cofins, IPI e IOF-Seguros; o destaque de CBS (10,4%) e IBS (0,1%) nas notas de janeiro e fevereiro é teste, sem recolhimento; o optante do Simples que não escolheu o regime regular não muda nada até 28/02/2027. Fonte: [comunicado conjunto Receita Federal e Comitê Gestor do IBS](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs). Onde este texto disser "a partir de 1º/1/2027" para esses tributos, leia 1º/3/2027.
 
 > **ATENÇÃO (20/11/2026):** para IBS, CBS, Imposto Seletivo, crédito, split payment, Simples Nacional, reduções e cashback, **prevalece o bloco conferido artigo por artigo na LC 214/2025 (com a LC 227/2026): id reforma-tributaria-ibs-cbs-lc214-conferido**. Ex.: o crédito de IBS/CBS **depende da extinção (pagamento) do débito** do fornecedor (LC 214, art. 47), não é "imediato" em qualquer caso.
 > **Status de conferência (21/10/2026):** este é um resumo anterior, **não reconferido artigo por artigo** em fonte oficial. Em caso de divergência, **prevalecem os documentos marcados como conferidos** (ids: reforma-tributaria). Pontos específicos abaixo marcados com "preciso confirmar" devem ser confirmados antes de afirmar. Diante de dúvida, o agente deve dizer "preciso confirmar" e indicar a fonte oficial.
@@ -1433,7 +1437,7 @@ A Reforma unifica 5 tributos vigentes em um modelo moderno de Imposto sobre Valo
 
 ## 3. Cronograma de Transição (2026 a 2033)
 - **2026 — Testes:** notas fiscais com campos de CBS e IBS; fase de testes, sem cobrança efetiva dos novos tributos (alíquotas de teste 0,9% CBS e 0,1% IBS, LC 214/2025).
-- **2027:** início da cobrança da CBS (substitui PIS, Cofins e IPI) e do Imposto Seletivo.
+- **2027:** início da cobrança da CBS (substitui PIS, Cofins e IPI) e do Imposto Seletivo em **1º/3/2027** (adiado de 1º/1/2027).
 - **A partir de 2029:** transição do IBS, substituindo gradualmente ICMS e ISS (percentuais anuais: LC 214/2025, arts. 361 a 366 e 369).
 - **2033:** extinção total de ICMS e ISS.
 
@@ -1711,7 +1715,7 @@ Fonte: [Agência Câmara, 06/01/2026](https://www.camara.leg.br/noticias/1237089
 ## 4. Datas
 - **Promulgação:** 16/10/2026 (Congresso Nacional).
 - **42 horas e 2 dias de repouso:** "em 2 meses" da publicação. A Rádio Senado (19/10/2026) informa **15 de dezembro de 2026**; a Agência Câmara fala em cerca de dois meses após a promulgação. **Preciso confirmar** a data exata contando a partir da publicação no DOU.
-- **40 horas:** um ano depois da etapa de 42 horas (cerca de 14 meses da publicação), isto é, por volta de dezembro de 2027. **Preciso confirmar** a data exata.
+- **40 horas:** um ano depois da etapa de 42 horas (cerca de 14 meses da publicação), isto é, em **16/12/2027** (EC 141/2026, art. 6º, II, conferido no Planalto em 24/12/2026; o Decreto 13.219/2026 usa a mesma data para o divisor 200).
 
 ## 5. Efeitos práticos (cuidado)
 - Até a primeira etapa, a base legal continua sendo a jornada de 44 horas semanais; **a partir de 42 horas, o divisor mensal e o cálculo da hora extra mudam**. A conta aritmética (42 horas por semana em 5 dias; hora normal calculada sobre a jornada nova) não é regra oficial lida nas fontes: **preciso confirmar** com orientação do Ministério do Trabalho antes de recalcular folhas ou banco de horas.
@@ -1770,6 +1774,7 @@ Datas de **início da obrigatoriedade** (as datas são "previsões para planejam
 - **15/11/2026:** DeRE (2ª fase).
 - **01/12/2026:** BP-e (transporte semiurbano, metropolitano ou aéreo), NF-e ABI, NFAg, NFGas, NFS-e Plataformas, NF-e para não contribuintes do ICMS, NFS-e para serviços específicos, para bens imateriais, Condomínios e Locações.
 - **01/01/2027:** documentos fiscais do **Simples Nacional** (NF-e, NFC-e, CT-e, NFS-e e outros), Duimp, NF-e de Importação, DeRE (3ª fase) e NF-e de Combustíveis (tributação monofásica).
+- **Atualização (24/12/2026):** pelo comunicado conjunto, o optante do Simples que não escolheu o regime regular **não precisa mudar procedimentos nem destacar CBS/IBS até 28/02/2027**; os atos técnicos ainda serão ajustados. Fonte: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs
 - O ato prevê um **programa de orientação** e prazo adicional de regularização para contribuintes que demonstrem cooperação; a página afirma que **não é uma prorrogação geral**.
 - **Preciso confirmar:** quem deve destacar CBS e IBS nas notas, as penalidades e a aplicação ao seu cliente, no Ato Conjunto e nas notas técnicas.`
   },

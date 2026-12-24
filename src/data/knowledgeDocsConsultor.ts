@@ -44,7 +44,7 @@ export const BLOCOS_CONSULTOR_2026_11: KnowledgeDoc[] = [
 - Entrega até **31 de março** do ano seguinte ao dos fatos geradores.
 - Incorporação, cisão, fusão ou extinção: até o **último dia de junho** se o evento ocorrer no primeiro quadrimestre; nos demais casos, até o último dia do mês seguinte ao evento.
 - Prazos fixos: **não são prorrogados nem antecipados** em fim de semana ou feriado.
-- **Atenção 2027:** a notícia da Receita de 11/08/2026 (Resoluções CGSN 190/191) diz que a DEFIS será substituída por informações no PGDAS-D de janeiro a março. **Preciso confirmar** a partir de quando (ver bloco "Novidades de 2026").
+- **Atenção 2027:** a notícia da Receita de 11/08/2026 (Resoluções CGSN 190/191) diz que a DEFIS será substituída por informações no PGDAS-D de janeiro a março. **Confirmado:** a DEFIS dos fatos de 2026 ainda é separada, até 31/03/2027 (Resolução CGSN 196/2026); a mudança vale para os fatos de 2027 em diante.
 
 ## 5. Fator R: 28% (LC 123, art. 18, §§ 5º-J, 5º-M e 24; Perguntão 5.11; Resolução CGSN 140, art. 26)
 - Atividades sujeitas ao Fator R vão para o **Anexo III** quando a razão entre a folha de salários (FS12) e a receita bruta (RBT12) for **igual ou superior a 28% (0,28)**; **inferior a 28% vai para o Anexo V**.
@@ -82,7 +82,7 @@ export const BLOCOS_CONSULTOR_2026_11: KnowledgeDoc[] = [
 - **2026:** continua o limite de **R$ 81.000,00**.
 - **2027:** limite anual de **R$ 110.000,00** (art. 2º); no início de atividade, **R$ 9.166,67 por mês**.
 - **A partir de 1º/1/2028:** limite de **R$ 140.000,00** (novo § 1º do art. 18-A); no início de atividade, **R$ 11.666,67 por mês**. A ampliação depende de a renúncia constar nas leis orçamentárias de 2027 a 2029 (art. 3º).
-- **Empregados (art. 18-C, a partir de 1º/1/2027):** o **MEI rural** pode ter até **2 empregados** com 1 salário mínimo ou piso; em afastamento legal de empregado, pode contratar substituto pelo tempo do afastamento.
+- **Empregados (art. 18-C, a partir de 1º/1/2027):** o **MEI** pode ter até **2 empregados** com 1 salário mínimo ou piso (Resolução CGSN 198/2026, nova redação do art. 105 e do art. 100, § 1º-C, V, da Resolução CGSN 140: não limita ao MEI rural); em afastamento legal de empregado, pode contratar substituto pelo tempo do afastamento.
 - **Remissão (arts. 5º a 7º, a partir de 1º/1/2027):** perdão integral das dívidas do MEI com a União de fatos geradores **até 13/10/2026** (inclusive parceladas), com a condição de manter em dia as contribuições dos **6 meses seguintes**; não dá restituição; regulamentação pela PGFN.
 
 ## 1. Limite de receita (LC 123, art. 18-A, § 1º; Perguntão MEI 1.2 e 6.4)
@@ -92,8 +92,8 @@ export const BLOCOS_CONSULTOR_2026_11: KnowledgeDoc[] = [
 - **Excesso acima de 20%:** o desenquadramento **retroage a 1º de janeiro** do ano do excesso (ou ao início da atividade).
 
 ## 2. Empregado (LC 123, art. 18-C; Perguntas 1.2, 3.1, 3.6 e 6.3)
-- O MEI pode ter **no máximo um empregado**, que receba **um salário mínimo ou o piso da categoria**. Contratar mais de um leva ao desenquadramento.
-- Com empregado, passa a ser devida a contribuição patronal e o MEI deixa de ter a dispensa de eSocial/RAIS; FGTS é devido. O percentual da CPP do MEI com empregado **não consta** do documento lido: **preciso confirmar**.
+- Até 31/12/2026 o MEI pode ter **no máximo um empregado** (a partir de 1º/1/2027, até 2; ver item 0), que receba **um salário mínimo ou o piso da categoria**. Contratar mais de um leva ao desenquadramento.
+- Com empregado, passa a ser devida a contribuição patronal e o MEI deixa de ter a dispensa de eSocial/RAIS; FGTS é devido. A contribuição patronal do MEI é de **3%** sobre o salário de contribuição (LC 123, art. 18-C, § 1º, III, conferido em 24/12/2026).
 
 ## 3. DAS-MEI (Pergunta 3.1)
 - INSS: **5% do limite mínimo do salário de contribuição** (12% para o MEI transportador autônomo de cargas); **ICMS R$ 1,00** (se contribuinte) e **ISS R$ 5,00** (se contribuinte).
@@ -556,12 +556,14 @@ export const BLOCOS_CONSULTOR_2026_11: KnowledgeDoc[] = [
     categoryLabel: 'Fiscal / Tributário',
     filePath: 'fiscal/reforma-tributaria-ibs-cbs-lc214-conferido.md',
     title: 'Reforma Tributária explicada: IBS, CBS e Imposto Seletivo, ano-teste 2026, 2027-2033, Simples, crédito, split payment, reduções, cashback, destino e notas fiscais',
-    summary: 'Guia didático conferido na EC 132/2023 (ADCT arts. 125 a 129; CF arts. 153, VIII, e 156-A) e na LC 214/2025 com as alterações da LC 227/2026 (Planalto): o que são IBS, CBS e IS; 2026 com 0,1% e 0,9% compensáveis e dispensa para quem cumpre obrigações acessórias (art. 348); Simples fora do teste de 2026; 2027 CBS e IS, extinção de PIS/Cofins (art. 542) e IPI zero; 2029-2032 ICMS/ISS em 9/10 a 6/10; Simples com opção semestral pelo regime regular (LC 123, art. 13, §§ 9º a 11) e crédito ao cliente (art. 23, § 1º-A); crédito (art. 47), split payment (arts. 31 a 35), reduções de 30% e 60% e cesta básica zero (arts. 125 a 128), cashback (arts. 112 a 124), destino (art. 11) e grupo IBSCBS na NFS-e.',
+    summary: 'Guia didático conferido na EC 132/2023 (ADCT arts. 125 a 129; CF arts. 153, VIII, e 156-A) e na LC 214/2025 com as alterações da LC 227/2026 (Planalto): o que são IBS, CBS e IS; 2026 com 0,1% e 0,9% compensáveis e dispensa para quem cumpre obrigações acessórias (art. 348); Simples fora do teste de 2026; CBS e IS a partir de 1º/3/2027 (adiado), extinção de PIS/Cofins (art. 542) e IPI zero; 2029-2032 ICMS/ISS em 9/10 a 6/10; Simples com opção semestral pelo regime regular (LC 123, art. 13, §§ 9º a 11) e crédito ao cliente (art. 23, § 1º-A); crédito (art. 47), split payment (arts. 31 a 35), reduções de 30% e 60% e cesta básica zero (arts. 125 a 128), cashback (arts. 112 a 124), destino (art. 11) e grupo IBSCBS na NFS-e.',
     tags: ['Reforma Tributária', 'IBS', 'CBS', 'Imposto Seletivo', 'LC 214/2025', 'LC 227/2026', 'EC 132/2023', 'ano-teste 2026', 'split payment', 'cashback', 'cesta básica', 'redução de 60%', 'redução de 30%', 'IBSCBS', 'cClassTrib', 'regime regular', 'crédito IBS CBS', 'transição ICMS ISS'],
-    lastUpdated: CONFERIDO,
+    lastUpdated: '2026-12-24',
     officialLink: 'https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm',
     officialLinkLabel: 'LC 214/2025, texto compilado (Planalto)',
     content: `# Reforma Tributária do consumo: IBS, CBS e Imposto Seletivo (explicado do zero)
+
+> **MUDOU EM DEZEMBRO/2026 (conferido em 24/12/2026):** a cobrança da CBS, do IBS e do Imposto Seletivo **começa em 1º/3/2027**, e não em 1º/1/2027. Acordo homologado no STF em 21/12/2026 (ADIs 8.053 e 8.071), com efeito imediato e **ainda sujeito a referendo do Plenário**. Até **28/02/2027** seguem PIS/Cofins, IPI e IOF-Seguros; o destaque de CBS (10,4%) e IBS (0,1%) nas notas de janeiro e fevereiro é teste, sem recolhimento; o optante do Simples que não escolheu o regime regular não muda nada até 28/02/2027. Fonte: [comunicado conjunto Receita Federal e Comitê Gestor do IBS](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs). Onde este texto disser "a partir de 1º/1/2027" para esses tributos, leia 1º/3/2027.
 
 > **Fontes oficiais (conferidas em 20/11/2026):**
 > - [LC 214/2025, texto compilado com as alterações da LC 227/2026 (Planalto)](https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm): arts. 1º, 4º a 12, 14 a 18, 27, 29, 31 a 36, 41, 47 a 57, 112 a 128, 343 a 348, 409, 474, 517, 542 e 544
@@ -581,7 +583,7 @@ Cinco tributos sobre o consumo (PIS, Cofins, IPI, ICMS e ISS) vão sendo trocado
 | Ano | O que acontece |
 | :--- | :--- |
 | **2026** | **IBS 0,1%** (estadual) e **CBS 0,9%** (LC 214, arts. 343 e 346). O valor é **compensado com PIS/Cofins** (e, se faltar débito, com outro tributo federal ou ressarcido em até 60 dias) (art. 348, I e II). **Fica dispensado o recolhimento** para quem **cumprir as obrigações acessórias** (art. 348, § 1º). As alíquotas de 2026 **não se aplicam aos optantes do Simples Nacional** (art. 348, III, "c"). PIS e Cofins continuam devidos integralmente (art. 348, § 2º). Auto de infração por falta de obrigação acessória: intimação para regularizar em 60 dias e, atendida, a penalidade é extinta (art. 348, §§ 3º e 4º, LC 227/2026). |
-| **2027 e 2028** | Começam a ser cobrados a **CBS** e o **Imposto Seletivo**; **extintos o PIS e a Cofins** (ADCT, art. 126; LC 214, art. 542, revogação a partir de 1º/1/2027). **IPI com alíquota zero**, salvo produtos com industrialização incentivada na Zona Franca de Manaus. **IBS 0,05% estadual + 0,05% municipal** e CBS **reduzida em 0,1 ponto percentual** (ADCT, art. 127; LC 214, arts. 344 e 347). |
+| **2027 e 2028** | A partir de **1º/3/2027** (adiado de 1º/1/2027), começam a ser cobrados a **CBS** e o **Imposto Seletivo**; **extintos o PIS e a Cofins** (ADCT, art. 126; LC 214, art. 542, que previa 1º/1/2027; seguem devidos até 28/02/2027). **IPI com alíquota zero**, salvo produtos com industrialização incentivada na Zona Franca de Manaus. **IBS 0,05% estadual + 0,05% municipal** e CBS **reduzida em 0,1 ponto percentual** (ADCT, art. 127; LC 214, arts. 344 e 347). |
 | **2029 a 2032** | ICMS e ISS cobrados a **9/10 (2029), 8/10 (2030), 7/10 (2031) e 6/10 (2032)** das alíquotas atuais; benefícios fiscais reduzidos na mesma proporção (ADCT, art. 128; LC 214, arts. 501 e 508). O IBS cresce na transição. |
 | **2033** | **ICMS e ISS extintos** (ADCT, art. 129). |
 
@@ -613,7 +615,7 @@ Cinco tributos sobre o consumo (PIS, Cofins, IPI, ICMS e ISS) vão sendo trocado
 ## 9. Cashback: devolução personalizada (LC 214, arts. 112 a 124)
 - Para famílias do **CadÚnico** com renda **per capita até meio salário mínimo**, residentes no País e com CPF regular (art. 113).
 - **100% da CBS e 20% do IBS** em botijão de GLP até 13 kg, energia elétrica, água, esgoto, gás canalizado e telecomunicações; **20% da CBS e 20% do IBS** nos demais casos (art. 118). Estados e Municípios podem aumentar o percentual do IBS.
-- Começa sobre o consumo de **janeiro de 2027 (CBS)** e **janeiro de 2029 (IBS)** (art. 123).
+- Começa sobre o consumo de **março de 2027 (CBS)**, pelo comunicado de 24/12/2026 (a lei previa janeiro), e **janeiro de 2029 (IBS)** (art. 123).
 
 ## 10. Destino: onde o imposto fica (LC 214, art. 11)
 - Bem móvel: **local da entrega**; imóvel e serviços sobre imóvel: onde está o imóvel; serviço presencial: onde é prestado; transporte de passageiros: início; carga: entrega; **demais serviços e bens imateriais: domicílio principal do adquirente** (inciso X, redação da LC 227/2026).
