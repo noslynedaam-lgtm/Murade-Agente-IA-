@@ -36,7 +36,7 @@ export const Header: React.FC<HeaderProps> = ({
         />
       </div>
         </div>
-        <div className="flex items-center justify-between gap-4 sm:gap-8 h-16">
+        <div className="flex items-center justify-between gap-4 sm:gap-8 xl:gap-5 2xl:gap-8 h-16">
           {/* Zone 1: Single text element wordmark with brand emblem */}
           <div className="flex items-center gap-3 shrink-0">
             <button
@@ -58,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Zone 2: Concise single-line text navigation links */}
-          <nav className="hidden xl:flex items-center gap-4 xl:gap-5 text-sm font-medium text-slate-300">
+          <nav className="hidden xl:flex items-center gap-3 2xl:gap-5 text-sm font-medium text-slate-300">
             <button
               onClick={() => onSelectTab('legislacao')}
               className={`transition-colors whitespace-nowrap py-1 cursor-pointer flex items-center gap-1.5 ${

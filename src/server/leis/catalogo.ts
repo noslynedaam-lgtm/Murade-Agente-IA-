@@ -50,6 +50,7 @@ const FED: Curta[] = [
   ['lc236', 'LC 236/2026 (multas e processo no CTN)', 'LC 236/2026', 'multa teto processo administrativo transacao mediacao', 'fiscal', 'leis/lcp/lcp236.htm', /\b(lc|lei complementar|lcp) ?(n |no )?236\b/, 1, 2],
   ['lc238', 'LC 238/2026 (novo limite do MEI)', 'LC 238/2026', 'mei limite 110 mil 140 mil remissao empregado', 'fiscal', 'leis/lcp/lcp238.htm', /\b(lc|lei complementar|lcp) ?(n |no )?238\b/, 1.1, 8],
   ['lc239', 'LC 239/2026 (gestão fiscal; altera a LC 224/2025)', 'LC 239/2026', 'beneficios fiscais limitacao', 'fiscal', 'leis/lcp/lcp239.htm', /\b(lc|lei complementar|lcp) ?(n |no )?239\b/, 0.9, 10],
+  ['lc242', 'LC 242/2026 (altera a LC 214/2025)', 'LC 242/2026', 'ibs cbs transporte aereo residuos solidos parcerias sus', 'fiscal', 'leis/lcp/lcp242.htm', /\b(lc|lei complementar|lcp) ?(n |no )?242\b/, 0.95, 5],
   ['clt', 'CLT (Decreto-Lei 5.452/1943)', 'CLT', 'trabalho empregado jornada ferias rescisao aviso previo contrato salario', 'dp', 'decreto-lei/del5452compilado.htm', /\bclt\b|\bconsolidacao das leis do trabalho\b|\b5452\b/, 1.25, 600],
   ['lei605', 'Lei 605/1949 (repouso semanal e feriados)', 'Lei 605/1949', 'repouso semanal remunerado feriado dsr', 'dp', 'leis/l0605.htm', /\b(lei|l) ?(n |no )?605\b/, 1.15, 8],
   ['lei4090', 'Lei 4.090/1962 (13º salário)', 'Lei 4.090/1962', 'gratificacao natal decimo terceiro', 'dp', 'leis/l4090.htm', /\b4090\b/, 1.15, 3],

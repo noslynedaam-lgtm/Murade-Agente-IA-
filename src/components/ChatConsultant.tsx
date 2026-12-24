@@ -817,7 +817,7 @@ Como posso orientar sua demanda hoje?
       className={`flex flex-col transition-all duration-200 ${
         isScreenExpanded
           ? 'fixed inset-0 z-50 bg-[#eef2f6] p-2 sm:p-4 w-full h-full shadow-2xl overflow-hidden'
-          : 'h-[calc(100vh-8.5rem)] max-w-6xl mx-auto w-full px-4 sm:px-6 py-3'
+          : 'min-h-[calc(100vh-8.5rem)] max-w-6xl mx-auto w-full px-4 sm:px-6 py-3'
       }`}
     >
       {/* 1. TOP SPECIALTY FILTER BAR */}
@@ -1093,10 +1093,10 @@ Como posso orientar sua demanda hoje?
             setIsScreenExpanded(true);
           }
         }}
-        className={`flex-1 min-h-0 overflow-y-auto py-3 space-y-4 pr-1 transition-all ${
+        className={`flex-1 overflow-y-auto py-3 space-y-4 pr-1 transition-all ${
           !isScreenExpanded
-            ? 'cursor-pointer hover:ring-2 hover:ring-blue-400/80 rounded-xl bg-white/40 p-2'
-            : 'bg-white/70 rounded-2xl p-3 sm:p-5 border border-blue-200/80 shadow-inner'
+            ? 'min-h-[50vh] max-h-[70vh] cursor-pointer hover:ring-2 hover:ring-blue-400/80 rounded-xl bg-white/40 p-2'
+            : 'min-h-0 bg-white/70 rounded-2xl p-3 sm:p-5 border border-blue-200/80 shadow-inner'
         }`}
         title={!isScreenExpanded ? "Clique em qualquer ponto desta tela do meio para ela crescer e abrir em tamanho grande" : ""}
       >
@@ -1342,7 +1342,7 @@ Como posso orientar sua demanda hoje?
       </div>
 
       {/* 4. DYNAMIC SPECIALIZED QUICK PROMPTS (Full grid in normal mode, compact strip in expanded mode) */}
-      {!isScreenExpanded ? (
+      {!isScreenExpanded && !messages.some((m) => m.role === 'user') ? (
         <div className="py-2 shrink-0 border-t border-slate-200">
           <div className="flex items-center justify-between mb-2">
             <p className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
@@ -1527,17 +1527,17 @@ Como posso orientar sua demanda hoje?
             e.preventDefault();
             handleSend();
           }}
-          className="flex items-center gap-2"
+          className="flex flex-wrap sm:flex-nowrap items-center gap-2"
         >
-          {/* Text Input */}
-          <div className="relative flex-1">
+          {/* Text Input (no celular ocupa a linha inteira; os botões ficam embaixo) */}
+          <div className="relative w-full sm:w-auto sm:flex-1">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={isListening ? '🎙️ Ouvindo sua voz... fale agora...' : activeConfig.placeholder}
               disabled={isLoading || isTranscribing}
-              className={`w-full px-4 py-3 bg-white border rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all shadow-xs ${
+              className={`w-full px-4 py-3 bg-white border rounded-xl text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all shadow-xs ${
                 isListening
                   ? 'border-rose-400 ring-2 ring-rose-200 bg-rose-50/20'
                   : 'border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-transparent'
@@ -1550,7 +1550,7 @@ Como posso orientar sua demanda hoje?
             type="button"
             onClick={isListening ? stopListeningAndSend : startListening}
             disabled={isLoading || isTranscribing}
-            className={`px-4 py-3 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer shadow-xs font-semibold text-xs gap-2 ${
+            className={`px-4 py-3 rounded-xl transition-all flex items-center justify-center flex-1 sm:flex-none shrink-0 cursor-pointer shadow-xs font-semibold text-xs gap-2 ${
               isListening
                 ? 'bg-red-600 hover:bg-red-700 text-white ring-2 ring-red-400 animate-pulse'
                 : 'bg-[#eef2f6] hover:bg-blue-100 text-blue-900 border border-blue-200/90'

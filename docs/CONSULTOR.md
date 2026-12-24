@@ -112,11 +112,17 @@ Outros códigos: **400** corpo inválido (`{ erro }`), **401** token, **429** ma
 
 A fonte da divergência também precisa ser oficial; se não for, o servidor usa a primeira fonte oficial da resposta (ou marca "Fonte oficial não confirmada", com `url` vazia, e a resposta fica com confiança baixa).
 
+### Base de leis (24/12/2026)
+
+O Consultor usa a **mesma base e a mesma busca** do chat do Agente (`src/server/leis/`, plano em `docs/PLANO-LEIS.md`): até 8 trechos de lei com artigo, link e data entram na instrução. Depois da resposta, `validador.ts` confere artigo, lei, link e número; o que não estiver nas fontes ganha o aviso "Confira antes de usar" e baixa a `confianca`. Mais de 2 itens sem confirmação = `confianca: "baixa"` e `encaminharContador: true`.
+
+Modelos: `gemini-3.8-flash` com raciocínio médio primeiro (até 28 s), `gemini-3.1-flash-lite` de reserva. Tudo cabe nos 45 s que os sistemas esperam.
+
 ### Como o "cérebro" funciona
 
 1. Escolhe até 6 blocos da base (`src/data/knowledgeDocs.ts`) por relevância (área do sistema, tags, título, palavras) dentro de ~45 mil caracteres.
 2. Instrução de contador: situação → regra → base legal → o que fazer → riscos/multas → oferecer executar; pesquisa Google só em sites oficiais; nunca afirmar o que o bloco marca como "preciso confirmar".
-3. Gemini com `responseSchema` (JSON), `temperature 0.1`, mesmos modelos do `/api/chat` (`gemini-3.1-flash-lite` → `gemini-3.8-flash` → `gemini-3.1-flash-lite` sem pesquisa, caso o modelo recuse pesquisa junto com JSON).
+3. Gemini com `responseSchema` (JSON), `temperature 0.1`, modelos `gemini-3.8-flash` → `gemini-3.1-flash-lite` → `gemini-3.1-flash-lite` sem pesquisa (caso o modelo recuse pesquisa junto com JSON).
 4. Validação no servidor (regras acima).
 
 ## `POST /api/consultor/registrar-decisao`

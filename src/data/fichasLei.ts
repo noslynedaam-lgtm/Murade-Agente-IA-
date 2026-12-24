@@ -160,6 +160,7 @@ export const FICHAS: FichaLei[] = [
   f('lc238', '1', 'Limite do MEI de R$ 140.000,00 por ano a partir de 2028 (R$ 11.666,67 por mês no início de atividade).', 'limite mei 140 mil 2028'),
   f('lc238', '2', 'Em 2027 o limite do MEI é de R$ 110.000,00 (R$ 9.166,67 por mês no ano de início).', 'limite mei 2027 110 mil'),
   f('lc238', '5', 'Remissão das dívidas federais do MEI com fato até 13/10/2026, desde que as contribuições dos 6 meses seguintes fiquem em dia; não devolve o que já foi pago.', 'perdao divida mei das atrasado'),
+  f('lc242', '3', 'Altera a LC 214/2025 a partir de 1º/1/2027 em pontos específicos de IBS e CBS: transporte aéreo de passageiros, crédito presumido e diferimento em resíduos sólidos e hotelaria para tripulantes.', 'transporte aereo passagem reciclagem residuos ibs cbs'),
   f('lc227', '1', 'Institui o Comitê Gestor do IBS (CGIBS) e trata do processo administrativo do IBS, da distribuição da arrecadação e de normas gerais do ITCMD.', 'comite gestor ibs cgibs o que e'),
   f('ec132', '1', 'Emenda da reforma tributária do consumo: cria IBS, CBS e Imposto Seletivo no lugar de PIS, Cofins, IPI (em parte), ICMS e ISS, com transição de 2026 a 2033.', 'reforma tributaria o que e emenda'),
   // ── Normas cujo texto integral já está na base: ponte entre o jeito de falar e o artigo (texto lido em 15 e 19/12/2026) ──
