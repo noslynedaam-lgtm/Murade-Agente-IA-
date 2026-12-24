@@ -30,7 +30,7 @@ Fonte: [Decreto 10.611/2024](https://appasp.economia.go.gov.br/legislacao/arquiv
 - **Não paga** (art. 2º): mercadoria da substituição tributária; tecidos, aviamentos, calçados e motor de popa (Apêndice I); franqueado com compra exclusiva da franqueadora. Matéria-prima para fabricar produto novo é isenta (Anexo IX, art. 6º, CXXIV).
 - A redução para 11% não vale para combustível, milho, sorgo e soja em grãos, cana e couro verde ou salgado (art. 3º).
 - DARE separado, código **4502**, até o dia 10 do 2º mês seguinte ao da entrada (art. 5º). A devolução desconta (art. 7º).
-- No Murad Fiscal: Módulo Federal, quadro "Simples Nacional · DIFAL de Goiás na compra de outro estado".
+- No Rumvex Fiscal: Módulo Federal, quadro "Simples Nacional · DIFAL de Goiás na compra de outro estado".
 
 ## 5. Venda para consumidor final de Goiás por empresa de outro estado
 - O remetente paga a diferença entre a alíquota interna e a interestadual (RCTE, Anexo XV, art. 1º; art. 20, § 1º, IV, "c").

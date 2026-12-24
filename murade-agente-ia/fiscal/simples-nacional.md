@@ -43,7 +43,7 @@ $$\text{Fator R} = \frac{\text{Folha de Salários dos últimos 12 meses (incluin
 - **Se Fator R $\ge 0,28$ (28%):** Tributa no **Anexo III** (Economia tributária substancial).
 - **Se Fator R $< 0,28$ (28%):** Tributa no **Anexo V**.
 
-> **Dica Murade:** Empresas que faturam sem funcionários formais frequentemente avaliam o valor do Pró-Labore dos sócios para atingir o Fator R de 28%; simule antes, pois o pró-labore também gera INSS e IRRF.
+> **Dica Rumvex:** Empresas que faturam sem funcionários formais frequentemente avaliam o valor do Pró-Labore dos sócios para atingir o Fator R de 28%; simule antes, pois o pró-labore também gera INSS e IRRF.
 
 ---
 

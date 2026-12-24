@@ -35,7 +35,7 @@ export const LegalDisclaimerView: React.FC<LegalDisclaimerViewProps> = ({ onBack
         </div>
 
         <p className="text-sm sm:text-base text-amber-900 leading-relaxed font-medium mb-4">
-          O Murade Agente IA é um sistema de apoio e orientação consultiva fundamentado exclusivamente nas legislações e manuais da sua base de conhecimento. Suas respostas não configuram parecer contábil vinculante, auditoria formal ou aconselhamento jurídico privativo.
+          O Rumvex Agente IA é um sistema de apoio e orientação consultiva fundamentado exclusivamente nas legislações e manuais da sua base de conhecimento. Suas respostas não configuram parecer contábil vinculante, auditoria formal ou aconselhamento jurídico privativo.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-amber-200">
@@ -132,7 +132,7 @@ export const LegalDisclaimerView: React.FC<LegalDisclaimerViewProps> = ({ onBack
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
           <div className="flex items-center gap-2">
             <FileText className="w-4 h-4 text-slate-600" />
-            <span className="text-sm font-bold text-slate-900">murade-agente-ia/aviso-legal.md</span>
+            <span className="text-sm font-bold text-slate-900">aviso-legal.md</span>
           </div>
           <button
             onClick={handleCopy}

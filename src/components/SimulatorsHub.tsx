@@ -188,7 +188,7 @@ export const SimulatorsHub: React.FC<SimulatorsHubProps> = ({ onAskAgent }) => {
                 }
                 className="w-full flex items-center justify-center gap-2 py-2.5 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-500 transition-colors cursor-pointer shadow-xs"
               >
-                <span>Pedir Parecer do Agente Murade</span>
+                <span>Pedir Parecer do Agente Murad</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

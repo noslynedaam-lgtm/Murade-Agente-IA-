@@ -2,7 +2,6 @@ import React from 'react';
 import { MessageSquarePlus } from 'lucide-react';
 import { CabecalhoPadrao } from './CabecalhoPadrao';
 import { useAcesso } from './AcessoGate';
-import muradeemblemLogo from '../assets/images/murade_emblem_logo_1792252472842.jpg';
 
 interface HeaderProps {
   currentTab: 'legislacao' | 'chat' | 'knowledge' | 'simulators' | 'calendar' | 'legal';
@@ -46,13 +45,14 @@ export const Header: React.FC<HeaderProps> = ({
               title="Ir para o Portal de Legislação Oficial"
             >
               <img
-                src={muradeemblemLogo}
-                alt="Murade Emblema"
-                referrerPolicy="no-referrer"
-                className="w-9 h-9 rounded-full object-cover border-2 border-blue-400/40 shadow-xs"
+                src="/simbolo-rumvex.png?v=1"
+                alt="Rumvex"
+                width={256}
+                height={256}
+                className="w-9 h-9"
               />
               <span className="text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-blue-200 transition-colors whitespace-nowrap">
-                Murade Agente IA
+                Rumvex <span className="font-semibold text-[#38BDF8]">Agente IA</span>
               </span>
             </button>
           </div>

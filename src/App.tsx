@@ -226,7 +226,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white py-4 mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-700">Murade Agente IA</span>
+            <span className="font-semibold text-slate-700">Rumvex Agente IA</span>
             <span aria-hidden="true">·</span>
             <span>Inteligência Consultiva Fiscal, DP & Contábil</span>
             <span aria-hidden="true">·</span>

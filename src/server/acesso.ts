@@ -119,7 +119,7 @@ async function entrarPeloDP(login: string, senha: string): Promise<{ ok: true; s
     }
     return { ok: true, sessao: { usuario: String(dados.usuario || login), empresas, exp: Math.floor(Date.now() / 1000) + DURACAO_S, sid, esc, dono, ger } };
   } catch {
-    return { ok: false, status: 503, motivo: 'Não foi possível falar com o Murade DP agora. Tente novamente.' };
+    return { ok: false, status: 503, motivo: 'Não foi possível falar com o Rumvex DP agora. Tente novamente.' };
   }
 }
 
@@ -184,7 +184,7 @@ export function registrarRotasDeAcesso(app: Express) {
       try {
         if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lg) && lg.length <= 120) {
           const link = await criarLinkEsqueciSenha(req, lg);
-          if (link) await enviarEmail(lg, 'Murade: criar nova senha', `Olá!\n\nRecebemos um pedido para criar uma nova senha no Murade Agente IA.\nAbra o link abaixo (vale 24 horas e só pode ser usado uma vez):\n\n${link}\n\nSe não foi você, ignore este e-mail: sua senha continua a mesma.`);
+          if (link) await enviarEmail(lg, 'Rumvex: criar nova senha', `Olá!\n\nRecebemos um pedido para criar uma nova senha no Rumvex Agente IA.\nAbra o link abaixo (vale 24 horas e só pode ser usado uma vez):\n\n${link}\n\nSe não foi você, ignore este e-mail: sua senha continua a mesma.`);
         }
       } catch (e) { console.error('Falha na recuperação de senha:', e instanceof Error ? e.message : e); }
       return res.json(resposta);
@@ -194,7 +194,7 @@ export function registrarRotasDeAcesso(app: Express) {
       const r = await fetch(`${dpBase()}/api/auth/esqueci-senha`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: dpBase() }, body: JSON.stringify({ login: lg }), signal: AbortSignal.timeout(15000) });
       const d: any = await r.json().catch(() => ({}));
       return res.status(r.status).json(d);
-    } catch { return res.status(503).json({ sucesso: false, motivo: 'Não foi possível falar com o Murade DP agora. Tente de novo em instantes.' }); }
+    } catch { return res.status(503).json({ sucesso: false, motivo: 'Não foi possível falar com o Rumvex DP agora. Tente de novo em instantes.' }); }
   });
   app.post('/api/auth/redeem', async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -217,7 +217,7 @@ export function registrarRotasDeAcesso(app: Express) {
       const r = await fetch(`${dpBase()}/api/auth/redeem`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ login, senha, convite }), signal: AbortSignal.timeout(10000) });
       const d: any = await r.json().catch(() => ({}));
       if (!r.ok) return res.status(r.status === 400 ? 400 : 503).json({ motivo: d.motivo || 'Não foi possível ativar o convite.' });
-    } catch { return res.status(503).json({ motivo: 'Não foi possível falar com o Murade DP agora.' }); }
+    } catch { return res.status(503).json({ motivo: 'Não foi possível falar com o Rumvex DP agora.' }); }
     const e = await entrarPeloDP(login, senha.slice(0, 256));
     if (!e.ok) return res.status(e.status).json({ motivo: e.motivo });
     cookie(res, assinar(e.sessao), DURACAO_S);
@@ -319,7 +319,7 @@ function registrarGestaoPeloDP(app: Express) {
           d.convitesPendentes = (d.convites || []).map((c: any) => ({ login: c.login, expires_at: c.expiraEm }));
         }
         res.status(r.status).json(d);
-      } catch { res.status(503).json({ sucesso: false, motivo: 'Não foi possível falar com o Murade DP agora.' }); }
+      } catch { res.status(503).json({ sucesso: false, motivo: 'Não foi possível falar com o Rumvex DP agora.' }); }
     });
   }
 }

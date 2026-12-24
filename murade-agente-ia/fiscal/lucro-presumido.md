@@ -73,4 +73,4 @@ Quando a empresa optante pelo Lucro Presumido presta serviços para outras pesso
 
 Até o limite de R$ 50.000,00 mensais por pagadora e beneficiário, e para os lucros do período anterior descrito acima, a distribuição não sofre essa retenção, desde que:
 1. O valor distribuído não exceda o Lucro Presumido apurado diminuído dos tributos correspondentes (IRPJ, CSLL, PIS, COFINS, ISS e ICMS); OU
-2. A empresa mantenha **escrituração contábil regular (Livro Diário e Razão)** demonstrando que o lucro contábil efetivo foi superior ao presumido. Essa é a melhor prática recomendada pela consultoria Murade.
+2. A empresa mantenha **escrituração contábil regular (Livro Diário e Razão)** demonstrando que o lucro contábil efetivo foi superior ao presumido. Essa é a melhor prática recomendada pelo Rumvex Agente IA.

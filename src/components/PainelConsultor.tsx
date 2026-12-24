@@ -13,7 +13,7 @@ type Linha = {
   consumo: Record<Produto, Consumo>;
 };
 
-const NOMES: Record<Produto, string> = { consultor: 'Consultor completo', escola: 'Escola Murade' };
+const NOMES: Record<Produto, string> = { consultor: 'Consultor completo', escola: 'Escola Rumvex' };
 const fmtCnpj = (c: string) => (/^[0-9A-Z]{14}$/.test(c) ? `${c.slice(0, 2)}.${c.slice(2, 5)}.${c.slice(5, 8)}/${c.slice(8, 12)}-${c.slice(12)}` : c === 'sem-escritorio' ? 'Sem CNPJ informado' : c);
 const mesHoje = () => new Date().toLocaleString('sv-SE', { timeZone: 'America/Sao_Paulo' }).slice(0, 7);
 const n = (v: number) => v.toLocaleString('pt-BR');
@@ -83,7 +83,7 @@ export function PainelConsultor() {
 
   return (
     <div className="mb-5 rounded-xl border-2 border-blue-300 bg-blue-50 p-3 sm:p-4">
-      <h3 className="mb-1 font-semibold">Adicionais pagos: Consultor e Escola Murade</h3>
+      <h3 className="mb-1 font-semibold">Adicionais pagos: Consultor e Escola Rumvex</h3>
       <p className="mb-2 text-xs text-slate-700">Só você vê esta tela. Libere ou desligue cada adicional por escritório (CNPJ) e veja o consumo do mês para cobrar. Escritório sem o Consultor completo recebe só as respostas prontas (sem custo).</p>
 
       <form onSubmit={liberarNovo} className="mb-3 grid gap-2 sm:grid-cols-2">

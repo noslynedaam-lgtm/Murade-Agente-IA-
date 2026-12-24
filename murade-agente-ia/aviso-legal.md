@@ -6,7 +6,7 @@
 
 ## 1. Natureza Informativa e Orientativa
 
-O **Murade Agente IA** é uma plataforma tecnológica de inteligência artificial aplicada, desenhada para atuar como ferramenta de apoio consultivo, pesquisa legislativa, simulação prévia e organização de rotinas nas áreas Fiscal, de Departamento Pessoal Trabalhista e Contábil no território brasileiro.
+O **Rumvex Agente IA** é uma plataforma tecnológica de inteligência artificial aplicada, desenhada para atuar como ferramenta de apoio consultivo, pesquisa legislativa, simulação prévia e organização de rotinas nas áreas Fiscal, de Departamento Pessoal Trabalhista e Contábil no território brasileiro.
 
 Todas as respostas geradas pelo agente, relatórios, cálculos automáticos, fluxogramas e interpretações de normas têm caráter estritamente **informativo, pedagógico e orientativo**.
 
@@ -29,9 +29,9 @@ Diante de tais variáveis, a aplicação de qualquer interpretação legal, enqu
 
 ## 3. Limitação de Responsabilidade
 
-Os desenvolvedores, mantenedores e consultores associados ao projeto Murade Agente IA não assumem responsabilidade direta ou indireta por:
+Os desenvolvedores, mantenedores e consultores associados ao projeto Rumvex Agente IA não assumem responsabilidade direta ou indireta por:
 1. Eventuais penalidades pecuniárias, multas de mora, juros ou autos de infração decorrentes de decisões tomadas com base exclusiva nas simulações ou respostas automatizadas do agente;
 2. Divergências jurisprudenciais ou alterações legislativas supervenientes à data de processamento das informações;
 3. Erros decorrentes de dados imprecisos ou incompletos inseridos pelo usuário nas calculadoras ou prompts do sistema.
 
-**Ao utilizar o Murade Agente IA, o usuário declara estar ciente e de pleno acordo com os termos deste Aviso Legal.**
+**Ao utilizar o Rumvex Agente IA, o usuário declara estar ciente e de pleno acordo com os termos deste Aviso Legal.**

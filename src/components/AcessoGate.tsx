@@ -97,8 +97,12 @@ export const AcessoGate: React.FC<{ children: React.ReactNode }> = ({ children }
   if (!sessao) {
     return (
       <main className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
-        <form onSubmit={enviar} className="w-full max-w-sm rounded-2xl bg-white border border-slate-200 shadow-xl p-7 space-y-4">
-          <h1 className="text-xl font-black text-slate-900 text-center">Murade Agente IA</h1>
+        <form onSubmit={enviar} className="w-full max-w-sm rounded-2xl bg-white border border-slate-200 shadow-xl p-7 space-y-4 overflow-hidden">
+          {/* Marca: a arte do logo só fica sobre #070b15, a cor de fundo dela */}
+          <div className="-mx-7 -mt-7 bg-[#070b15] px-6 pb-4 pt-1 text-center">
+            <img src="/logo-rumvex-fundo-escuro.png?v=1" alt="Rumvex" width={870} height={440} className="mx-auto h-24 w-auto sm:h-28" />
+            <h1 className="text-xs font-semibold tracking-[0.25em] text-[#38BDF8]">AGENTE IA</h1>
+          </div>
           <p className="text-sm text-slate-600 text-center">
             {redefinirSenha ? 'Defina uma nova senha para sua conta.' : convite ? 'Você foi convidado. Crie sua senha para entrar.' : primeiroAcesso ? 'Primeiro acesso: crie o usuário do dono do sistema.' : 'Entre com seu usuário e senha.'}
           </p>

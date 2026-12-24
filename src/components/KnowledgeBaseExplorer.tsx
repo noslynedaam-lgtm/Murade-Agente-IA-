@@ -92,7 +92,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
       <div className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight">
-            Base de Conhecimento Murade IA
+            Base de Conhecimento Rumvex IA
           </h2>
           <p className="text-sm text-slate-500">
             Repositório oficial com manuais práticos e diretrizes das rotinas Fiscais, Trabalhistas e Contábeis brasileiras.
@@ -183,7 +183,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
           <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-200">
             <span className="text-xs font-bold tracking-tight text-slate-800 uppercase flex items-center gap-1.5">
               <Folder className="w-3.5 h-3.5 text-blue-700" />
-              murade-agente-ia/
+              Arquivos da base
             </span>
             <span className="text-[11px] text-slate-400 font-mono">12 arquivos .md</span>
           </div>
@@ -361,7 +361,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
                     ) : (
                       <ShieldAlert className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                     )}
-                    <span className="truncate">{doc.filePath}</span>
+                    <span className="truncate">{doc.filePath.replace(/^murade-agente-ia\//, '')}</span>
                   </span>
                 </button>
               ))}
@@ -376,7 +376,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-mono text-blue-900 font-semibold bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">
-                  {activeDoc.filePath}
+                  {activeDoc.filePath.replace(/^murade-agente-ia\//, '')}
                 </span>
                 {activeDoc.officialLink && (
                   <a

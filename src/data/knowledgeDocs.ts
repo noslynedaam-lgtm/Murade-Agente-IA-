@@ -115,7 +115,7 @@ $$\\text{Fator R} = \\frac{\\text{Folha de Salários dos últimos 12 meses (incl
 - **Se Fator R $\\ge 0,28$ (28%):** Tributa no **Anexo III** (Economia tributária substancial).
 - **Se Fator R $< 0,28$ (28%):** Tributa no **Anexo V**.
 
-> **Dica Murade:** Empresas que faturam sem funcionários formais frequentemente avaliam o valor do Pró-Labore dos sócios para atingir o Fator R de 28%; simule antes, pois o pró-labore também gera INSS e IRRF.
+> **Dica Rumvex:** Empresas que faturam sem funcionários formais frequentemente avaliam o valor do Pró-Labore dos sócios para atingir o Fator R de 28%; simule antes, pois o pró-labore também gera INSS e IRRF.
 
 ---
 
@@ -387,7 +387,7 @@ Quando a empresa optante pelo Lucro Presumido presta serviços para outras pesso
 
 Até o limite de R$ 50.000,00 mensais por pagadora e beneficiário, e para os lucros do período anterior descrito acima, a distribuição não sofre essa retenção, desde que:
 1. O valor distribuído não exceda o Lucro Presumido apurado diminuído dos tributos correspondentes (IRPJ, CSLL, PIS, COFINS, ISS e ICMS); OU
-2. A empresa mantenha **escrituração contábil regular (Livro Diário e Razão)** demonstrando que o lucro contábil efetivo foi superior ao presumido. Essa é a melhor prática recomendada pela consultoria Murade.`
+2. A empresa mantenha **escrituração contábil regular (Livro Diário e Razão)** demonstrando que o lucro contábil efetivo foi superior ao presumido. Essa é a melhor prática recomendada pelo Rumvex Agente IA.`
   },
   {
     id: 'icms-goias',
@@ -432,7 +432,7 @@ Fonte: [Decreto 10.611/2024](https://appasp.economia.go.gov.br/legislacao/arquiv
 - **Não paga** (art. 2º): mercadoria da substituição tributária; tecidos, aviamentos, calçados e motor de popa (Apêndice I); franqueado com compra exclusiva da franqueadora. Matéria-prima para fabricar produto novo é isenta (Anexo IX, art. 6º, CXXIV).
 - A redução para 11% não vale para combustível, milho, sorgo e soja em grãos, cana e couro verde ou salgado (art. 3º).
 - DARE separado, código **4502**, até o dia 10 do 2º mês seguinte ao da entrada (art. 5º). A devolução desconta (art. 7º).
-- No Murad Fiscal: Módulo Federal, quadro "Simples Nacional · DIFAL de Goiás na compra de outro estado".
+- No Rumvex Fiscal: Módulo Federal, quadro "Simples Nacional · DIFAL de Goiás na compra de outro estado".
 
 ## 5. Venda para consumidor final de Goiás por empresa de outro estado
 - O remetente paga a diferença entre a alíquota interna e a interestadual (RCTE, Anexo XV, art. 1º; art. 20, § 1º, IV, "c").
@@ -785,7 +785,7 @@ São os eventos disparados por atos pontuais da rotina trabalhista. **Conferidos
 
 > **Fontes:** estrutura de fases confirmada em várias fontes oficiais e de apoio (Manual de Orientação do eSocial — itens 9.1/9.2/10.1; jornalcontabil.com.br sobre a Fase 1 do Grupo 3; vriconsulting.com.br sobre o item 10.1 do MOS). O caminho de menu do item 4 abaixo foi **conferido ao vivo, direto no portal oficial, por print do usuário em 03/11/2026** — é a fonte mais confiável que existe porque veio da tela real.
 
-Quando o Murade DP (ou qualquer outro sistema) tenta transmitir a folha de um funcionário (S-1200) e o eSocial rejeita, a causa quase sempre é a mesma: falta alguma coisa nas **3 fases obrigatórias**, que têm que ser cumpridas **nesta ordem**:
+Quando o Rumvex DP (ou qualquer outro sistema) tenta transmitir a folha de um funcionário (S-1200) e o eSocial rejeita, a causa quase sempre é a mesma: falta alguma coisa nas **3 fases obrigatórias**, que têm que ser cumpridas **nesta ordem**:
 
 1. **Fase 1 — Eventos de Tabelas** (cadastro "de base" da empresa, feito uma vez e atualizado só quando muda algo):
    - **S-1000** — Informações do Empregador/Contribuinte (dados cadastrais e classificação tributária).
@@ -806,10 +806,10 @@ Quando o Murade DP (ou qualquer outro sistema) tenta transmitir a folha de um fu
 1. No portal, vá em **Empregador/Contribuinte → Tabelas → Tabela de Lotações Tributárias**.
 2. Na tela de busca, **não** procure pelo campo "Código" (esse é o código interno da lotação, que só existe depois de cadastrada). Em vez disso, selecione **"Tipo de Inscrição" = CNPJ** e digite o **"Número de Inscrição"** (o CNPJ da empresa, só números, sem ponto/barra/traço) no campo ao lado.
 3. Clique na lupa de buscar.
-4. **Se aparecer um resultado:** a lotação já existe — anote o código dela e informe esse código no sistema de folha (no Murade DP, é o campo "codLotacao vigente" dentro da Etapa 3 da tela do eSocial).
+4. **Se aparecer um resultado:** a lotação já existe — anote o código dela e informe esse código no sistema de folha (no Rumvex DP, é o campo "codLotacao vigente" dentro da Etapa 3 da tela do eSocial).
 5. **Se não aparecer nada:** aí sim a empresa realmente não tem lotação cadastrada, e isso precisa ser corrigido antes de qualquer S-1200 ser aceito. Clique em **"Cadastrar nova Lotação"** e preencha o tipo de lotação (geralmente tipo 01, para pessoa jurídica comum, salvo situação diferente), o FPAS e o Código de Terceiros — esses dois últimos dependem da atividade e da classificação tributária da empresa, então **não devem ser adivinhados**: confira com o responsável tributário/contador da empresa ou no sistema de origem (ex.: Alterdata) de onde a empresa migrou, porque lá normalmente já existe esse cadastro configurado.
 
-**Atenção para quem está migrando de outro sistema (ex.: Alterdata) para o Murade DP:** o cadastro de FPAS/Código de Terceiros que aparece dentro do Alterdata é a configuração *local* que o Alterdata usa para montar e enviar o evento S-1020 — **não é a lotação em si**. Se a folha dessa empresa vem sendo transmitida mensalmente sem erro pelo Alterdata, o S-1020 correspondente **já deve estar registrado no eSocial**; nesse caso, o problema mais comum é simplesmente não achar esse registro na busca (CNPJ digitado errado, ou usuário logado na empresa errada quando há procuração para várias empresas).
+**Atenção para quem está migrando de outro sistema (ex.: Alterdata) para o Rumvex DP:** o cadastro de FPAS/Código de Terceiros que aparece dentro do Alterdata é a configuração *local* que o Alterdata usa para montar e enviar o evento S-1020 — **não é a lotação em si**. Se a folha dessa empresa vem sendo transmitida mensalmente sem erro pelo Alterdata, o S-1020 correspondente **já deve estar registrado no eSocial**; nesse caso, o problema mais comum é simplesmente não achar esse registro na busca (CNPJ digitado errado, ou usuário logado na empresa errada quando há procuração para várias empresas).
 
 **Para confirmar se a folha está sendo realmente aceita (e não só "enviada" por um sistema terceiro):** no Portal Web do eSocial, o caminho usual é **Folha de Pagamentos → Gestão da Folha** para consultar os eventos S-1200/S-1210 já processados, e o menu **"Download"** para baixar o recibo/XML de eventos aceitos com sucesso. Um evento que o eSocial recusou **não aparece** nessa consulta de download — nesse caso é preciso olhar o retorno/erro do próprio lote enviado.`
   },
@@ -1114,7 +1114,7 @@ A malha fina corporativa da Receita Federal processa automaticamente os cruzamen
 
 ## 1. Natureza Informativa e Orientativa
 
-O **Murade Agente IA** é uma plataforma tecnológica de inteligência artificial aplicada, desenhada para atuar como ferramenta de apoio consultivo, pesquisa legislativa, simulação prévia e organização de rotinas nas áreas Fiscal, de Departamento Pessoal Trabalhista e Contábil no território brasileiro.
+O **Rumvex Agente IA** é uma plataforma tecnológica de inteligência artificial aplicada, desenhada para atuar como ferramenta de apoio consultivo, pesquisa legislativa, simulação prévia e organização de rotinas nas áreas Fiscal, de Departamento Pessoal Trabalhista e Contábil no território brasileiro.
 
 Todas as respostas geradas pelo agente, relatórios, cálculos automáticos, fluxogramas e interpretações de normas têm caráter estritamente **informativo, pedagógico e orientativo**.
 

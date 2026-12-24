@@ -2,7 +2,7 @@
 
 Um "contador dentro do sistema": a pessoa pergunta, o Consultor responde **o que é certo, por quê (lei, artigo e link oficial)** e, quando o sistema chamador tiver uma ferramenta para isso, oferece **"quer que eu faça para você?"**.
 
-Serviço: Murade Agente IA (`server.ts`). Código em `src/server/consultor/`.
+Serviço: Rumvex Agente IA (`server.ts`). Código em `src/server/consultor/`.
 
 ## Configuração (Render)
 
@@ -160,7 +160,7 @@ Rotas **só do dono do sistema** (sessão do Agente IA; `exigirDono` em `src/ser
 - `POST /api/consultor/dono/liberacao` — `{ escritorio, produto, liberado, nome?, plano?, observacao?, confirmar? }`. **Desligar exige `confirmar: true`** (segunda confirmação). Se o banco falhar, nada é alterado (não grava só na memória).
 - `GET /api/consultor/dono/consumo.csv?mes=AAAA-MM` — CSV (`;`, UTF-8 com BOM, células com fórmula neutralizadas).
 
-Tela: botão **"Usuários e empresas"** no topo (só aparece para o dono) → quadro azul **"Adicionais pagos: Consultor e Escola Murade"**: campo CNPJ + nome + plano + caixas Consultor/Escola + botão **Liberar**; seletor do mês; botão **Exportar CSV**; em cada escritório, dois botões (Consultor completo / Escola Murade) que alternam LIBERADO/desligado — desligar pede confirmação e depois os 4 últimos caracteres do CNPJ.
+Tela: botão **"Usuários e empresas"** no topo (só aparece para o dono) → quadro azul **"Adicionais pagos: Consultor e Escola Rumvex"**: campo CNPJ + nome + plano + caixas Consultor/Escola + botão **Liberar**; seletor do mês; botão **Exportar CSV**; em cada escritório, dois botões (Consultor completo / Escola Murade) que alternam LIBERADO/desligado — desligar pede confirmação e depois os 4 últimos caracteres do CNPJ.
 
 ## `GET /api/consultor/nao-respondidas?limite=100`
 

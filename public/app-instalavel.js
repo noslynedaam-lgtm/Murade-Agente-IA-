@@ -45,7 +45,7 @@
     b.textContent = 'Instalar aplicativo no computador';
     b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:2147483000;background:#0f2444;color:#fff;border:1px solid #F2D26E;border-radius:10px;padding:10px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)';
     b.onclick = function () {
-      if (!evento) { b.textContent = 'No menu do navegador (⋮ ou ⋯), escolha “Instalar Murade Agente IA”'; b.style.maxWidth = '280px'; b.style.textAlign = 'left'; return; }
+      if (!evento) { b.textContent = 'No menu do navegador (⋮ ou ⋯), escolha “Instalar Rumvex Agente IA”'; b.style.maxWidth = '280px'; b.style.textAlign = 'left'; return; }
       evento.prompt(); evento.userChoice.finally(function () { b.remove(); evento = null; });
     };
     document.body.appendChild(b);

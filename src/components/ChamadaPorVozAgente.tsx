@@ -237,7 +237,7 @@ export default function ChamadaPorVozAgente() {
         aria-pressed={ligada}
         className={`flex h-9 min-w-[3.6rem] items-center justify-center gap-1 rounded-full border-2 px-2 text-xs font-bold shadow-lg transition active:scale-95 ${ligada ? 'border-emerald-400 bg-[#0a2342] text-white' : 'border-rose-300 bg-white/95 text-rose-700'}`}
         title={ligada ? 'Escutando. Toque para DESLIGAR a voz.' : 'Voz desligada. Toque para LIGAR.'}
-        aria-label="Agente Murade por voz"
+        aria-label="Agente Murad por voz"
       >
         {ligada ? '👂 ligada' : '🔇 desligada'}
       </button>

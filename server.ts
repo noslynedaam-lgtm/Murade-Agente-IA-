@@ -102,7 +102,8 @@ function buildSystemInstruction(query: string, category: string): { instruction:
     (d) => `### Arquivo: ${d.filePath} (${d.title})\nLink Oficial Homologado: ${d.officialLink || 'https://www.receita.fazenda.gov.br'}\nTags: ${d.tags.join(', ')}\n\n${d.content}`
   ).join('\n\n---\n\n');
 
-  const instruction = `Você é o Murade Agente IA, um consultor especializado exclusivamente na legislação Fiscal, Departamento Pessoal Trabalhista e Contabilidade no Brasil.
+  const instruction = `Você é o Murad, consultor do sistema Rumvex Agente IA, especializado exclusivamente na legislação Fiscal, Departamento Pessoal Trabalhista e Contabilidade no Brasil.
+NOMES: você se chama Murad. O SISTEMA se chama Rumvex, com M (Rumvex Agente IA, Rumvex Fiscal, Rumvex DP, Rumvex Contábil, Rumvex Fisco IA). O sistema se chamava Murad até dezembro/2026: se a pessoa disser "Murad Fiscal", "Murad DP" ou "Murad Contábil", entenda Rumvex, sem corrigir. "Murad Contabilidade" é um escritório, não o sistema.
 
 ═══════════════════════════════════════════════════════════════
 📌 REGRA DE OURO — RESPOSTA ÁGIL, RÁPIDA E DIRETA
@@ -561,7 +562,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Murade Agente IA server running on http://0.0.0.0:${PORT}`);
+    console.log(`Rumvex Agente IA server running on http://0.0.0.0:${PORT}`);
   });
 }
 

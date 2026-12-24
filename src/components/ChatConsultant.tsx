@@ -244,7 +244,7 @@ export const ChatConsultant: React.FC<ChatConsultantProps> = ({
       id: 'welcome',
       role: 'assistant',
       category: 'all',
-      content: `Olá! Sou o **Murade Agente IA**, seu consultor técnico especializado em legislação Fiscal, Departamento Pessoal Trabalhista e Contabilidade no Brasil.
+      content: `Olá! Sou o **Murad**, do **Rumvex Agente IA**, seu consultor técnico especializado em legislação Fiscal, Departamento Pessoal Trabalhista e Contabilidade no Brasil.
 
 📌 **Regra Principal de Rigor — Nunca Inventar Informação:**
 Respondo **somente** com as informações registradas nos arquivos da Base de Conhecimento. Se eu não encontrar a resposta nos arquivos, direi com clareza: *"Não tenho essa informação na base de conhecimento. Consulte a fonte oficial abaixo."* Nunca invento, adivinho ou utilizo dados fora dos arquivos homologados.
@@ -387,7 +387,7 @@ Como posso orientar sua demanda hoje?
 
   // Test Human Voice button
   const handleTestVoice = () => {
-    const testMsg = 'Olá! Esta é a voz humana oficial do Murade Agente IA para todas as respostas e pareceres.';
+    const testMsg = 'Olá! Esta é a voz humana oficial do Rumvex Agente IA para todas as respostas e pareceres.';
     handleSpeak('test-voice', testMsg);
   };
 
@@ -1121,7 +1121,7 @@ Como posso orientar sua demanda hoje?
                 <div className="flex items-center justify-between gap-4 mb-2 pb-1.5 border-b border-slate-200/50">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-xs tracking-tight">
-                      {msg.role === 'user' ? 'Sua Consulta' : 'Murade Agente IA'}
+                      {msg.role === 'user' ? 'Sua Consulta' : 'Rumvex Agente IA'}
                     </span>
                     {msg.category && msg.category !== 'all' && (
                       <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded font-semibold uppercase ${
@@ -1239,9 +1239,9 @@ Como posso orientar sua demanda hoje?
                         <button
                           onClick={() => onOpenDoc(doc.id)}
                           className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 bg-blue-50 text-blue-900 rounded border border-blue-200 hover:bg-blue-100 transition-colors cursor-pointer"
-                          title={`Ver arquivo na base: ${doc.filePath}`}
+                          title={`Ver arquivo na base: ${doc.filePath.replace(/^murade-agente-ia\//, '')}`}
                         >
-                          <span>📄 {doc.filePath}</span>
+                          <span>📄 {doc.filePath.replace(/^murade-agente-ia\//, '')}</span>
                         </button>
                         {doc.officialLink && (
                           <a
@@ -1297,7 +1297,7 @@ Como posso orientar sua demanda hoje?
               <div className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin shrink-0" />
               <div className="flex flex-col">
                 <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  ⚡ Murade Agente IA respondendo com máxima agilidade...
+                  ⚡ Rumvex Agente IA respondendo com máxima agilidade...
                 </span>
                 <span className="text-[11px] text-slate-500">
                   Consultando legislação para o modo <strong>{activeConfig.title}</strong> e formulando parecer direto.
@@ -1471,7 +1471,7 @@ Como posso orientar sua demanda hoje?
               <Volume2 className="w-4 h-4 text-blue-700 animate-pulse shrink-0" />
               <div>
                 <span className="font-semibold text-blue-900">
-                  Murade Agente IA está respondendo em voz alta para você...
+                  Rumvex Agente IA está respondendo em voz alta para você...
                 </span>
                 <span className="text-blue-700/80 ml-1.5 text-[11px] hidden sm:inline">
                   (Áudio em português brasileiro)
