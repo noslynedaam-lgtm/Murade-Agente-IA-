@@ -4,9 +4,10 @@ import type { Express, Request, Response } from 'express';
 
 // Contas PRÓPRIAS do Agente IA (login independente), no mesmo modelo de escritórios do Fiscal e do DP:
 // dono do sistema → escritórios (cada um com equipe e limite de usuários) → usuários.
-// Só ativa com DATABASE_URL. Sem ele, o Agente segue entrando pela conta do DP (modo anterior).
+// Só ativa com AGENTE_CONTAS_PROPRIAS=ligada E DATABASE_URL. Ligar o banco (para guardar leis, notícias e histórico) NÃO muda o login:
+// sem a chave própria, o Agente segue entrando pela conta do DP.
 let pool: pg.Pool | null = null;
-export const contasAtivas = (): boolean => Boolean(process.env.DATABASE_URL);
+export const contasAtivas = (): boolean => process.env.AGENTE_CONTAS_PROPRIAS === 'ligada' && Boolean(process.env.DATABASE_URL);
 function db(): pg.Pool {
   if (!pool) pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 4, ssl: /localhost|127\.0\.0\.1/.test(process.env.DATABASE_URL || '') ? undefined : { rejectUnauthorized: false } });
   return pool;

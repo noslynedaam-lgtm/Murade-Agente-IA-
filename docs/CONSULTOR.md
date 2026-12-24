@@ -10,7 +10,8 @@ Serviço: Rumvex Agente IA (`server.ts`). Código em `src/server/consultor/`.
 | --- | --- | --- |
 | `MURADE_CONSULTOR_TOKEN` | sim | Segredo compartilhado com os outros sistemas. Sem ela, as rotas respondem **503 "não configurado"** e o robô conferidor não roda. |
 | `GEMINI_API_KEY` | sim (já existe) | Modelo. Sem ela, `/perguntar` responde 503 e o conferidor registra "não testado". |
-| `DATABASE_URL` | recomendada (já existe) | Grava o registro e a saúde no Postgres (tabelas `consultor_registros` e `consultor_saude`, criadas sozinhas). Sem ela, fica em memória (últimas 500 consultas) e some no reinício. |
+| `DATABASE_URL` | recomendada | **Só para guardar**: registro, saúde, cache, consumo, leis baixadas e notícias (tabelas criadas sozinhas). Sem ela, fica em memória e some no reinício. **Não muda o login.** |
+| `AGENTE_CONTAS_PROPRIAS=ligada` | não (desligada) | Liga o login com contas próprias do Agente. Só tem efeito junto com `DATABASE_URL`. Sem ela, o login continua pela conta do DP. |
 | `CONSULTOR_CONFERIDOR=desligado` | não | Desliga o robô conferidor diário. |
 | `MURADE_CONSULTOR_LIBERADOS_PADRAO` | recomendada | CNPJs (separados por vírgula) liberados de saída nos **dois** adicionais (`consultor` e `escola`): o escritório do dono e o da contadora. Nenhum CNPJ fica fixo no código. Um registro feito na tela do dono prevalece sobre esta lista. |
 
