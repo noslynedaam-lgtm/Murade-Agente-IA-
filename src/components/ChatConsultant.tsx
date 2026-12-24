@@ -1,3 +1,4 @@
+import { NOME_ASSISTENTE, VOCATIVOS_DO_NOME } from '../utils/marca';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { falarHumana, pararHumana } from '../utils/vozHumana';
 import { EVENTO_AGENTE_PAROU, ehComandoParar, pararTudo } from '../utils/agenteParar';
@@ -244,7 +245,7 @@ export const ChatConsultant: React.FC<ChatConsultantProps> = ({
       id: 'welcome',
       role: 'assistant',
       category: 'all',
-      content: `Olá! Sou o **Murad**, do **Rumvex Agente IA**, seu consultor técnico especializado em legislação Fiscal, Departamento Pessoal Trabalhista e Contabilidade no Brasil.
+      content: `Olá! Sou a **${NOME_ASSISTENTE}**, do **Agente IA**, sua consultora técnica especializada em legislação Fiscal, Departamento Pessoal Trabalhista e Contabilidade no Brasil.
 
 📌 **Regra Principal de Rigor — Nunca Inventar Informação:**
 Respondo **somente** com as informações registradas nos arquivos da Base de Conhecimento. Se eu não encontrar a resposta nos arquivos, direi com clareza: *"Não tenho essa informação na base de conhecimento. Consulte a fonte oficial abaixo."* Nunca invento, adivinho ou utilizo dados fora dos arquivos homologados.
@@ -387,7 +388,7 @@ Como posso orientar sua demanda hoje?
 
   // Test Human Voice button
   const handleTestVoice = () => {
-    const testMsg = 'Olá! Esta é a voz humana oficial do Rumvex Agente IA para todas as respostas e pareceres.';
+    const testMsg = 'Olá! Esta é a voz humana oficial do Agente IA para todas as respostas e pareceres.';
     handleSpeak('test-voice', testMsg);
   };
 
@@ -395,7 +396,7 @@ Como posso orientar sua demanda hoje?
     const queryText = (textToSend || input).trim();
     if (!queryText) return;
     // "Para" (falado ou digitado): para tudo NA HORA, aqui no navegador, sem ir ao servidor nem à IA. Responde só "Ok, parei." (texto).
-    if (ehComandoParar(queryText, ['agente', 'murade', 'murad', 'consultor', 'consultora'])) {
+    if (ehComandoParar(queryText, ['agente', ...VOCATIVOS_DO_NOME, 'consultor', 'consultora'])) {
       const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
       stopAudioPlayback();
       const r = pararTudo('texto');
@@ -1121,7 +1122,7 @@ Como posso orientar sua demanda hoje?
                 <div className="flex items-center justify-between gap-4 mb-2 pb-1.5 border-b border-slate-200/50">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-xs tracking-tight">
-                      {msg.role === 'user' ? 'Sua Consulta' : 'Rumvex Agente IA'}
+                      {msg.role === 'user' ? 'Sua Consulta' : 'Agente IA'}
                     </span>
                     {msg.category && msg.category !== 'all' && (
                       <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded font-semibold uppercase ${
@@ -1297,7 +1298,7 @@ Como posso orientar sua demanda hoje?
               <div className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin shrink-0" />
               <div className="flex flex-col">
                 <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  ⚡ Rumvex Agente IA respondendo com máxima agilidade...
+                  ⚡ Agente IA respondendo com máxima agilidade...
                 </span>
                 <span className="text-[11px] text-slate-500">
                   Consultando legislação para o modo <strong>{activeConfig.title}</strong> e formulando parecer direto.
@@ -1471,7 +1472,7 @@ Como posso orientar sua demanda hoje?
               <Volume2 className="w-4 h-4 text-blue-700 animate-pulse shrink-0" />
               <div>
                 <span className="font-semibold text-blue-900">
-                  Rumvex Agente IA está respondendo em voz alta para você...
+                  Agente IA está respondendo em voz alta para você...
                 </span>
                 <span className="text-blue-700/80 ml-1.5 text-[11px] hidden sm:inline">
                   (Áudio em português brasileiro)

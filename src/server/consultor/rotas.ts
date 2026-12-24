@@ -1,5 +1,6 @@
 // Rotas do Consultor Murade para os outros sistemas (Fiscal, DP, Contábil, Fisco IA).
 // Autenticação por cabeçalho x-murade-consultor-token comparado em tempo constante com MURADE_CONSULTOR_TOKEN.
+import { NOME_ASSISTENTE } from '../../utils/marca';
 import crypto from 'node:crypto';
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import type { Armazem, Consumo, Liberacao } from './registro';
@@ -30,7 +31,7 @@ export function exigirTokenConsultor(lerToken: () => string | undefined = () => 
   return (req: Request, res: Response, next: NextFunction) => {
     const esperado = lerToken();
     if (!esperado) {
-      res.status(503).json({ erro: 'Consultor Murade não configurado (falta MURADE_CONSULTOR_TOKEN no servidor).' });
+      res.status(503).json({ erro: `Consultor ${NOME_ASSISTENTE} não configurado (falta MURADE_CONSULTOR_TOKEN no servidor).` });
       return;
     }
     const recebido = req.header('x-murade-consultor-token') ?? '';
@@ -79,7 +80,7 @@ export function registrarRotasConsultor(
       res.status(indisponivel ? 503 : 200).json(indisponivel ? { erro: 'Serviço de IA indisponível no momento.', ...resposta } : resposta);
     } catch (e) {
       console.error('[consultor] erro na rota perguntar:', (e as Error)?.message);
-      res.status(500).json({ erro: 'Erro interno no Consultor Murade.' });
+      res.status(500).json({ erro: `Erro interno no Consultor ${NOME_ASSISTENTE}.` });
     }
   });
 

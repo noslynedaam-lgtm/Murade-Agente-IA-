@@ -680,7 +680,7 @@ export const OfficialLegislationPortal: React.FC<OfficialLegislationPortalProps>
               <span>Consultor Especialista IA</span>
             </div>
             <p className="text-[11px] text-slate-600 leading-snug">
-              Tem dúvidas na interpretação de um artigo ou prazo? O Rumvex Agente IA responde estritamente com base nos arquivos oficiais sem inventar dados.
+              Tem dúvidas na interpretação de um artigo ou prazo? O Agente IA responde estritamente com base nos arquivos oficiais sem inventar dados.
             </p>
             <button
               onClick={onOpenChat}
@@ -861,7 +861,7 @@ export const OfficialLegislationPortal: React.FC<OfficialLegislationPortalProps>
                   <button
                     onClick={() => onAskAgent(link.agentPrompt)}
                     className="w-full py-1.5 px-2.5 rounded-lg bg-[#f0f4f9] hover:bg-blue-100/80 border border-blue-200/80 text-[11px] font-semibold text-blue-950 flex items-center justify-between transition-colors cursor-pointer group/btn"
-                    title="Consultar parecer técnico com o Rumvex Agente IA"
+                    title="Consultar parecer técnico com o Agente IA"
                   >
                     <span className="flex items-center gap-1.5 truncate">
                       <Bot className="w-3.5 h-3.5 text-blue-700 shrink-0" />
@@ -946,7 +946,7 @@ export const OfficialLegislationPortal: React.FC<OfficialLegislationPortalProps>
                 Informações de caráter público e governamental. As consultas com a inteligência artificial não substituem parecer de contador ou advogado habilitado.
               </span>
               <span className="font-mono text-slate-400 shrink-0">
-                Rumvex Agente IA · Sistema Fiscal & Contábil
+                Agente IA · Sistema Fiscal & Contábil
               </span>
             </div>
           </div>

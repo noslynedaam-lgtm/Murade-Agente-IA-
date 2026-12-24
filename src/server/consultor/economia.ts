@@ -1,4 +1,5 @@
 // Economia de crédito do Gemini: respostas prontas (conferidas) e cache das respostas da IA.
+import { NOME_ASSISTENTE } from '../../utils/marca';
 import crypto from 'node:crypto';
 import { KNOWLEDGE_BASE_DOCS } from '../../data/knowledgeDocs';
 import { urlOficial } from './fontes';
@@ -131,7 +132,7 @@ function montar(pr: RespostaPronta, texto: string, p?: PerguntaConsultor): Respo
 }
 
 export const AVISO_RESPOSTA_GERAL =
-  'Esta é a regra geral. Para analisar o caso da sua empresa, use o Consultor Murade completo (adicional) ou fale com o contador responsável.';
+  `Esta é a regra geral. Para analisar o caso da sua empresa, use o Consultor ${NOME_ASSISTENTE} completo (adicional) ou fale com o contador responsável.`;
 
 /** Decide se a pergunta pode ser respondida por uma resposta pronta, sem IA. */
 export function decidirPronta(p: PerguntaConsultor, prontas?: RespostaPronta[]): DecisaoPronta {

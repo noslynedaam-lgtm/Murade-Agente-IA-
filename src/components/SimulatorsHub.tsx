@@ -1,3 +1,4 @@
+import { NOME_ASSISTENTE } from '../utils/marca';
 import React, { useState } from 'react';
 import {
   Percent,
@@ -188,7 +189,7 @@ export const SimulatorsHub: React.FC<SimulatorsHubProps> = ({ onAskAgent }) => {
                 }
                 className="w-full flex items-center justify-center gap-2 py-2.5 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-500 transition-colors cursor-pointer shadow-xs"
               >
-                <span>Pedir Parecer do Agente Murad</span>
+                <span>Pedir Parecer do Agente {NOME_ASSISTENTE}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

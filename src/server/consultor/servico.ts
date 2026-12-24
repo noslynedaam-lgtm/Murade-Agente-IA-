@@ -2,6 +2,7 @@
 // 1) resposta pronta conferida (sem custo) → 2) cache de resposta da IA (sem custo) →
 // 3) escritório sem o adicional "consultor" liberado: para aqui (liberado:false) →
 // 4) IA: escolher blocos da base → perguntar ao modelo → validar → guardar no cache (se genérica) → registrar e contar consumo.
+import { NOME_ASSISTENTE } from '../../utils/marca';
 import { escolherBlocos, type Gerador } from './cerebro';
 import { chaveCache, decidirPronta, perguntaGenerica, podeGravarCache, respostaParaCache, VALIDADE_CACHE_DIAS, VERSAO_BASE } from './economia';
 import { cnpjValido, criarLiberacoes, MENSAGEM_NAO_LIBERADO, normalizarCnpj, type Liberacoes } from './liberacao';
@@ -24,7 +25,7 @@ export function respostaNaoLiberada(p: PerguntaConsultor): RespostaConsultor {
     fontes: [],
     confianca: 'baixa',
     encaminharContador: true,
-    motivoEncaminhamento: 'O Consultor Murade completo não está liberado para este escritório.',
+    motivoEncaminhamento: `O Consultor ${NOME_ASSISTENTE} completo não está liberado para este escritório.`,
     acoesSugeridas: [],
     avisoResponsabilidade: AVISO_RESPONSABILIDADE,
     origem: 'bloqueado',
@@ -35,7 +36,7 @@ export function respostaNaoLiberada(p: PerguntaConsultor): RespostaConsultor {
 
 export function respostaIndisponivel(p: PerguntaConsultor): RespostaConsultor {
   return {
-    resposta: 'O Consultor Murade está temporariamente indisponível (serviço de IA fora do ar). Tente de novo em alguns minutos ou fale com o contador responsável.',
+    resposta: `O Consultor ${NOME_ASSISTENTE} está temporariamente indisponível (serviço de IA fora do ar). Tente de novo em alguns minutos ou fale com o contador responsável.`,
     area: p.sistema === 'dp' ? 'dp' : p.sistema === 'contabil' ? 'contabil' : p.sistema === 'fiscal' ? 'fiscal' : 'outro',
     fontes: [],
     confianca: 'baixa',

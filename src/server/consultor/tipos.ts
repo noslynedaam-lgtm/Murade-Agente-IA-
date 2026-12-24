@@ -1,4 +1,5 @@
 // Contrato do Consultor Murade (ver docs/CONSULTOR.md).
+import { NOME_ASSISTENTE } from '../../utils/marca';
 
 export const SISTEMAS = ['fiscal', 'dp', 'contabil', 'fiscoia'] as const;
 export type Sistema = (typeof SISTEMAS)[number];
@@ -12,7 +13,7 @@ export type Confianca = (typeof CONFIANCAS)[number];
 export const REGIMES = ['simples', 'presumido', 'real', 'mei'] as const;
 
 export const AVISO_RESPONSABILIDADE =
-  'Orientação do Consultor Murade com base na legislação citada. A decisão final é do contador responsável (CRC).';
+  `Orientação do Consultor ${NOME_ASSISTENTE} com base na legislação citada. A decisão final é do contador responsável (CRC).`;
 
 export type ContextoEmpresa = {
   cnpj?: string;

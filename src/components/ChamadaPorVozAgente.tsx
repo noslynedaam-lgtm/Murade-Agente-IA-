@@ -1,3 +1,5 @@
+import { NOME_ASSISTENTE } from '../utils/marca';
+import { chamouAssistente, semNomeDaAssistente, VOCATIVOS_DO_NOME } from '../utils/marca';
 import { useEffect, useRef, useState } from 'react';
 import { EVENTO_MICROFONE_CHAT, microfoneDoChatAtivo } from '../utils/microfoneChat';
 import { falarHumana, pararHumana, humanaFalando, ajustarVoz, bipRapido, prepararVoz, respostaRapida } from '../utils/vozHumana';
@@ -27,7 +29,7 @@ const textoSemMarcas = (t: string): string => String(t || '')
   .trim();
 const limparTextoVoz = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 // Nomes com que a pessoa chama a Agente antes do comando ("Agente, para").
-const NOMES_CHAMADA = ['agente', 'murade', 'murad', 'consultor', 'consultora'];
+const NOMES_CHAMADA = ['agente', ...VOCATIVOS_DO_NOME, 'consultor', 'consultora'];
 
 export default function ChamadaPorVozAgente() {
   const [ligada, setLigada] = useState<boolean>(() => {
@@ -150,7 +152,7 @@ export default function ChamadaPorVozAgente() {
     // Um microfone por vez: enquanto o microfone do chat ouve, a chamada por voz pausa.
     if (!ligada || !SR || micChat) return;
     const limpar = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-    const chamada = /\b(agente|murade|murad|consultor|consultora)\b/;
+    const chamada = { test: (t: string) => /\b(agente|consultor|consultora)\b/.test(t) || chamouAssistente(t) };
     let ativo = true;
     let tempoComando: number | undefined;
     const tempoPreparo = window.setTimeout(() => { void prepararVoz(); }, 2500);
@@ -198,7 +200,7 @@ export default function ChamadaPorVozAgente() {
             window.clearTimeout(tempoComando);
             agendarSubmissao(bruto.trim());
           } else if (chamada.test(texto)) {
-            const resto = bruto.replace(/^[\s,.!?]*(agente|murade|murad|consultor|consultora)[\s,.!?:-]*/i, '').trim();
+            const resto = semNomeDaAssistente(bruto.replace(/^[\s,.!?]*(agente|consultor|consultora)[\s,.!?:-]*/i, ''));
             if (resto.split(' ').length >= 3) agendarSubmissao(resto);
             else {
               bipRapido(); falar('Pois não?');
@@ -237,7 +239,7 @@ export default function ChamadaPorVozAgente() {
         aria-pressed={ligada}
         className={`flex h-9 min-w-[3.6rem] items-center justify-center gap-1 rounded-full border-2 px-2 text-xs font-bold shadow-lg transition active:scale-95 ${ligada ? 'border-emerald-400 bg-[#0a2342] text-white' : 'border-rose-300 bg-white/95 text-rose-700'}`}
         title={ligada ? 'Escutando. Toque para DESLIGAR a voz.' : 'Voz desligada. Toque para LIGAR.'}
-        aria-label="Agente Murad por voz"
+        aria-label={`Agente ${NOME_ASSISTENTE} por voz`}
       >
         {ligada ? '👂 ligada' : '🔇 desligada'}
       </button>

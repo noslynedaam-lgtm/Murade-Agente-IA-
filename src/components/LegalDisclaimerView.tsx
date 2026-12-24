@@ -35,7 +35,7 @@ export const LegalDisclaimerView: React.FC<LegalDisclaimerViewProps> = ({ onBack
         </div>
 
         <p className="text-sm sm:text-base text-amber-900 leading-relaxed font-medium mb-4">
-          O Rumvex Agente IA é um sistema de apoio e orientação consultiva fundamentado exclusivamente nas legislações e manuais da sua base de conhecimento. Suas respostas não configuram parecer contábil vinculante, auditoria formal ou aconselhamento jurídico privativo.
+          O Agente IA é um sistema de apoio e orientação consultiva fundamentado exclusivamente nas legislações e manuais da sua base de conhecimento. Suas respostas não configuram parecer contábil vinculante, auditoria formal ou aconselhamento jurídico privativo.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-amber-200">

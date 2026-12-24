@@ -3,13 +3,14 @@
 // - 'escola': Escola Murade (cursos para iniciantes dentro dos sistemas).
 // Quem decide é o dono do sistema (tela do dono). MURADE_CONSULTOR_LIBERADOS_PADRAO libera de saída
 // os escritórios da lista (CNPJs separados por vírgula) nos dois produtos; um registro na tabela prevalece.
+import { NOME_ASSISTENTE } from '../../utils/marca';
 import type { Armazem, Liberacao } from './registro';
 
 export const PRODUTOS = ['consultor', 'escola'] as const;
 export type Produto = (typeof PRODUTOS)[number];
 
-export const MENSAGEM_NAO_LIBERADO = 'O Consultor Murade completo é um adicional. Fale com o seu fornecedor para liberar.';
-export const MENSAGEM_ESCOLA_NAO_LIBERADA = 'A Escola Murade é um adicional. Fale com o seu fornecedor para liberar.';
+export const MENSAGEM_NAO_LIBERADO = `O Consultor ${NOME_ASSISTENTE} completo é um adicional. Fale com o seu fornecedor para liberar.`;
+export const MENSAGEM_ESCOLA_NAO_LIBERADA = 'A Escola Rumvex é um adicional. Fale com o seu fornecedor para liberar.';
 
 /** CNPJ só com letras/números, maiúsculo (aceita o CNPJ alfanumérico). */
 export function normalizarCnpj(v: unknown): string {

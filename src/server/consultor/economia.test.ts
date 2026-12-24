@@ -239,7 +239,7 @@ test('liberação: escritório sem o adicional recebe prontas, e o que precisari
     assert.equal(bloq.j.origem, 'bloqueado');
     assert.equal(bloq.j.custoIA, false);
     assert.equal(bloq.j.resposta, MENSAGEM_NAO_LIBERADO);
-    assert.equal(bloq.j.resposta, 'O Consultor Murade completo é um adicional. Fale com o seu fornecedor para liberar.');
+    assert.equal(bloq.j.resposta, 'O Consultor Vex completo é um adicional. Fale com o seu fornecedor para liberar.');
     // Sem escritório: também não usa IA.
     const sem = await s.perguntar({ pergunta: 'Como contabilizar o arrendamento mercantil?' });
     assert.equal(sem.j.liberado, false);
@@ -266,7 +266,7 @@ test('liberação: GET /liberado por produto (sem produto = consultor), token ob
     assert.deepEqual([j.produto, j.liberado], ['escola', true], 'lista padrão vale para os dois produtos');
     j = await (await s.chamar(`/api/consultor/liberado?escritorio=${NAO}&produto=escola`)).json();
     assert.equal(j.liberado, false);
-    assert.match(j.mensagem, /Escola Murade é um adicional/);
+    assert.match(j.mensagem, /Escola Rumvex é um adicional/);
     assert.equal((await s.chamar(`/api/consultor/liberado?escritorio=${LIB}&produto=outro`)).status, 400);
     assert.equal((await s.chamar(`/api/consultor/liberado?escritorio=123`)).status, 400);
 
