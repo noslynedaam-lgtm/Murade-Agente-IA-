@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ExternalLink, MessageSquare, RefreshCw } from 'lucide-react';
 
-interface Item { id: string; titulo: string; link: string; fonteNome: string; data: string; semData?: boolean; assunto: string; resumo?: string }
+interface Item { id: string; titulo: string; link: string; fonteNome: string; data: string; semData?: boolean; assunto: string; resumo?: string; nivel?: string }
 interface Mudanca { norma: string; titulo: string; quando: string; artigos: string[]; link: string }
 interface Canal { nome: string; ok: boolean | null; quando?: string; motivo?: string }
 interface Norma { id: string; titulo: string; link: string; origem: 'site' | 'partida' | 'resumo' | 'falta'; lidoEm: string; conferidoEm: string; erro: string; robo: boolean }
@@ -64,7 +64,7 @@ export const NovidadesOficiais: React.FC<{ onAskAgent: (query: string) => void }
           <ul className="mt-4 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
             {lista.map((x) => (
               <li key={x.id} className="p-4">
-                <p className="text-xs text-slate-500">{x.semData ? `visto em ${br(x.data)}` : br(x.data)} · {x.fonteNome} · {assuntos[x.assunto] ?? 'Geral'}</p>
+                <p className="text-xs text-slate-500">{x.semData ? `visto em ${br(x.data)}` : br(x.data)} · {x.fonteNome} · {assuntos[x.assunto] ?? 'Geral'}{x.nivel === 'urgente' && <span className="ml-2 rounded bg-red-700 px-1.5 py-0.5 font-bold text-white">Urgente</span>}</p>
                 <p className="mt-1 text-[15px] font-semibold leading-snug text-slate-900 break-words">{x.titulo}</p>
                 {x.resumo && <p className="mt-1 text-sm leading-relaxed text-slate-700">{x.resumo}</p>}
                 <div className="mt-2 flex flex-wrap gap-x-5 text-sm font-semibold">

@@ -189,6 +189,15 @@ O robô testa a resposta que o usuário recebe (pronta, cache ou IA), como uso i
 
 `situacao`: `ok`, `com_falhas` (alguma resposta perdeu a palavra-chave: veja `faltou` e a fonte em `detalhe`), `nao_testado` (Gemini fora — não é erro do consultor) ou `ainda_nao_rodou`. As perguntas do robô **não** entram no registro de não respondidas.
 
+## `GET /api/consultor/leis-novidades?sistema=fiscal|dp|contabil&desde=AAAA-MM-DD`
+
+Avisos de lei para o Fiscal, o DP e o Contábil. Aceita `x-murade-consultor-token` (MURADE_CONSULTOR_TOKEN) **ou** `Authorization: Bearer` (MURADE_INTEGRATION_TOKEN). Sem `desde`, 90 dias; no máximo 366. Nenhum dado de cliente entra ou sai.
+Resposta: `ultimaLeitura` (última vez que um canal foi lido de verdade), `canais` e `itens` com `chave` (única da notícia), `nivel`, `titulo`, `resumo` (próprio, ou `null`), `desdeQuando`, `oQueFazer`, `link` oficial, `destaqueAte` e `situacaoNoSistema` (`null`, `nao_conferido`, `conferindo`, `ajustado`).
+
+`POST /api/consultor/leis-avisos/reservar` e `/devolver` — `{ chave, sistema, pessoas: [sha256 do login] }`. O primeiro sistema que reserva a notícia para a pessoa é o único que avisa no celular dela.
+
+Avisos conferidos pela equipe ficam em `src/data/avisosCurados.ts`. **"O sistema já está ajustado" só aparece se `ajustado.<sistema>` tiver quem confirmou e quando.**
+
 ## Testes
 
 `npm run test:consultor` (node:test com tsx), 35 testes (inclui procedimentos, `telasDoSistema` e `ondeFazer`). `economia.test.ts`: banco de prontas (≥80, fontes oficiais, datas, cada variação acha a própria resposta, reformulações e perguntas que devem ir à IA, perguntas do robô), personalização, conferência de 180 dias, cache (repetida sem custo, nunca com dados de empresa/pessoa, versão da base), liberação por produto (prontas sem liberação, `liberado:false` sem gastar IA, GET /liberado, tabela x lista padrão, CNPJ alfanumérico), consumo por produto/mês com tokens e usos da Escola, tela do dono (403 para cliente, segunda confirmação, CSV). `consultor.test.ts`: autenticação, validação do corpo, filtro de fontes, ações só de ferramentas recebidas, mascaramento/registro, Gemini fora, conferidor sem Gemini, divergência (aceite, recusa de pedido ilegal, registro e listagem de decisões por escritório) e escolha dos blocos da base.

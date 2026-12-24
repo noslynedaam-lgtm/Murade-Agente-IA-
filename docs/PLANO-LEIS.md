@@ -13,7 +13,8 @@ Pedido do dono (24/12/2026): a Vex precisa saber as leis de verdade, de fonte of
 - **Base** (`src/server/leis/base.ts`): partida embutida em `dados/leis` (12 MB, 3.492 documentos), fichas, respostas prontas e blocos da base. Busca BM25 com sinônimos do dia a dia, nome da lei e número do artigo. Sem IA e sem banco.
 - **Partida**: `npm run base:leis -- <r2-gestao/docs/legislacao> <pasta lte_txt>` refaz os dois arquivos. Precisa refazer sempre que mudar `raiz()` ou `palavras()` em `texto.ts`.
 - **Robô Leis em dia** (`robo.ts`): 2 minutos depois de subir e todo dia às 3h40 (Brasília), só em produção. Uma norma por vez, pausa de 5 s, "só se mudou". Página estranha não substitui a boa. Diz quais artigos mudaram.
-- **Novidades** (`novidades.ts`): 9 canais, 45 s depois de subir e a cada 12 horas.
+- **Novidades** (`novidades.ts`): 9 canais, 45 s depois de subir e às 6h, 9h, 12h, 15h, 18h e 21h de Brasília. Classificação urgente/importante/comum em `avisos.ts` (sem IA); resumo só do texto da página oficial; avisos conferidos em `src/data/avisosCurados.ts`; o Fiscal, o DP e o Contábil buscam em `/api/consultor/leis-novidades`.
+- **Resenha do Planalto**: o endereço em portaldalegislacao.presidencia.gov.br recusou o servidor ("fetch failed", 24/12/2026). Passou a ser lida em www.planalto.gov.br (página aberta e conferida em 24/12/2026); a antiga ficou de reserva. O endereço de 2027 segue o mesmo desenho, na pasta `_ato2027-2030`, e precisa ser conferido em janeiro.
 - **Resposta** (`responder.ts`): pergunta o que falta → resposta pronta → cache → IA com os trechos → `validador.ts`.
 - **Prova** (`prova.ts`): todo dia, 190 perguntas na busca (sem custo) e 5 com a IA real, em rodízio (volta completa em 38 dias). Resultado em `/api/leis/situacao` (dono) e no log.
 - **Desligar os robôs**: `LEIS_ROBO=desligado`.

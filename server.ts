@@ -20,6 +20,8 @@ import { instrucaoComALei, trechosDaLegislacao } from './src/server/legislacaoGu
 import { criarGuarda } from './src/server/guarda';
 import { baseDeLeis } from './src/server/leis/base';
 import { anotarCusto, custoDe, custoDoMes, usoDaResposta } from './src/server/leis/custo';
+import { nivelDe } from './src/server/leis/avisos';
+import { registrarRotasAvisos } from './src/server/leis/rotasAvisos';
 import { CANAIS, NOME_ASSUNTO, Novidades, respostaDeNovidades } from './src/server/leis/novidades';
 import { limparHistorico, pedeNovidades } from './src/server/leis/pergunta';
 import { rodarProva, type ResultadoProva } from './src/server/leis/prova';
@@ -85,10 +87,11 @@ async function iniciarLeis() {
   const p1 = setTimeout(() => void provar().catch((e) => console.error('[leis] prova:', e?.message)), 45 * 60_000); p1.unref(); const p2 = setInterval(() => void provar().catch((e) => console.error('[leis] prova:', e?.message)), 24 * 3600_000); p2.unref();
 }
 iniciarLeis().catch((e) => console.error('[leis] não iniciou:', e?.message));
+registrarRotasAvisos(app, { novidades, guarda });
 app.get('/api/novidades', exigirAcesso, (req, res) => {
   res.setHeader('Cache-Control', 'no-store'); const dias = Math.min(Math.max(parseInt(String(req.query.dias ?? '30'), 10) || 30, 1), 366); const assunto = typeof req.query.assunto === 'string' && req.query.assunto in NOME_ASSUNTO ? req.query.assunto : undefined;
   const nomes = Object.fromEntries(CANAIS.map((c) => [c.id, c.nome]));
-  res.json({ sucesso: true, hoje: novidades.hoje(), assuntos: NOME_ASSUNTO, itens: novidades.listar({ dias, assunto, max: 120 }).map((x) => ({ ...x, fonteNome: nomes[x.fonte] ?? 'Fonte oficial' })), leisMudadas: (roboLeis?.estado.mudancas ?? []).slice(0, 30), canais: CANAIS.map((c) => ({ nome: c.nome, ...(novidades.estado.canais[c.id] ?? { ok: null }) })) });
+  res.json({ sucesso: true, hoje: novidades.hoje(), assuntos: NOME_ASSUNTO, itens: novidades.listar({ dias, assunto, max: 120 }).map((x) => ({ ...x, nivel: nivelDe(x), fonteNome: nomes[x.fonte] ?? 'Fonte oficial' })), leisMudadas: (roboLeis?.estado.mudancas ?? []).slice(0, 30), canais: CANAIS.map((c) => ({ nome: c.nome, ...(novidades.estado.canais[c.id] ?? { ok: null }) })) });
 });
 app.get('/api/leis/situacao', exigirAcesso, async (req, res) => {
   res.setHeader('Cache-Control', 'no-store'); const base = await baseDeLeis(); const s = base.situacao(); const dono = Boolean((req as any).sessaoAgente?.dono);
