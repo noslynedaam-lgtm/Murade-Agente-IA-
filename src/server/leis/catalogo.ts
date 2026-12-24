@@ -103,7 +103,7 @@ export const NORMA_POR_ID = new Map(NORMAS.map((n) => [n.id, n]));
 export const normasCitadas = (normalizada: string): Norma[] => NORMAS.filter((n) => n.ap.test(normalizada));
 
 /** Domínios que o servidor pode abrir. Nada fora daqui é baixado, nem por redirecionamento. */
-export const DOMINIOS_PERMITIDOS = ['www.planalto.gov.br', 'planalto.gov.br', 'www.gov.br', 'www.confaz.fazenda.gov.br', 'appasp.economia.go.gov.br', 'goias.gov.br', 'www8.receita.fazenda.gov.br', 'www.cgibs.gov.br', 'cgibs.gov.br'] as const;
+export const DOMINIOS_PERMITIDOS = ['www.planalto.gov.br', 'planalto.gov.br', 'www.gov.br', 'www.confaz.fazenda.gov.br', 'appasp.economia.go.gov.br', 'goias.gov.br', 'www8.receita.fazenda.gov.br', 'www.cgibs.gov.br', 'cgibs.gov.br', 'portaldalegislacao.presidencia.gov.br'] as const;
 export function podeAbrir(url: string): boolean {
   try { const u = new URL(url); return u.protocol === 'https:' && !u.username && !u.password && !u.port && (DOMINIOS_PERMITIDOS as readonly string[]).includes(u.hostname.toLowerCase()); } catch { return false; }
 }

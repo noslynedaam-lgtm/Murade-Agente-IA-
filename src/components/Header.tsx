@@ -4,8 +4,8 @@ import { CabecalhoPadrao } from './CabecalhoPadrao';
 import { useAcesso } from './AcessoGate';
 
 interface HeaderProps {
-  currentTab: 'legislacao' | 'chat' | 'knowledge' | 'simulators' | 'calendar' | 'legal';
-  onSelectTab: (tab: 'legislacao' | 'chat' | 'knowledge' | 'simulators' | 'calendar' | 'legal') => void;
+  currentTab: 'legislacao' | 'chat' | 'novidades' | 'knowledge' | 'simulators' | 'calendar' | 'legal';
+  onSelectTab: (tab: 'legislacao' | 'chat' | 'novidades' | 'knowledge' | 'simulators' | 'calendar' | 'legal') => void;
   onNewConsultation: () => void;
 }
 
@@ -81,6 +81,16 @@ export const Header: React.FC<HeaderProps> = ({
               Consultor IA
             </button>
             <button
+              onClick={() => onSelectTab('novidades')}
+              className={`transition-colors whitespace-nowrap py-1 cursor-pointer ${
+                currentTab === 'novidades'
+                  ? 'text-white font-semibold border-b-2 border-blue-400'
+                  : 'hover:text-white'
+              }`}
+            >
+              Novidades
+            </button>
+            <button
               onClick={() => onSelectTab('knowledge')}
               className={`transition-colors whitespace-nowrap py-1 cursor-pointer ${
                 currentTab === 'knowledge'
@@ -147,6 +157,12 @@ export const Header: React.FC<HeaderProps> = ({
             className={`whitespace-nowrap pb-1 ${currentTab === 'chat' ? 'text-white font-bold border-b-2 border-blue-400' : ''}`}
           >
             Consultor
+          </button>
+          <button
+            onClick={() => onSelectTab('novidades')}
+            className={`whitespace-nowrap pb-1 ${currentTab === 'novidades' ? 'text-white font-bold border-b-2 border-blue-400' : ''}`}
+          >
+            Novidades
           </button>
           <button
             onClick={() => onSelectTab('knowledge')}

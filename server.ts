@@ -17,6 +17,14 @@ import { criarArmazem } from './src/server/consultor/registro';
 import { registrarRotasConsultor, registrarRotasDonoConsultor } from './src/server/consultor/rotas';
 import { criarConsultor } from './src/server/consultor/servico';
 import { instrucaoComALei, trechosDaLegislacao } from './src/server/legislacaoGuardada';
+import { criarGuarda } from './src/server/guarda';
+import { baseDeLeis } from './src/server/leis/base';
+import { anotarCusto, custoDe, custoDoMes, usoDaResposta } from './src/server/leis/custo';
+import { CANAIS, NOME_ASSUNTO, Novidades, respostaDeNovidades } from './src/server/leis/novidades';
+import { limparHistorico, pedeNovidades } from './src/server/leis/pergunta';
+import { rodarProva, type ResultadoProva } from './src/server/leis/prova';
+import { responderLei } from './src/server/leis/responder';
+import { RoboLeis } from './src/server/leis/robo';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -56,7 +64,7 @@ const ai = apiKey
 
 // Consultor Murade: perguntas dos outros sistemas (Fiscal, DP, Contábil, Fisco IA), protegido por MURADE_CONSULTOR_TOKEN.
 const armazemConsultor = criarArmazem();
-const consultorMurade = criarConsultor({ gerar: criarGerador(ai), armazem: armazemConsultor });
+const consultorMurade = criarConsultor({ gerar: criarGerador(ai), armazem: armazemConsultor, leis: baseDeLeis });
 registrarRotasConsultor(app, { consultor: consultorMurade, armazem: armazemConsultor });
 // Tela do dono (liberação paga por escritório e produto + consumo): só o dono do sistema.
 registrarRotasDonoConsultor(app, { consultor: consultorMurade, armazem: armazemConsultor, exigirDono });
@@ -64,6 +72,28 @@ registrarRotasDonoConsultor(app, { consultor: consultorMurade, armazem: armazemC
 if (process.env.MURADE_CONSULTOR_TOKEN && process.env.CONSULTOR_CONFERIDOR !== 'desligado') {
   agendarConferidor(ai ? consultorMurade : null, armazemConsultor);
 }
+
+// Base de leis (embutida + o que o robô baixar) e novidades oficiais. Sem banco e sem internet, a partida embutida continua respondendo.
+const guarda = criarGuarda(); const novidades = new Novidades({ guarda, ai }); let roboLeis: RoboLeis | null = null; let provaLeis: ResultadoProva | null = null;
+async function iniciarLeis() {
+  const base = await baseDeLeis(); roboLeis = new RoboLeis({ base, guarda }); await Promise.all([roboLeis.recarregar(), novidades.recarregar()]);
+  try { const p = await guarda.ler('leis:prova'); if (p) provaLeis = JSON.parse(p.toString('utf8')); } catch { /* sem prova guardada */ }
+  // Só o serviço publicado vai aos sites do governo. LEIS_ROBO=desligado para os dois robôs.
+  if (process.env.NODE_ENV !== 'production' || process.env.LEIS_ROBO === 'desligado') return;
+  novidades.agendar(); roboLeis.agendar();
+  const provar = async () => { if (provaLeis?.amostra && Date.now() - Date.parse(provaLeis.quando) < 20 * 3600_000) return; provaLeis = await rodarProva({ base, guarda, hoje: novidades.hoje(), ...(ai && process.env.CONSULTOR_CONFERIDOR !== 'desligado' ? { responder: (p) => responderLei({ ai, base }, { mensagem: p.q, historico: [], categoria: p.area === 'dp' ? 'dp-trabalhista' : p.area }) } : {}) }); };
+  const p1 = setTimeout(() => void provar().catch((e) => console.error('[leis] prova:', e?.message)), 45 * 60_000); p1.unref(); const p2 = setInterval(() => void provar().catch((e) => console.error('[leis] prova:', e?.message)), 24 * 3600_000); p2.unref();
+}
+iniciarLeis().catch((e) => console.error('[leis] não iniciou:', e?.message));
+app.get('/api/novidades', exigirAcesso, (req, res) => {
+  res.setHeader('Cache-Control', 'no-store'); const dias = Math.min(Math.max(parseInt(String(req.query.dias ?? '30'), 10) || 30, 1), 366); const assunto = typeof req.query.assunto === 'string' && req.query.assunto in NOME_ASSUNTO ? req.query.assunto : undefined;
+  const nomes = Object.fromEntries(CANAIS.map((c) => [c.id, c.nome]));
+  res.json({ sucesso: true, hoje: novidades.hoje(), assuntos: NOME_ASSUNTO, itens: novidades.listar({ dias, assunto, max: 120 }).map((x) => ({ ...x, fonteNome: nomes[x.fonte] ?? 'Fonte oficial' })), leisMudadas: (roboLeis?.estado.mudancas ?? []).slice(0, 30), canais: CANAIS.map((c) => ({ nome: c.nome, ...(novidades.estado.canais[c.id] ?? { ok: null }) })) });
+});
+app.get('/api/leis/situacao', exigirAcesso, async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store'); const base = await baseDeLeis(); const s = base.situacao(); const dono = Boolean((req as any).sessaoAgente?.dono);
+  res.json({ sucesso: true, documentos: s.documentos, trechos: s.trechos, partida: s.partida, rodando: Boolean(roboLeis?.rodando), ultimaVolta: roboLeis?.estado.ultimaVolta ?? null, normas: s.normas.map((n) => ({ ...n, conferidoEm: roboLeis?.estado.normas[n.id]?.conferidoEm ?? '', erro: roboLeis?.estado.normas[n.id]?.erro ?? '' })), ...(dono ? { prova: provaLeis, custoDoMes: custoDoMes() } : {}) });
+});
 
 // Endpoint: List all documents from the knowledge base
 app.get('/api/documents', (_req, res) => {
@@ -80,7 +110,7 @@ function buildSystemInstruction(query: string, category: string): { instruction:
   // Score documents by relevance
   const scored = KNOWLEDGE_BASE_DOCS.map((doc) => {
     let score = 0;
-    if (category !== 'all' && doc.category === category) score += 2;
+    if (category !== 'all' && (doc.category === category || (category === 'dp' && doc.category === 'dp-trabalhista'))) score += 2;
     if (q.includes(doc.id.toLowerCase())) score += 10;
     if (q.includes(doc.title.toLowerCase())) score += 8;
     for (const tag of doc.tags) {
@@ -163,14 +193,30 @@ app.post('/api/chat', async (req, res) => {
     const pedido = prepararPedido(etapasChat, sessaoEtapas ? chaveDeEtapas('agente-ia', sessaoEtapas.uid || sessaoEtapas.usuario, sessaoEtapas.sid) : '', recebida);
     const message = pedido.mensagem;
 
+    const historico = limparHistorico(history); const dono = Boolean(sessaoEtapas?.dono); const porEtapas = Boolean(pedido.etapa);
+
+    // "O que mudou esta semana?": lista oficial, sem gastar IA.
+    const dias = porEtapas ? null : pedeNovidades(recebida);
+    if (dias) { res.json({ success: true, reply: respostaDeNovidades(novidades, dias, recebida, roboLeis?.estado.mudancas), referencedDocs: [], origem: 'novidades' }); return; }
+
+    // Pergunta de lei: busca o artigo, pergunta o que falta, responde com o melhor modelo e confere as citações.
+    const base = await baseDeLeis();
+    const daLei = await responderLei({ ai, base, armazem: armazemConsultor }, { mensagem: message, original: porEtapas ? message.slice(0, 4000) : recebida, historico, categoria: category, porEtapas, regrasExtras: REGRA_PEDIDO_LONGO + (ai && !base.temPartida() ? instrucaoComALei(await trechosDaLegislacao(message)) : '') });
+    if (daLei) {
+      const fimLei = pedido.concluir(daLei.reply); const docs = [...new Set(daLei.achados.filter((a) => a.norma.startsWith('base:')).map((a) => a.norma.slice(5)))].slice(0, 2).flatMap((id) => KNOWLEDGE_BASE_DOCS.filter((d) => d.id === id));
+      res.json({ success: true, reply: fimLei.resposta, referencedDocs: docs.map((d) => ({ id: d.id, title: d.title, filePath: d.filePath, officialLink: d.officialLink, officialLinkLabel: d.officialLinkLabel })), fontesLei: daLei.fontesLei, fontesWeb: daLei.fontesWeb, confianca: daLei.confianca, origem: daLei.origem, ...(dono && daLei.custo ? { custo: daLei.custo } : {}), ...(fimLei.etapas ? { etapas: fimLei.etapas } : {}), ...(fimLei.textoCortado ? { textoCortado: true } : {}) });
+      return;
+    }
+
+    // Conversa simples: segue no modelo leve.
     const { instruction: instrucaoBase, matchedDocs } = buildSystemInstruction(message, category);
-    const dynamicInstruction = instrucaoBase + REGRA_PEDIDO_LONGO + (ai ? instrucaoComALei(await trechosDaLegislacao(message)) : ''); // 57 i: texto oficial guardado
+    const dynamicInstruction = instrucaoBase + REGRA_PEDIDO_LONGO;
 
     // If Gemini API is available, invoke it
     if (ai) {
       try {
         const contents = [
-          ...history.slice(-2).map((h: { role: string; content: string }) => ({
+          ...historico.map((h) => ({
             role: h.role === 'assistant' ? 'model' : 'user',
             parts: [{ text: h.content }],
           })),
@@ -219,6 +265,7 @@ app.post('/api/chat', async (req, res) => {
           });
         }
 
+        const custoConversa = custoDe((response as any).modelVersion?.includes('3.8') ? 'gemini-3.8-flash' : 'gemini-3.1-flash-lite', usoDaResposta(response)); anotarCusto(custoConversa);
         const respostaModelo = response.text || 'Não foi possível gerar uma resposta detalhada no momento.';
         const fimEtapa = pedido.concluir(respostaModelo);
         const replyText = fimEtapa.resposta;
@@ -250,6 +297,7 @@ app.post('/api/chat', async (req, res) => {
           reply: replyText,
           referencedDocs,
           fontesWeb,
+          ...(dono ? { custo: custoConversa } : {}),
           ...(fimEtapa.etapas ? { etapas: fimEtapa.etapas } : {}),
           ...(fimEtapa.textoCortado ? { textoCortado: true } : {}),
         });

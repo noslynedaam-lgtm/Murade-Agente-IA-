@@ -34,7 +34,7 @@ const OBLIGATIONS: Obligation[] = [
     description: 'Recolhimento unificado dos tributos das empresas optantes pelo Simples Nacional (IRPJ, CSLL, PIS, COFINS, CPP, ICMS, ISS).',
     targetAudience: 'Microempresas e Empresas de Pequeno Porte (ME e EPP)',
     officialPlatform: 'Portal do Simples Nacional (PGDAS-D)',
-    lawReference: 'LC 123/2006, art. 21, § 4º',
+    lawReference: 'Resolução CGSN nº 140/2018, art. 40',
   },
   {
     id: 'dctfweb-darf',
@@ -45,7 +45,7 @@ const OBLIGATIONS: Obligation[] = [
     description: 'Recolhimento das contribuições previdenciárias apuradas via eSocial e retenções fiscais da EFD-Reinf.',
     targetAudience: 'Pessoas jurídicas em geral e empregadores',
     officialPlatform: 'Portal e-CAC / DCTFWeb',
-    lawReference: 'IN RFB nº 2.005/2021',
+    lawReference: 'Lei nº 8.212/1991, art. 30, e IN RFB nº 2.237/2024',
   },
   {
     id: 'fgts-digital',
@@ -89,7 +89,7 @@ const OBLIGATIONS: Obligation[] = [
     description: 'Registro preliminar ou completo do trabalhador antes do início efetivo das atividades laborais.',
     targetAudience: 'Novas contratações CLT',
     officialPlatform: 'eSocial Evento S-2200',
-    lawReference: 'Portaria Conjunta MTE/RFB nº 82/2020',
+    lawReference: 'Manual do eSocial (MOS) S-1.3, evento S-2200',
   },
   {
     id: 'rescisao-s2299',
@@ -117,7 +117,7 @@ const OBLIGATIONS: Obligation[] = [
     id: 'ecd-sped',
     name: 'ECD - Escrituração Contábil Digital (SPED Contábil)',
     category: 'contabil',
-    dayDue: 'Último dia útil de Maio',
+    dayDue: 'Último dia útil de Junho',
     frequency: 'Anual',
     description: 'Transmissão digital do Livro Diário, Livro Razão e Demonstrações Financeiras assinadas com certificado digital pelo Contador (CRC).',
     targetAudience: 'Empresas no Lucro Real e Lucro Presumido com lucros isentos',

@@ -15,15 +15,17 @@ import { SimulatorsHub } from './components/SimulatorsHub.tsx';
 import { FiscalCalendar } from './components/FiscalCalendar.tsx';
 import { LegalDisclaimerView } from './components/LegalDisclaimerView.tsx';
 import { OfficialLegislationPortal } from './components/OfficialLegislationPortal.tsx';
+import { NovidadesOficiais } from './components/NovidadesOficiais.tsx';
 import { useVoltarCelular } from './hooks/useVoltarCelular';
 
-type TabType = 'legislacao' | 'chat' | 'knowledge' | 'simulators' | 'calendar' | 'legal';
+type TabType = 'legislacao' | 'chat' | 'novidades' | 'knowledge' | 'simulators' | 'calendar' | 'legal';
 
-const TABS: TabType[] = ['legislacao', 'chat', 'knowledge', 'simulators', 'calendar', 'legal'];
+const TABS: TabType[] = ['legislacao', 'chat', 'novidades', 'knowledge', 'simulators', 'calendar', 'legal'];
 
 const TAB_LABELS: Record<TabType, string> = {
   legislacao: 'Legislação Oficial',
   chat: 'Consultor IA',
+  novidades: 'Novidades',
   knowledge: 'Base de Conhecimento',
   simulators: 'Simuladores Fiscais & CLT',
   calendar: 'Calendário & Prazos eSocial',
@@ -200,6 +202,8 @@ export default function App() {
             initialQuery={pendingQuery}
           />
         )}
+
+        {currentTab === 'novidades' && <NovidadesOficiais onAskAgent={(query) => navigateTo('chat', undefined, query)} />}
 
         {currentTab === 'knowledge' && (
           <KnowledgeBaseExplorer

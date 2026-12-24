@@ -9,6 +9,11 @@ import { cnpjValido, criarLiberacoes, MENSAGEM_NAO_LIBERADO, normalizarCnpj, typ
 import type { Armazem, IncrementoConsumo } from './registro';
 import type { RespostaPronta } from './respostasProntas';
 import { lerJsonModelo, montarResposta } from './validar';
+import type { BaseDeLeis } from '../leis/base';
+import { textoDosTrechos } from '../leis/responder';
+import { conferirCitacoes } from '../leis/validador';
+import { ADIAMENTO } from '../../data/fichasLei';
+import { pedeCalculo } from './similaridade';
 import { AVISO_RESPONSABILIDADE, GeminiIndisponivel, type PerguntaConsultor, type RespostaConsultor, type UsoTokens } from './tipos';
 
 export type ResultadoConsulta = { resposta: RespostaConsultor; indisponivel: boolean; precisaIA?: boolean; uso?: UsoTokens };
@@ -58,7 +63,7 @@ export type OpcoesPergunta = {
   permitirIA?: boolean;
 };
 
-export function criarConsultor(deps: { gerar: Gerador; armazem: Armazem; liberacoes?: Liberacoes; prontas?: RespostaPronta[] }) {
+export function criarConsultor(deps: { gerar: Gerador; armazem: Armazem; liberacoes?: Liberacoes; prontas?: RespostaPronta[]; /** Base de leis do Agente (a mesma do chat). Sem ela, o consultor segue só com os blocos. */ leis?: () => Promise<BaseDeLeis> }) {
   const liberacoes = deps.liberacoes ?? criarLiberacoes(deps.armazem);
 
   async function contar(p: PerguntaConsultor, inc: Omit<IncrementoConsumo, 'escritorio' | 'produto' | 'mes'>) {
@@ -102,7 +107,8 @@ export function criarConsultor(deps: { gerar: Gerador; armazem: Armazem; liberac
 
     // 2) Cache de resposta da IA (sem custo).
     if (perguntaGenerica(p)) {
-      const e = await deps.armazem.lerCache(chaveCache(p)).catch(() => null);
+      const marca = (await deps.leis?.().catch(() => null))?.marca ?? '';
+      const e = await deps.armazem.lerCache(chaveCache(p) + marca).catch(() => null);
       if (e && e.versaoBase === VERSAO_BASE) {
         const resposta: RespostaConsultor = { ...e.resposta, acoesSugeridas: [], origem: 'cache', custoIA: false, liberado };
         if (contabilizar) await contar(p, { cache: 1 });
@@ -132,7 +138,11 @@ export function criarConsultor(deps: { gerar: Gerador; armazem: Armazem; liberac
     let uso: UsoTokens | undefined;
     let custoIA = false;
     try {
-      const bruta = await deps.gerar(p, blocos);
+      const base = await deps.leis?.().catch(() => null);
+      const conversa = (p.historico ?? []).filter((h) => h.papel === 'usuario').slice(-1).map((h) => h.texto.slice(0, 300)).join(' ');
+      const achados = base ? base.buscar(`${p.pergunta.slice(0, 1000)} ${p.contextoEmpresa?.regime === 'simples' ? 'simples nacional' : p.contextoEmpresa?.regime === 'mei' ? 'mei' : ''} ${p.pergunta.length < 60 ? conversa : ''}`, { max: 8, area: p.sistema === 'fiscoia' ? undefined : p.sistema, uf: p.contextoEmpresa?.uf }).achados : [];
+      const trechos = base ? textoDosTrechos(base, achados, 14_000) : '';
+      const bruta = await deps.gerar(p, blocos, trechos);
       custoIA = true;
       modelo = bruta.modelo;
       uso = bruta.uso;
@@ -142,6 +152,13 @@ export function criarConsultor(deps: { gerar: Gerador; armazem: Armazem; liberac
         sistema: p.sistema,
         telas: p.telasDoSistema,
       });
+      if (base) {
+        // Lei, artigo, link e número que não estão nas fontes usadas não saem como certeza.
+        const conf = conferirCitacoes(resposta.resposta, { achados, textosExtras: [...blocos.map((b) => b.content), ADIAMENTO, JSON.stringify(p.contextoEmpresa ?? {}), ...(p.historico ?? []).map((h) => h.texto)], linksExtras: resposta.fontes.map((f) => f.url), web: bruta.fontesPesquisa.map((f) => ({ ...f, oficial: true })), pergunta: p.pergunta, calculo: pedeCalculo(p.pergunta), base });
+        resposta.resposta = conf.texto;
+        if (conf.naoConferidos.length && resposta.confianca === 'alta') resposta.confianca = 'media';
+        if (conf.naoConferidos.length > 2) { resposta.confianca = 'baixa'; resposta.encaminharContador = true; resposta.motivoEncaminhamento ??= `Não confirmado em texto oficial: ${conf.naoConferidos.slice(0, 3).join('; ')}.`; }
+      }
       resultado = { resposta, indisponivel: false };
     } catch (e) {
       if (e instanceof GeminiIndisponivel) {
@@ -159,7 +176,7 @@ export function criarConsultor(deps: { gerar: Gerador; armazem: Armazem; liberac
       const agora = Date.now();
       await deps.armazem
         .salvarCache({
-          chave: chaveCache(p),
+          chave: chaveCache(p) + ((await deps.leis?.().catch(() => null))?.marca ?? ''),
           area: resultado.resposta.area,
           pergunta: p.pergunta.slice(0, 400),
           resposta: respostaParaCache(resultado.resposta),

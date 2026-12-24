@@ -19,7 +19,9 @@ const RESERVA_AREA: Record<string, Area[]> = { fiscal: ['fiscal', 'geral'], dp: 
 export class BaseDeLeis {
   private partida: Segmento | null = null; private conferida: Segmento | null = null;
   private baixadas = new Map<string, Segmento>();
-  erroPartida = ''; versao = 1;
+  erroPartida = '';
+  /** Dia da última mudança real de lei vista pelo robô: entra na chave do cache (resposta guardada não sobrevive à mudança da lei). */
+  marca = '';
   private recentes = new Map<string, Busca>();
 
   async abrir(prefixo = path.resolve(process.cwd(), 'dados/leis/partida')): Promise<this> {
@@ -47,7 +49,7 @@ export class BaseDeLeis {
     const seg = abrirMontado(await montar([{ doc: { n: id, t: n.titulo, l: n.link, e: lidoEm, p: n.peso, r: n.area, s: n.assunto, k: 'norma' }, trechos }], lidoEm));
     this.baixadas.set(id, seg);
     this.partida?.docs.forEach((d, i) => { if (d.n === id) this.partida!.vivos[i] = 0; });
-    this.versao++; this.recentes.clear();
+    this.recentes.clear();
   }
 
   private segmentos(): Segmento[] { return [this.partida, this.conferida, ...this.baixadas.values()].filter((x): x is Segmento => !!x); }

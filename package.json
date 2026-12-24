@@ -11,6 +11,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:consultor": "tsx --test src/server/consultor/*.test.ts",
+    "test:leis": "tsx --test src/server/leis/base.test.ts src/server/leis/responder.test.ts src/server/leis/robo.test.ts src/server/leis/prova.test.ts src/server/guarda.test.ts",
+    "base:leis": "tsx scripts/leis/gerar-base.ts",
     "test:nome": "tsx --test scripts/testes/nome-rumvex.test.ts",
     "test:agente": "tsx --test src/server/legislacaoGuardada.test.ts src/server/agenteEtapas.test.ts src/server/sessaoCelular.test.ts src/utils/agenteParar.test.ts src/utils/voltarCelular.test.ts src/utils/vozNaturalPtBr.test.ts src/utils/microfoneChat.test.ts"
   },

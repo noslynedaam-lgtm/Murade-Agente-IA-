@@ -52,6 +52,10 @@ interface Message {
   category?: 'fiscal' | 'dp' | 'contabil' | 'all';
   referencedDocs?: { id: string; title: string; filePath: string }[];
   fontesWeb?: { titulo: string; url: string; oficial: boolean }[];
+  fontesLei?: { titulo: string; artigo: string; link: string; lidoEm: string }[];
+  confianca?: 'alta' | 'media' | 'baixa';
+  /** Só chega para o dono do sistema. */
+  custo?: { modelo: string; dolar: number; pesquisa: number };
 }
 
 interface ChatConsultantProps {
@@ -457,6 +461,9 @@ Como posso orientar sua demanda hoje?
           timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
           referencedDocs: data.referencedDocs,
           fontesWeb: data.fontesWeb,
+          fontesLei: data.fontesLei,
+          confianca: data.confianca,
+          custo: data.custo,
         };
         setMessages((prev) => [...prev, assistantMsg]);
 
@@ -1229,6 +1236,29 @@ Como posso orientar sua demanda hoje?
                   })}
                 </div>
 
+                {/* Lei usada na resposta: norma, artigo, link oficial e data em que o texto foi lido */}
+                {msg.fontesLei && msg.fontesLei.length > 0 && (
+                  <div className="mt-3 pt-2.5 border-t border-slate-200">
+                    <span className="text-[11px] font-semibold text-slate-500">Lei usada nesta resposta:</span>
+                    <ul className="mt-1 space-y-1">
+                      {msg.fontesLei.map((f, i) => (
+                        <li key={`${f.link}-${f.artigo}-${i}`} className="text-xs leading-snug">
+                          <a href={f.link} target="_blank" rel="noopener noreferrer" className="text-blue-800 underline font-medium break-words">
+                            {f.titulo}{f.artigo ? `, ${f.artigo}` : ''}
+                          </a>
+                          {f.lidoEm && <span className="text-slate-500"> · lido em {f.lidoEm.split('-').reverse().join('/')}</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {msg.custo && (
+                  <p className="mt-2 text-[11px] text-slate-500">
+                    Custo estimado desta resposta: US$ {msg.custo.dolar.toFixed(4)}
+                    {msg.custo.pesquisa > 0 ? ` (mais até US$ ${msg.custo.pesquisa.toFixed(3)} de pesquisa, se passar da cota grátis do mês)` : ''}
+                  </p>
+                )}
+
                 {/* Direct references with official links */}
                 {msg.referencedDocs && msg.referencedDocs.length > 0 && (
                   <div className="mt-3 pt-2.5 border-t border-slate-200 flex flex-wrap items-center gap-2">
@@ -1656,13 +1686,15 @@ Como posso orientar sua demanda hoje?
   );
 };
 
+// O texto da resposta (e de sites) é DADO: tudo vira texto puro antes de aplicar negrito e links.
 function formatInlineMarkdown(text: string): string {
   return text
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.*?)\*/g, '<em>$1</em>')
     .replace(/`([^`]+)`/g, '<code class="bg-slate-200/80 px-1 py-0.5 rounded text-[12px] font-mono text-slate-800">$1</code>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold hover:text-blue-900 inline-flex items-center gap-0.5">$1</a>')
-    .replace(/(^|[^"'>])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold hover:text-blue-900 break-all inline-flex items-center gap-0.5">$2</a>');
+    .replace(/(^|[^"'>])(https?:\/\/(?:(?!&quot;|&lt;|&gt;)[^\s<)])+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold hover:text-blue-900 break-all inline-flex items-center gap-0.5">$2</a>');
 }
 
 function cleanTextForHumanSpeech(text: string): string {
