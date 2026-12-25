@@ -98,7 +98,7 @@ Coberto só por bloco da base e resposta pronta (sem texto da norma): FGTS Digit
 Coberto por ficha conferida em 24/12/2026: prazo de cada evento do eSocial (MOS S-1.3 até a NO 13/2026), DCTFWeb (prazo, multa, sem movimento) e EFD-Reinf (prazo, sem movimento). O texto das IN RFB 2.237, 2.043 e 2.248 não abriu.
 
 ## Fila (na ordem)
-1. **Conferir RCTE, Anexos VIII e IX** no log da volta: passavam de 30 MB e falhavam; agora são baixados com a formatação retirada (`Enxugador`). **CONFAZ (Convênio 142/2018)**: o site não responde ao servidor; continua o texto de 19/12/2026.
+1. **CONFAZ (Convênio 142/2018)**: é a única norma que ainda falha (o site demora demais para o servidor); continua o texto de 19/12/2026. **Busca em produção**: nv-24 (herança em Goiás) e nv-31 (limitada de um sócio) fora dos 5 primeiros; ajustar com os textos inteiros.
 2. **Próximo assunto**: FGTS Digital (multa e juros por atraso, processo trabalhista, Nota Orientativa de 11/2026, suspensão por calamidade) e férias, 13º e rescisão com casos difíceis.
 3. **Reforma**: acompanhar o referendo do STF sobre o início em 1º/3/2027 (ADIs 8.053 e 8.071) e os atos que vão ajustar prazos (Ato Conjunto 15/2026 é anterior ao adiamento). Atualizar `ADIAMENTO` em `fichasLei.ts`. A imprensa diz que o referendo foi para o Plenário presencial, sem data; o site do STF não abriu, **a confirmar**.
 4. **Janeiro de 2027**: confirmar o endereço da resenha de 2027 no Portal da Legislação; tabelas do INSS, IRRF e salário-família de 2027; valor do DAS-MEI; sublimites de 2027.
@@ -127,3 +127,4 @@ Coberto por ficha conferida em 24/12/2026: prazo de cada evento do eSocial (MOS 
 - **Produção**: conferidor 45 de 45; 9 canais de notícia lidos; 59 de 62 normas lidas nos sites, com 3 falhas (Convênio 142 e Anexos VIII e IX).
 - **Prova em produção** (com os textos inteiros baixados, antes do segundo ajuste): busca 203 de 208 (fora: ir-08, nv-17, nv-24, nv-27, nv-31; sinônimos ajustados depois, conferir no próximo log). IA real: 4 de 5; a quinta (ct-03) estava certa e a chave da prova é que era estreita. Custo da prova: US$ 0,04.
 - **Aprendido**: a busca muda quando o robô troca os resumos pelos textos inteiros. O número que vale é o do log de produção, não o do teste.
+- **Fim da rodada, em produção**: 61 de 62 normas lidas (Anexos VIII e IX do RCTE passaram a entrar); busca 206 de 208; IA real 5 de 5. Ainda não provado: as outras perguntas com a IA real (5 por dia).
