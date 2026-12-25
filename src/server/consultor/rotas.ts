@@ -305,7 +305,7 @@ export function registrarRotasDonoConsultor(
       const csv = consumoCsv(await listarEscritorios(deps, mes), mes);
       res.setHeader('Cache-Control', 'no-store');
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-      res.setHeader('Content-Disposition', `attachment; filename="consumo-murade-${mes}.csv"`);
+      res.setHeader('Content-Disposition', `attachment; filename="consumo-rumvex-${mes}.csv"`);
       res.send(csv);
     } catch {
       res.status(503).json({ sucesso: false, motivo: 'Não consegui gerar o CSV agora.' });

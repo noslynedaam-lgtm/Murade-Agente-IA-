@@ -85,3 +85,7 @@ test('a palavra Murad não sobra solta: o nome da assistente vem só de NOME_ASS
   assert.deepEqual(sobras, []);
   assert.deepEqual(PODE_FICAR.filter((_, i) => !usadas.has(i)).map((e) => e.motivo), [], 'exceção que não serve mais: tire da lista');
 });
+
+test('Gestão pelo nome curto e arquivos baixados com o nome novo (dono, 24/12/2026: "não ficar nada para trás")', () => {
+  assert.match(ler('src/server/consultor/rotas.ts'), /filename="consumo-rumvex-/);
+});
