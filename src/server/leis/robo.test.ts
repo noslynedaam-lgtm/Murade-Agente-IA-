@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { Guarda } from '../guarda';
-import { baixar } from './baixar';
+import { baixar, Enxugador } from './baixar';
 import { BaseDeLeis } from './base';
 import { NORMA_POR_ID } from './catalogo';
 import { nivelDe } from './avisos';
+import { decodificar, limparHtml } from './limparHtml';
 import { ateProximaLeitura, CANAIS, classificar, lerLista, lerRss, Novidades, respostaDeNovidades } from './novidades';
 import { ateMadrugada, RoboLeis } from './robo';
 
@@ -77,4 +78,15 @@ test('"o que mudou esta semana?": lista com data e link oficial, por assunto, e 
   const t = respostaDeNovidades(n, 7, 'o que mudou esta semana?'); assert.match(t, /1º\/3\/2027/); assert.match(t, /24\/12\/2026/); assert.match(t, /https:\/\/www\.gov\.br\/receitafederal/); assert.doesNotMatch(t, /27\/11\/2026/);
   assert.match(respostaDeNovidades(n, 7, 'novidades do simples nacional'), /MEI desenquadrados/); assert.match(respostaDeNovidades(new Novidades({ guarda: memoria(), agora: () => new Date('2028-01-01T15:00:00Z') }), 7, 'novidades'), /Não achei novidade/);
   assert.match(respostaDeNovidades(n, 7, 'o que mudou', [{ titulo: 'CLT', quando: '2026-12-23', artigos: ['473'], link: 'https://www.planalto.gov.br/x' }]), /CLT.*art\. 473/s);
+});
+test('página pesada do Word: enxuga em pedaços, guarda o riscado e dá o mesmo texto da leitura normal', async () => {
+  const lixo = ' class="MsoNormal" style="margin:0cm;mso-x:\'a>b\';font-size:10.0pt"'; const html = `<html><head><meta http-equiv=Content-Type content="text/html; charset=windows-1252"><style>p{a:b}</style><!-- nota > solta --></head><body>${'<img src="data:image/png;base64,' + 'A'.repeat(50_000) + '">'}<p${lixo}>Art. 1\xba Isen\xe7\xe3o <span${lixo}>do ICMS</span>, se 5 < 7.</p><p${lixo}><span style="color:red;text-decoration:line-through">Art. 2\xba Morto.</span></p><table><tr><td${lixo}>10%</td><td>20%</td></tr></table><p>Art. 3\xba Fim<br/>novo</p></body></html>`;
+  const bytes = Buffer.from(html, 'latin1');
+  for (const passo of [1, 7, 1000, bytes.length]) {
+    const buscar = async () => new Response(new ReadableStream({ start(c) { for (let i = 0; i < bytes.length; i += passo) c.enqueue(new Uint8Array(bytes.subarray(i, i + passo))); c.close(); } }), { status: 200, headers: { 'content-type': 'text/html' } });
+    if (passo === 1) { const e = new Enxugador(); const curto = bytes.subarray(bytes.indexOf('<p')); const p: Uint8Array[] = []; for (const b of curto) p.push(e.passar(Uint8Array.of(b))); p.push(e.passar(null)); assert.deepEqual(await limparHtml(decodificar(Buffer.concat(p), 'text/html; charset=windows-1252')), await limparHtml(decodificar(curto, 'text/html; charset=windows-1252'))); continue; }
+    const r = await baixar('https://appasp.economia.go.gov.br/x.htm', { pesada: 1e6, limite: 5000, buscar }); assert.equal(r.estado, 'ok'); if (r.estado !== 'ok') return; assert.ok(r.corpo.length < 1000);
+    assert.deepEqual(await limparHtml(decodificar(r.corpo, r.tipo)), await limparHtml(decodificar(bytes, 'text/html')));
+    assert.equal((await baixar('https://appasp.economia.go.gov.br/x.htm', { limite: 5000, buscar })).estado, 'falhou'); assert.equal((await baixar('https://appasp.economia.go.gov.br/x.htm', { pesada: 20_000, buscar })).estado, 'falhou');
+  }
 });

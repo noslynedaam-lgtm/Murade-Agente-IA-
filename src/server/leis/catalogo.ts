@@ -15,6 +15,8 @@ export type Norma = {
   robo: boolean;
   /** Mínimo de artigos para aceitar o que veio do site (página de erro ou cortada é recusada). */
   minimo: number;
+  /** Página exportada do Word, com mais de 30 MB: baixa enxugando a formatação, até este tamanho. */
+  pesada?: number;
   confirmadoEm: string;
 };
 
@@ -98,6 +100,7 @@ export const NORMAS: Norma[] = [
   go('rcte15', 'RCTE-GO, Anexo XV (venda a consumidor final não contribuinte em Goiás)', 'RCTE-GO, Anexo XV', 'goias icms difal consumidor final nao contribuinte', 'Rcte/Anexos/ANEXO_15_DAS_OPERACOES_E_PRESTACOES_QUE_DESTINEM_MERCADORIA_BEM_OU_SERVICO_A_CONSUMIDOR_FINAL_NAO_CONTRIBUINTE_LOCALIZADO_NO_ESTADO_DE_GOIAS.htm', /\banexo (15|xv)\b/, 1.1, 5),
   go('rcte20', 'RCTE-GO, Anexo XX (DIFAL do Simples Nacional)', 'RCTE-GO, Anexo XX', 'goias icms difal simples nacional apuracao pagamento', 'Rcte/Anexos/ANEXO_20_DA_APURACAO_E_DO_PAGAMENTO_DO_ICMS_DIFAL_SN.htm', /\banexo (20|xx)\b/, 1.2, 3),
 ];
+for (const n of NORMAS) if (n.id === 'rcte8' || n.id === 'rcte9') n.pesada = 200 * 1024 * 1024; // "página grande demais" no servidor em 25/12/2026
 export const NORMA_POR_ID = new Map(NORMAS.map((n) => [n.id, n]));
 
 /** Normas citadas pelo nome/apelido na pergunta (texto já normalizado). */

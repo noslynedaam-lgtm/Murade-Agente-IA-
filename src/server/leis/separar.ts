@@ -25,7 +25,11 @@ const dataCurta = (s: string): number => { const m = /(\d{1,2})[./](\d{1,2})[./]
 /** Fim da vigência escrito no próprio texto ("vigência de 01.01.98 a 27.10.09"). */
 export function fimDaVigencia(p: string): number | null {
   const m = /vig[eê]ncia\s*:?\s*(?:de\s*)?\d{1,2}[ºo°]?[./]\d{1,2}[./]\d{2,4}\s*(?:a|à|at[eé])\s*(\d{1,2}[./]\d{1,2}[./]\d{2,4})/i.exec(p);
-  return m ? dataCurta(m[1]) : null;
+  return m ? dataCurta(m[1]) : fimMalEscrito(p);
+}
+/** O site da SEFAZ-GO às vezes esquece o "a" entre as datas ("vigência: 01.01.01 31.12.15") ou escreve ". a" e "s". Só vale colado no fecho do parêntese. */
+export function fimMalEscrito(p: string): number | null {
+  const m = /vig[eê]ncia\s*:?\s*(?:de\s*)?\d{1,2}[./]\d{1,2}[./]\d{2,4}(?:\s+|\.\s*a\s+|\s+s\s+)(\d{1,2}[./]\d{1,2}[./]\d{2,4})\s*\)?\s*$/i.exec(p); return m ? dataCurta(m[1]) : null;
 }
 
 export function separar(paragrafos: string[], estilo: Estilo, hoje = Date.now()): Separado {

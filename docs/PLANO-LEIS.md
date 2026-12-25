@@ -12,11 +12,11 @@ Pedido do dono (24/12/2026): a Vex precisa saber as leis de verdade, de fonte of
 ## Como funciona
 - **Base** (`src/server/leis/base.ts`): partida embutida em `dados/leis` (12 MB, 3.492 documentos), fichas, respostas prontas e blocos da base. Busca BM25 com sinônimos do dia a dia, nome da lei e número do artigo. Sem IA e sem banco.
 - **Partida**: `npm run base:leis -- <r2-gestao/docs/legislacao> <pasta lte_txt>` refaz os dois arquivos. Precisa refazer sempre que mudar `raiz()` ou `palavras()` em `texto.ts`.
-- **Robô Leis em dia** (`robo.ts`): 2 minutos depois de subir e todo dia às 3h40 (Brasília), só em produção. Uma norma por vez, pausa de 5 s, "só se mudou". Página estranha não substitui a boa. Diz quais artigos mudaram.
+- **Robô Leis em dia** (`robo.ts`): 2 minutos depois de subir e todo dia às 3h40 (Brasília), só em produção. Diz no log o nome e o motivo de cada norma que falhou. Uma norma por vez, pausa de 5 s, "só se mudou". Página estranha não substitui a boa. Diz quais artigos mudaram.
 - **Novidades** (`novidades.ts`): 9 canais, 45 s depois de subir e às 6h, 9h, 12h, 15h, 18h e 21h de Brasília. Classificação urgente/importante/comum em `avisos.ts` (sem IA); resumo só do texto da página oficial; avisos conferidos em `src/data/avisosCurados.ts`; o Fiscal, o DP e o Contábil buscam em `/api/consultor/leis-novidades`.
 - **Resenha do Planalto**: o endereço em portaldalegislacao.presidencia.gov.br recusou o servidor ("fetch failed", 24/12/2026). Passou a ser lida em www.planalto.gov.br (página aberta e conferida em 24/12/2026); a antiga ficou de reserva. O endereço de 2027 segue o mesmo desenho, na pasta `_ato2027-2030`, e precisa ser conferido em janeiro.
 - **Resposta** (`responder.ts`): pergunta o que falta → resposta pronta → cache → IA com os trechos → `validador.ts`.
-- **Prova** (`prova.ts`): todo dia, 190 perguntas na busca (sem custo) e 5 com a IA real, em rodízio (volta completa em 38 dias). Resultado em `/api/leis/situacao` (dono) e no log.
+- **Prova** (`prova.ts`): todo dia, 208 perguntas na busca (sem custo) e 5 com a IA real, em rodízio (volta completa em 42 dias). Resultado em `/api/leis/situacao` (dono) e no log, que diz o que faltou em cada resposta. O teste também confere que a resposta pronta não atende a pergunta errada.
 - **Desligar os robôs**: `LEIS_ROBO=desligado`.
 - **Sem banco**, o que o robô baixou se perde a cada publicação e é baixado de novo (cerca de 6 a 10 minutos). Com `DATABASE_URL`, fica guardado. O login não muda.
 
@@ -93,12 +93,14 @@ Pedido do dono (24/12/2026): a Vex precisa saber as leis de verdade, de fonte of
 
 Também embutido: legislação estadual de Goiás do pacote oficial de 15/12/2026 (leis, decretos, instruções normativas, anexos do RCTE e do CTE, Produzir, Fomentar, pareceres). Atos antigos que só alteram o RCTE ou o CTE ficaram fora, porque o texto deles já está no consolidado.
 
-Coberto só por bloco da base e resposta pronta (sem texto da norma): eSocial, DCTFWeb, EFD-Reinf, FGTS Digital, ECD, ECF, DIRBI, NBC TG 1000/1001/1002, ITG 1000 e 2000, ISS de Goiânia.
+Coberto só por bloco da base e resposta pronta (sem texto da norma): FGTS Digital, ECD, ECF, DIRBI, NBC TG 1000/1001/1002, ITG 1000 e 2000, ISS de Goiânia.
+
+Coberto por ficha conferida em 24/12/2026: prazo de cada evento do eSocial (MOS S-1.3 até a NO 13/2026), DCTFWeb (prazo, multa, sem movimento) e EFD-Reinf (prazo, sem movimento). O texto das IN RFB 2.237, 2.043 e 2.248 não abriu.
 
 ## Fila (na ordem)
-1. **Conferir a primeira volta em produção**: abrir a aba Novidades, "Leis que a Vex conhece". Toda norma com "Robô lê: sim" deve passar a "Texto lido no site oficial". Se alguma falhar, ver o motivo em `/api/leis/situacao` e ajustar `minimo` ou `estilo` em `catalogo.ts`. O leitor do HTML real do Planalto e da SEFAZ-GO ainda não foi provado fora dos testes.
-2. **Conferir os 9 canais** de notícia: algum com "Sem leitura na última volta" precisa de ajuste no `prefixo`.
-3. **Reforma**: acompanhar o referendo do STF sobre o início em 1º/3/2027 (ADIs 8.053 e 8.071) e os atos que vão ajustar prazos (Ato Conjunto 15/2026 é anterior ao adiamento). Atualizar `ADIAMENTO` em `fichasLei.ts`.
+1. **Conferir RCTE, Anexos VIII e IX** no log da volta: passavam de 30 MB e falhavam; agora são baixados com a formatação retirada (`Enxugador`). **CONFAZ (Convênio 142/2018)**: o site não responde ao servidor; continua o texto de 19/12/2026.
+2. **Próximo assunto**: FGTS Digital (multa e juros por atraso, processo trabalhista, Nota Orientativa de 11/2026, suspensão por calamidade) e férias, 13º e rescisão com casos difíceis.
+3. **Reforma**: acompanhar o referendo do STF sobre o início em 1º/3/2027 (ADIs 8.053 e 8.071) e os atos que vão ajustar prazos (Ato Conjunto 15/2026 é anterior ao adiamento). Atualizar `ADIAMENTO` em `fichasLei.ts`. A imprensa diz que o referendo foi para o Plenário presencial, sem data; o site do STF não abriu, **a confirmar**.
 4. **Janeiro de 2027**: confirmar o endereço da resenha de 2027 no Portal da Legislação; tabelas do INSS, IRRF e salário-família de 2027; valor do DAS-MEI; sublimites de 2027.
 5. **Partida federal**: quando o robô tiver lido CLT, FGTS, INSS, CTN e as demais, embutir esses textos em `dados/leis`, para não depender da internet depois de cada publicação.
 6. **Instruções normativas da Receita** (2.110, 2.121, 1.700, 2.237, 2.043, 2.003, 2.004) e Resoluções CGSN: o site de normas da Receita só mostra o texto por aplicativo. Conferir à mão e criar fichas, ou achar um endereço oficial que entregue o texto.
@@ -106,7 +108,7 @@ Coberto só por bloco da base e resposta pronta (sem texto da norma): eSocial, D
 8. **ISS de Goiânia** (LC 344/2021 e regulamento): a prefeitura publica em PDF; falta leitor de PDF ou fichas por artigo.
 9. **NF-e e NFS-e**: o portal da NF-e não abriu para conferência e a lista de notícias da NFS-e carrega por aplicativo. Ficaram fora dos canais.
 10. **Convênio ICMS 142/2018**: o CONFAZ não abriu para conferência direta em 24/12/2026 (o endereço aparece na busca oficial). Há texto de 19/12/2026.
-11. Busca: 4 perguntas da prova ainda não acham o artigo entre os 5 primeiros (cb-05, cb-07, nv-17, nv-24).
+11. **A confirmar**: multa da EFD-Reinf; número do ato e lista dos benefícios de ICMS de Goiás prorrogados até 31/12/2028; DCTFWeb do 13º quando 20/12 não é dia útil; Edital SIT 4/2026 (FGTS suspenso, quais municípios); texto do Ato Conjunto 12/2026 (documentos fiscais) e do Decreto 13.194/2026.
 12. Blocos da base com "preciso confirmar": conferir um a um e trocar por regra com fonte.
 
 ## Registro das rodadas
@@ -116,3 +118,12 @@ Coberto só por bloco da base e resposta pronta (sem texto da norma): eSocial, D
 - Medido na máquina de teste: abre em cerca de 0,1 s, busca em cerca de 50 ms, servidor com 119 MB ao subir. Simulação do robô com 61 páginas grandes: pico de 312 MB com o limite de memória do `npm start`.
 - **Corrigido na base** (estava errado ou vencido): cobrança da CBS, do IBS e do Imposto Seletivo (1º/3/2027, não 1º/1/2027) em 3 blocos e 6 respostas prontas; MEI com até 2 empregados em 2027 para todo MEI, não só o rural; contribuição patronal do MEI de 3%; salário mínimo de 2027; data das 40 horas (16/12/2027); DEFIS de 2026. No calendário: ECD vence em junho, não em maio; base legal do DAS e da DCTFWeb.
 - **Não provado**: respostas com a IA real (a chave só existe no servidor) e a leitura dos sites pelo servidor.
+
+### 24/12/2026, segunda rodada (noite)
+- **Corrigido (estava vencido)**: opção pelo Simples para 2027. A base dizia setembro, com cancelamento até 30/11; a Resolução CGSN 194/2026 levou a opção até 15/10, o regime regular de IBS e CBS até 30/10 e o cancelamento até 20/12/2026.
+- **Assunto da noite**: eSocial (13 fichas de prazo por evento), DCTFWeb e EFD-Reinf. Também: Coaf (não ocorrência, janeiro), Orientação Técnica CFC 4/2026, IPVA 2027 e benefícios de ICMS de Goiás.
+- **Erros achados pela prova e consertados**: respostas prontas que atendiam a pergunta errada (FGTS do 13º, alíquota interestadual, ASO, número de parcelas do Simples, bebida em restaurante); perguntas sem palavra de lei que iam para o caminho leve; redação vencida de Goiás que passava como vigente quando o site esquece o "a" entre as datas (ITCD a 3%, RCTE art. 379).
+- **Prova**: 208 perguntas (18 novas) e 15 ambíguas (3 novas). Busca: 208 de 208 no teste.
+- **Produção**: conferidor 45 de 45; 9 canais de notícia lidos; 59 de 62 normas lidas nos sites, com 3 falhas (Convênio 142 e Anexos VIII e IX).
+- **Prova em produção** (com os textos inteiros baixados, antes do segundo ajuste): busca 203 de 208 (fora: ir-08, nv-17, nv-24, nv-27, nv-31; sinônimos ajustados depois, conferir no próximo log). IA real: 4 de 5; a quinta (ct-03) estava certa e a chave da prova é que era estreita. Custo da prova: US$ 0,04.
+- **Aprendido**: a busca muda quando o robô troca os resumos pelos textos inteiros. O número que vale é o do log de produção, não o do teste.

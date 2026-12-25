@@ -45,7 +45,7 @@ export class RoboLeis {
   /** Lê uma norma. Devolve o que aconteceu. */
   async lerNorma(n: Norma): Promise<'nova' | 'igual' | 'mudou' | 'falhou'> {
     const f: Ficha = this.estado.normas[n.id] ?? { hash: '', lidoEm: '', conferidoEm: '', artigos: 0 }; const agora = this.hoje(); const falhar = (motivo: string) => { f.erro = motivo.slice(0, 160); f.erroEm = agora.toISOString(); this.estado.normas[n.id] = f; return 'falhou' as const; };
-    const r = await baixar(n.link, { etag: f.hash ? f.etag : undefined, modificado: f.hash ? f.modificado : undefined, buscar: this.o.buscar });
+    const r = await baixar(n.link, { pesada: n.pesada, etag: f.hash ? f.etag : undefined, modificado: f.hash ? f.modificado : undefined, buscar: this.o.buscar });
     if (r.estado === 'falhou') return falhar(r.motivo);
     if (r.estado === 'igual') { f.conferidoEm = dia(agora); delete f.erro; delete f.erroEm; this.estado.normas[n.id] = f; return 'igual'; }
     const { paragrafos, riscados } = await limparHtml(decodificar(r.corpo, r.tipo)); const s = separar(paragrafos, n.estilo, agora.getTime());

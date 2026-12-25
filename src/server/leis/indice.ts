@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import { deflateRawSync, inflateRawSync, gunzipSync, gzipSync } from 'node:zlib';
 import { palavras } from './texto';
-import type { Trecho } from './separar';
+import { fimMalEscrito, type Trecho } from './separar';
 
 /** n = id da norma; t = título; l = link oficial; e = data da leitura (AAAA-MM-DD); p = peso; r = área; s = assunto; k = tipo. */
 export type DocIndice = { n: string; t: string; l: string; e: string; p: number; r: string; s: string; k: 'norma' | 'ficha' | 'base' };
@@ -41,8 +41,10 @@ export class Segmento {
   texto(t: number): TrechoCompleto {
     const b = Math.floor(t / POR_BLOCO);
     if (b !== this.ultimoBloco) { this.ultimos = JSON.parse(inflateRawSync(this.lerTexto(this.cab.blocos[b], this.cab.blocos[b + 1])).toString('utf8')); this.ultimoBloco = b; }
-    const [x, c] = this.ultimos[t % POR_BLOCO];
-    return { a: this.artigo(t), g: this.parte(t), t: x, ...(c ? { c } : {}), doc: this.docs[this.docDe[t]] };
+    const [bruto, c] = this.ultimos[t % POR_BLOCO]; const doc = this.docs[this.docDe[t]];
+    // Goiás embutido: linha com fim de vigência mal escrito no site ficou como vigente quando a partida foi gerada; sai na leitura.
+    let x = bruto; if (/^(r?cte|go:)/.test(doc.n) && /vig[eê]ncia/i.test(bruto)) { const l = bruto.split('\n'); const boas = l.filter((k) => (fimMalEscrito(k.slice(-160)) ?? Infinity) >= Date.now()); if (boas.length < l.length) x = boas.join('\n') || 'Redação sem vigência no texto oficial guardado.'; }
+    return { a: this.artigo(t), g: this.parte(t), t: x, ...(c ? { c } : {}), doc };
   }
   /** Trechos de um artigo de um documento, na ordem. */
   doArtigo(doc: number, art: string): number[] {

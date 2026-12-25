@@ -7,7 +7,7 @@ import { RESPOSTAS_PRONTAS } from '../consultor/respostasProntas';
 import { BaseDeLeis } from './base';
 import { NORMAS, NORMA_POR_ID, normasCitadas, podeAbrir } from './catalogo';
 import { limparHtml, decodificar } from './limparHtml';
-import { separar } from './separar';
+import { fimDaVigencia, separar } from './separar';
 import { artigosCitados, normalizarPergunta } from './texto';
 
 const antes = process.memoryUsage().rss; const t0 = performance.now();
@@ -71,4 +71,9 @@ test('catálogo: endereço único, só domínio permitido (o que o robô baixa),
   assert.equal(new Set(NORMAS.map((x) => x.id)).size, NORMAS.length); for (const x of NORMAS) if (x.robo) assert.ok(podeAbrir(x.link), x.id);
   for (const u of ['http://www.planalto.gov.br/x', 'https://planalto.gov.br.mal.com/', 'https://a:b@www.gov.br/', 'https://127.0.0.1/', 'file:///etc/passwd', 'https://www.gov.br:8443/']) assert.equal(podeAbrir(u), false, u);
   for (const f of FICHAS) { assert.match(f.lidoEm, /^2026-12-\d\d$/); assert.ok(f.link ?? NORMA_POR_ID.get(f.norma)?.link, `${f.norma} sem link`); }
+});
+test('Goiás: fim de vigência mal escrito no site ("01.01.01 31.12.15") também sai, na leitura nova e na partida embutida', () => {
+  for (const f of ['01.01.01 31.12.15', '30.09.03. a 29.12.15', '01.01.98 s 13.04.14', '01.01.01 a 31.12.15']) assert.ok((fimDaVigencia(`II - 3%; (Redação conferida pelo Decreto nº 5.753 - vigência: ${f})`) ?? Infinity) < Date.now(), f);
+  for (const f of ['01.01.16', '01.01.01)', '01.01.16. Lei 10.12.15 x']) assert.equal(fimDaVigencia(`II - 4%; (Redação - vigência: ${f})`), null, f);
+  const t = base.lerArtigo('rcte', '379')!.texto; assert.doesNotMatch(t, /3% \(três/); assert.match(t, /4% \(quatro/); assert.match(t, /8% \(oito/);
 });
