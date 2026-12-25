@@ -48,7 +48,7 @@ const F = {
   fap: { titulo: 'Ministério da Previdência: FAP', url: 'https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/saude-e-seguranca-do-trabalhador/fap' },
   dctfweb: { titulo: 'gov.br: Declarar débitos e créditos tributários federais (DCTFWeb)', url: 'https://www.gov.br/pt-br/servicos/declarar-debitos-e-creditos-tributarios-federais' },
   reinf: { titulo: 'gov.br: EFD-Reinf', url: 'https://www.gov.br/pt-br/servicos/efd-reinf' },
-  mos: { titulo: 'Manual de Orientação do eSocial S-1.3', url: 'https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-12-2026.pdf/@@download/file' },
+  mos: { titulo: 'Manual de Orientação do eSocial S-1.3', url: 'https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf' },
   clt: { titulo: 'CLT, texto atualizado (Câmara dos Deputados)', url: 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html' },
   lei4749: { titulo: 'Lei 4.749/1965 – 13º salário (Senado)', url: 'https://legis.senado.leg.br/norma/546602/publicacao/15810446' },
   esocial13: { titulo: 'eSocial: prazo da 1ª parcela do 13º', url: 'https://www.gov.br/esocial/pt-br/noticias/prazo-para-pagamento-da-primeira-parcela-do-13o-salario-encerra-se-dia-30-de-novembro-fique-atento-programe-se-evite-deixar-para-a-ultima-hora' },
@@ -201,7 +201,7 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
   {
     id: 'sn-parcelamento-rescisao', area: 'fiscal', aplicaA: SN, conferidoEm: NOV, blocoBase: B.federais, fontes: [F.parcSN],
     perguntas: ['Quantas parcelas atrasadas cancelam o parcelamento do Simples?', 'Quando o parcelamento do Simples é rescindido?', 'Posso reparcelar o Simples Nacional? Qual a entrada?'],
-    chaves: [['parcelamento', 'reparcelar', 'reparcelamento', 'parcela'], ['simples', 'rescindido', 'rescisao', 'cancela', 'reparcelar', 'reparcelamento']],
+    chaves: [['parcelamento', 'reparcelar', 'reparcelamento', 'parcela'], ['rescindido', 'rescisao', 'cancela', 'cancelam', 'reparcelar', 'reparcelamento']],
     resposta: 'O parcelamento do Simples é rescindido com a falta de pagamento de 3 parcelas, seguidas ou não, ou da última parcela; os débitos são enviados à Dívida Ativa (gov.br, "Parcelar débitos do Simples Nacional"; IN RFB 1.508/2014).\n\nReparcelamento: é permitido, inclusive com novos débitos; a primeira parcela é de 10% do total, ou 20% se já houve reparcelamento antes.',
   },
   {
@@ -357,10 +357,10 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
 
   // ───────────────────────── DCTFWeb / Reinf / eSocial ─────────────────────────
   {
-    id: 'dctfweb-prazo', area: 'dp', conferidoEm: NOV, blocoBase: B.dctf, fontes: [F.dctfweb],
+    id: 'dctfweb-prazo', area: 'dp', conferidoEm: '2026-12-24', blocoBase: B.dctf, fontes: [F.dctfweb],
     perguntas: ['Qual o prazo de entrega da DCTFWeb?', 'Até quando transmito a DCTFWeb mensal?', 'A DCTFWeb ainda vence no dia 15?'],
     chaves: [['dctfweb']],
-    resposta: 'A DCTFWeb mensal é entregue até o último dia útil do mês seguinte ao dos fatos geradores (IN RFB 2.237/2024; gov.br, "Declarar débitos e créditos tributários federais"). O prazo antigo do dia 15 valeu só até o período 12/2024.\n\nA DCTFWeb se alimenta do eSocial, da EFD-Reinf e do MIT, e só fica disponível depois do fechamento do eSocial e da Reinf. O pagamento do DARF previdenciário continua até o dia 20 do mês seguinte (Lei 8.212, art. 30, I, b).\n\nRisco: atraso gera MAED (o valor eu preciso confirmar).',
+    resposta: 'A DCTFWeb mensal é entregue até o último dia útil do mês seguinte ao dos fatos geradores (IN RFB 2.237/2024; gov.br, "Declarar débitos e créditos tributários federais"). O prazo antigo do dia 15 valeu só até o período 12/2024.\n\nA DCTFWeb se alimenta do eSocial, da EFD-Reinf e do MIT, e só fica disponível depois do fechamento do eSocial e da Reinf. O pagamento do DARF previdenciário continua até o dia 20 do mês seguinte e, sem expediente bancário, antecipa (Lei 8.212, art. 30, I, b, e § 2º).\n\nRisco: atraso gera multa (MAED) de 2% ao mês, até 20%, com mínimo de R$ 200,00 sem movimento e de R$ 500,00 nos demais casos. O mínimo cai 50% para ME e EPP do Simples e 90% para MEI (Lei 8.212, art. 32-A; Manual da DCTFWeb).',
   },
   {
     id: 'dctfweb-mit', area: 'fiscal', aplicaA: LP_LR, conferidoEm: NOV, blocoBase: B.dctf, fontes: [F.dctfweb],
@@ -369,13 +369,13 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
     resposta: 'A DCTF e a DCTFWeb foram unificadas (IN RFB 2.237/2024). O MIT (Módulo de Inclusão de Tributos) substitui o antigo PGD DCTF para declarar IRPJ, CSLL, PIS/Pasep, Cofins, IPI, CIDE, IOF e outros. A DCTFWeb recebe as informações do eSocial, da EFD-Reinf e do MIT e é entregue até o último dia útil do mês seguinte.',
   },
   {
-    id: 'reinf-quem', area: 'fiscal', conferidoEm: NOV, blocoBase: B.dctf, fontes: [F.reinf],
+    id: 'reinf-quem', area: 'fiscal', conferidoEm: '2026-12-24', blocoBase: B.dctf, fontes: [F.reinf],
     perguntas: ['Quem é obrigado a enviar a EFD-Reinf?', 'Minha empresa precisa entregar a Reinf?', 'Retenção de IR e PIS Cofins CSLL vai na Reinf ou no eSocial?'],
     chaves: [['reinf']],
-    resposta: 'Pela IN RFB 2.043/2021 (gov.br, serviço EFD-Reinf), são obrigados, mesmo imunes e isentos, entre outros: quem presta ou contrata serviços por cessão de mão de obra; pessoas jurídicas responsáveis pela retenção de PIS, Cofins e CSLL; optantes pela CPRB; produtor rural PJ, agroindústria e adquirentes de produção rural; associações desportivas e patrocinadores; e quem pagou ou creditou rendimentos com IRRF.\n\nRetenções ligadas ao trabalho (empregados) vão pelo eSocial, não pela Reinf. O prazo da Reinf em si eu preciso confirmar.',
+    resposta: 'Pela IN RFB 2.043/2021 (gov.br, serviço EFD-Reinf), são obrigados, mesmo imunes e isentos, entre outros: quem presta ou contrata serviços por cessão de mão de obra; pessoas jurídicas responsáveis pela retenção de PIS, Cofins e CSLL; optantes pela CPRB; produtor rural PJ, agroindústria e adquirentes de produção rural; associações desportivas e patrocinadores; e quem pagou ou creditou rendimentos com IRRF.\n\nRetenções ligadas ao trabalho (empregados) vão pelo eSocial, não pela Reinf. Prazo: até o dia 15 do mês seguinte e, se não houver expediente bancário, antecipa para o dia útil anterior. Quem não tem nada a informar no mês não envia nenhum evento.',
   },
   {
-    id: 'esocial-folha-prazo', area: 'dp', conferidoEm: NOV, blocoBase: B.dctf, fontes: [F.mos],
+    id: 'esocial-folha-prazo', area: 'dp', exceto: ['aso', 'exame', 'cat', 'acidente', 'atestado', 'afastamento', 'admissao', 'desligamento', 'alteracao', 'jornada', 'ferias', 'processo', 'estagiario', 'sem movimento'], conferidoEm: NOV, blocoBase: B.dctf, fontes: [F.mos],
     perguntas: ['Até que dia tenho que enviar a folha S-1200 e o fechamento S-1299 no eSocial?', 'Qual o prazo do fechamento da folha no eSocial?', 'Prazo do S-1299'],
     chaves: [['s-1200', 's1200', 's-1299', 's1299', 'esocial'], ['prazo', 'fechamento', 'entregar', 'folha']],
     resposta: 'S-1200 (remuneração) e S-1299 (fechamento) vão até o dia 15 do mês seguinte ao período de apuração; se o dia 15 não for útil, prorroga para o primeiro dia útil seguinte (Manual de Orientação do eSocial S-1.3). O S-1200 deve ir antes do S-1299.\n\nO 13º (folha anual) vai entre 1º e 20 de dezembro. Os prazos do eSocial não mudam os prazos de pagamento de tributos e do FGTS.',
@@ -393,10 +393,10 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
     resposta: 'O S-1210 (pagamentos) vai até o dia 15 do mês seguinte ou até o fechamento da folha (S-1299), o que ocorrer primeiro, e segue o regime de caixa: entra no mês em que o pagamento foi feito (Manual de Orientação do eSocial S-1.3).',
   },
   {
-    id: 'esocial-s2200', area: 'dp', conferidoEm: NOV, blocoBase: B.esocialNP, fontes: [F.mos],
+    id: 'esocial-s2200', area: 'dp', conferidoEm: '2026-12-24', blocoBase: B.esocialNP, fontes: [F.mos],
     perguntas: ['Até quando tenho que enviar a admissão do empregado (S-2200) no eSocial?', 'Qual o prazo do S-2200?', 'Prazo do registro preliminar S-2190', 'Posso mandar a admissão no eSocial depois que o empregado começou?'],
     chaves: [['s-2200', 's2200', 's-2190', 's2190', 'admissao']],
-    resposta: 'A admissão (S-2200) deve ser enviada até o dia imediatamente anterior ao início da prestação dos serviços; o registro preliminar (S-2190) também, até o final do dia imediatamente anterior ao início (Manual de Orientação do eSocial S-1.3).\n\nOu seja: o empregado não pode começar a trabalhar sem o evento já enviado. Enviar depois expõe a empresa a autuação.',
+    resposta: 'A admissão (S-2200) deve ser enviada até o dia imediatamente anterior ao início da prestação dos serviços; o registro preliminar (S-2190) também, até o final do dia imediatamente anterior ao início. Quem mandou o S-2190 no prazo pode completar o S-2200 até o dia 15 do mês seguinte, ou antes de qualquer outro evento não periódico do empregado (Manual de Orientação do eSocial S-1.3).\n\nOu seja: o empregado não pode começar a trabalhar sem um dos dois eventos já enviado. Enviar depois expõe a empresa a autuação.',
   },
   {
     id: 'esocial-s2299', area: 'dp', conferidoEm: NOV, blocoBase: B.esocialNP, fontes: [F.mos],
@@ -405,16 +405,16 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
     resposta: 'O desligamento (S-2299) vai em até 10 dias contados da data do desligamento (exclui-se o dia do desligamento). Se o último dia cair em dia não útil, ANTECIPA para o dia útil anterior (Manual de Orientação do eSocial S-1.3).\n\nExceções: desligamento por transferência ou mudança de CPF e estatutários vão até o dia 15 do mês seguinte. Se o desligamento for entre os dias 1 e 4 do mês, a remuneração do mês anterior (S-1200) vai até o décimo dia seguinte ao desligamento.',
   },
   {
-    id: 'esocial-alteracoes', area: 'dp', conferidoEm: NOV, blocoBase: B.esocialNP, fontes: [F.mos],
+    id: 'esocial-alteracoes', area: 'dp', conferidoEm: '2026-12-24', blocoBase: B.esocialNP, fontes: [F.mos],
     perguntas: ['Qual o prazo do S-2205 e do S-2206 no eSocial?', 'Até quando informo alteração contratual no eSocial?', 'Prazo para alteração cadastral do empregado no eSocial'],
     chaves: [['s-2205', 's2205', 's-2206', 's2206', 'alteracao']],
-    resposta: 'S-2205 (alteração cadastral) e S-2206 (alteração contratual) vão até o dia 15 do mês seguinte ao mês de referência/competência da alteração (Manual de Orientação do eSocial S-1.3).',
+    resposta: 'S-2205 (alteração cadastral) e S-2206 (alteração contratual) vão até o dia 15 do mês seguinte ao mês de referência/competência da alteração (Manual de Orientação do eSocial S-1.3).\n\nAtenção: a prorrogação do contrato de experiência é informada por S-2206 até o dia útil seguinte ao da prorrogação. E a alteração que mexe nos totais da folha vai antes do envio da folha daquele mês.',
   },
   {
-    id: 'esocial-s2230', area: 'dp', conferidoEm: NOV, blocoBase: B.esocialNP, fontes: [F.mos],
+    id: 'esocial-s2230', area: 'dp', conferidoEm: '2026-12-24', blocoBase: B.esocialNP, fontes: [F.mos],
     perguntas: ['Qual o prazo do S-2230 para afastamento de até 15 dias?', 'Até quando informo atestado de poucos dias no eSocial?', 'Prazo do evento de afastamento temporário'],
     chaves: [['s-2230', 's2230', 'afastamento']],
-    resposta: 'Para afastamento de até 15 dias, o S-2230 vai até o dia 15 do mês seguinte ao da ocorrência (Manual de Orientação do eSocial S-1.3). O prazo para afastamentos acima de 15 dias eu preciso confirmar no manual antes de orientar.',
+    resposta: 'Depende do motivo e da duração (Manual de Orientação do eSocial S-1.3):\n- Doença ou acidente DO TRABALHO: informe sempre, mesmo de 1 dia; até 15 dias, o S-2230 vai até o dia 15 do mês seguinte.\n- Acidente ou doença com mais de 15 dias: até o 16º dia do afastamento.\n- Atestados da mesma doença comum em 60 dias que somem mais de 15 dias: até o dia em que completar 16 dias.\n- Doença comum de até 15 dias, fora desses casos: não é obrigatório informar.\n- Demais afastamentos e o retorno: até o dia 15 do mês seguinte.',
   },
   {
     id: 'esocial-s2298', area: 'dp', conferidoEm: NOV, blocoBase: B.esocialNP, fontes: [F.mos],
@@ -475,7 +475,7 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
     resposta: 'O FGTS mensal é de 8% da remuneração para a maioria dos empregados e de 2% para aprendiz (e contratos Verde e Amarelo) (Lei 8.036/1990, art. 15 e § 7º; Manual do FGTS Digital, item 5.1.4).',
   },
   {
-    id: 'fgts-prazo-mensal', area: 'dp', conferidoEm: OUT21, blocoBase: B.folha, fontes: [F.fgtsPrazo, F.fgtsDigital, F.lei8036],
+    id: 'fgts-prazo-mensal', area: 'dp', exceto: ['decimoterceiro', 'gratificacao natalina'], conferidoEm: OUT21, blocoBase: B.folha, fontes: [F.fgtsPrazo, F.fgtsDigital, F.lei8036],
     perguntas: ['Qual o prazo para pagar o FGTS mensal?', 'O FGTS Digital vence em que dia?', 'Se o dia 20 do FGTS cair no sábado, antecipa ou prorroga?', 'Como pago a guia do FGTS Digital?'],
     chaves: [['fgts'], ['prazo', 'pagar', 'dia', 'guia', 'feriado', 'quando']],
     resposta: 'O FGTS mensal vence até o dia 20 do mês seguinte ao da remuneração (Lei 8.036/1990, art. 15, com redação da Lei 14.438/2022; MTE, FGTS Digital). Se o dia 20 não for dia útil, o prazo é ANTECIPADO (exemplo oficial: a competência 03/2024 venceu em 19/04/2024).\n\nA guia (GFD) é gerada no FGTS Digital e paga por Pix, pelo QR Code da guia. Emitir a guia antes não antecipa a obrigação de pagar.',
@@ -527,13 +527,13 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
 
   // ───────────────────────── 13º ─────────────────────────
   {
-    id: '13-primeira-parcela', area: 'dp', conferidoEm: NOV, blocoBase: B.clt, fontes: [F.lei4749, F.esocial13],
+    id: '13-primeira-parcela', area: 'dp', exceto: ['fgts', 'esocial'], conferidoEm: NOV, blocoBase: B.clt, fontes: [F.lei4749, F.esocial13],
     perguntas: ['Qual o prazo para pagar a primeira parcela do 13º salário?', 'Até quando pago o adiantamento do décimo terceiro?', 'Posso pagar a primeira parcela do 13º junto com as férias?'],
     chaves: [['decimoterceiro'], ['primeira', '1a', 'adiantamento']],
     resposta: 'A 1ª parcela (adiantamento) do 13º é paga entre fevereiro e novembro, no valor de metade do salário do mês anterior; o limite é 30 de novembro (Lei 4.749/1965, art. 2º; notícia oficial do eSocial). Ela pode ser paga junto com as férias se o empregado pedir em janeiro (art. 2º, § 2º).',
   },
   {
-    id: '13-segunda-parcela', area: 'dp', conferidoEm: NOV, blocoBase: B.clt, fontes: [F.lei4749],
+    id: '13-segunda-parcela', area: 'dp', exceto: ['fgts', 'esocial'], conferidoEm: NOV, blocoBase: B.clt, fontes: [F.lei4749],
     perguntas: ['Até quando tenho que pagar a segunda parcela do 13º salário?', 'Qual o prazo da segunda parcela do décimo terceiro?'],
     chaves: [['decimoterceiro'], ['segunda', '2a', 'final', 'prazo']],
     resposta: 'A 2ª parcela do 13º é paga até 20 de dezembro, descontado o adiantamento (Lei 4.749/1965, art. 1º). No eSocial, a folha anual do 13º vai entre 1º e 20 de dezembro.',
@@ -683,10 +683,10 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
     resposta: 'Tem direito quem foi dispensado sem justa causa e não tem renda própria suficiente (gov.br, "Solicitar o Seguro-Desemprego"; Lei 7.998/1990). Tempo de trabalho exigido: na 1ª solicitação, 12 meses nos últimos 18; na 2ª, 9 meses nos últimos 12; nas demais, cada um dos 6 meses anteriores à dispensa.\n\nPedido de demissão, justa causa e acordo do art. 484-A não dão direito. Na dispensa sem justa causa, o empregador entrega o Requerimento do Seguro-Desemprego.',
   },
   {
-    id: 'consignado', area: 'dp', conferidoEm: NOV, blocoBase: B.plr, fontes: [F.lei15179],
+    id: 'consignado', area: 'dp', conferidoEm: '2026-12-24', blocoBase: B.plr, fontes: [F.lei15179],
     perguntas: ['Quais as obrigações do empregador no consignado do Crédito do Trabalhador?', 'Desconto do consignado na rescisão é obrigatório?', 'Qual a multa por descontar o consignado e não repassar?'],
     chaves: [['consignado', 'credito do trabalhador', 'emprestimo']],
-    resposta: 'Pela Lei 15.179/2025 (consignado "Crédito do Trabalhador"): o empregador desconta as prestações, inclusive nas verbas rescisórias, presta informações fiéis da folha e disponibiliza o termo de rescisão (art. 2º-A, § 2º, I). Na rescisão ou suspensão, a consignação é redirecionada automaticamente (art. 1º, § 9º).\n\nRisco: reter e não repassar gera multa administrativa de 30% do valor, Termo de Débito Salarial e pagamento atualizado com juros, além de sanções civis e penais (art. 3º). A margem consignável e o prazo do repasse eu preciso confirmar.',
+    resposta: 'Pela Lei 15.179/2025 (consignado "Crédito do Trabalhador"): o empregador desconta as prestações, inclusive nas verbas rescisórias, presta informações fiéis da folha e disponibiliza o termo de rescisão (art. 2º-A, § 2º, I). Na rescisão, o desconto do empréstimo vai até 40% das verbas rescisórias: 35% para empréstimos e 5% para cartão consignado (Lei 10.820/2003, art. 1º). Na rescisão ou suspensão, a consignação é redirecionada automaticamente (art. 1º, § 9º).\n\nRisco: reter e não repassar gera multa administrativa de 30% do valor, Termo de Débito Salarial e pagamento atualizado com juros, além de sanções civis e penais (art. 3º). A margem consignável e o prazo do repasse eu preciso confirmar.',
   },
 
   // ───────────────────────── CONTÁBIL / OBRIGAÇÕES FEDERAIS ─────────────────────────
@@ -741,7 +741,7 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
 
   // ───────────────────────── ICMS-GO / ISS GOIÂNIA ─────────────────────────
   {
-    id: 'icms-go-aliquota', area: 'fiscal', conferidoEm: NOV, blocoBase: B.icmsIss, fontes: [F.lei22460],
+    id: 'icms-go-aliquota', area: 'fiscal', exceto: ['interestadual', 'difal', 'importacao', 'outro estado'], conferidoEm: NOV, blocoBase: B.icmsIss, fontes: [F.lei22460],
     perguntas: ['Qual a alíquota interna geral do ICMS em Goiás?', 'O ICMS de Goiás é 19%?', 'Desde quando o ICMS em Goiás é 19%?'],
     chaves: [['icms'], ['goias', '19', 'interna']],
     resposta: 'A alíquota interna geral do ICMS em Goiás é de 19% (Código Tributário do Estado, Lei 11.651/1991, art. 27, I, na redação da Lei 22.460/2023), com efeitos desde 1º/4/2024, salvo as exceções dos incisos II, III, VII e IX do art. 27. As alíquotas diferenciadas e os benefícios fiscais eu preciso confirmar para o produto.',
@@ -749,7 +749,7 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
   {
     id: 'icms-go-prazo', area: 'fiscal', conferidoEm: NOV, blocoBase: B.icmsSt, fontes: [F.calIcms],
     perguntas: ['Qual o prazo de recolhimento do ICMS próprio em Goiás?', 'Até que dia pago o ICMS em Goiás?', 'ICMS de Goiás vencendo em feriado, quando pago?'],
-    chaves: [['icms'], ['goias'], ['prazo', 'pagar', 'feriado', 'quando']],
+    chaves: [['icms'], ['goias'], ['prazo', 'dia', 'feriado', 'quando', 'vence', 'vencimento']],
     resposta: 'Pelo calendário oficial da Secretaria da Economia de Goiás (IN 155/94-GSF consolidada): o ICMS próprio (comércio, serviços, indústria) é pago até o 20º dia após o fim do período de apuração. Se o vencimento cair em dia não útil, paga-se sem acréscimos no primeiro dia útil seguinte (RCTE, art. 75, § 3º).',
   },
   {

@@ -4,7 +4,7 @@
 > - [Manual de Orientação do eSocial (MOS) S-1.3, consolidado até a NO S-1.3-07/2026 (gov.br)](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-07-2026.pdf), itens 10.3.2 e 10.3.4.1
 > - [Nota Orientativa 2019.18, prazo de envio de eventos (gov.br)](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/nota-orientativa-018-2019-prazo-de-envio-de-eventos.pdf)
 > - [Notícia oficial do Comitê Gestor sobre o prazo (gov.br, 04/06/2019)](https://www.gov.br/esocial/pt-br/noticias/comite-gestor-confirma-que-havera-mudanca-no-prazo-de-envio-do-fechamento-de-folha)
-> **Não conferido nesta revisão:** prazos de S-2205, S-2206, S-2210, S-2220, S-2230, S-2240 e S-2300 (o capítulo III do MOS, que traz o prazo de cada evento, não veio no texto lido); seção da DCTFWeb; qualquer regra para empregador doméstico. **Diante de dúvida, o agente deve dizer "preciso confirmar" e indicar o MOS.**
+> **Não conferido nesta revisão:** seção da DCTFWeb; qualquer regra para empregador doméstico. **Diante de dúvida, o agente deve dizer "preciso confirmar" e indicar o MOS.**
 
 ---
 
@@ -28,19 +28,19 @@ São os eventos disparados por atos pontuais da rotina trabalhista. **Conferidos
 | **S-2200** | Cadastramento Inicial e Admissão de Trabalhador | **Até o dia anterior ao início da prestação dos serviços** (Nota Orientativa 2019.18 e notícia oficial do Comitê Gestor). |
 | **S-2299** | Desligamento / Rescisão Contratual | **Até o 10º dia após a data da rescisão** (Nota Orientativa 2019.18 e notícia oficial). |
 
-**Prazos NÃO conferidos nesta revisão** (informação da versão anterior, mantida só como referência; **preciso confirmar no MOS, capítulo III**):
+**Conferidos em 24/12/2026** no [MOS S-1.3 consolidado até a NO 13/2026](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf), item "Prazo de envio" de cada evento:
 
-| Código | Descrição do Evento | Prazo informado antes (não conferido) |
+| Código | Descrição do Evento | Prazo oficial |
 | :--- | :--- | :--- |
-| S-2205 | Alteração de Dados Cadastrais | Dia 15 do mês seguinte (regra geral da Nota Orientativa 2019.18; o evento não é citado nominalmente). |
-| S-2206 | Alteração de Contrato de Trabalho | Dia 15 do mês seguinte (regra geral; não citado nominalmente). |
-| S-2210 | Comunicação de Acidente de Trabalho (CAT) | Primeiro dia útil seguinte à ocorrência; imediato em caso de morte (não conferido). |
-| S-2220 | Monitoramento da Saúde do Trabalhador (ASO) | Dia 15 do mês seguinte (não conferido). |
-| S-2230 | Afastamento Temporário | A Nota Orientativa diz apenas que valem os prazos próprios do evento: **preciso confirmar**. |
-| S-2240 | Condições Ambientais do Trabalho | Dia 15 do mês seguinte (regra geral; não citado nominalmente). |
-| S-2300 | Trabalhador Sem Vínculo (diretor não empregado, estagiário etc.) | Dia 15 do mês seguinte (regra geral; não citado nominalmente). |
+| S-2205 | Alteração de Dados Cadastrais | Dia 15 do mês seguinte. |
+| S-2206 | Alteração de Contrato de Trabalho | Dia 15 do mês seguinte, ou antes da folha do mês se mexer nos totais. **Prorrogação de contrato por prazo em dias (experiência): até o dia útil seguinte ao da prorrogação.** |
+| S-2210 | Comunicação de Acidente de Trabalho (CAT) | Primeiro dia útil seguinte à ocorrência; imediato em caso de morte. |
+| S-2220 | Monitoramento da Saúde do Trabalhador (ASO) | Dia 15 do mês seguinte à emissão do ASO (admissional: dia 15 do mês seguinte à admissão). |
+| S-2230 | Afastamento Temporário | Do trabalho, até 15 dias: dia 15 do mês seguinte. Mais de 15 dias: até o 16º dia. Mesma doença comum em 60 dias somando mais de 15 dias: no dia em que completar 16. Demais casos e retorno: dia 15 do mês seguinte. Doença comum de até 15 dias, fora desses casos, não é obrigatória. |
+| S-2240 | Condições Ambientais do Trabalho | Dia 15 do mês seguinte à admissão ou à mudança. |
+| S-2300 | Trabalhador Sem Vínculo (diretor não empregado, estagiário etc.) | Dia 15 do mês seguinte ao início. |
 
-> **Correção desta revisão:** a versão anterior dizia que o S-2200 podia ser enviado até o dia 15 do mês seguinte se houvesse S-2190. Essa regra **não foi confirmada**; o prazo oficial lido é **até o dia anterior ao início da prestação**.
+> Quando o dia 15 não é útil, esses prazos passam para o próximo dia útil. **S-2190:** quem enviou o registro preliminar no prazo pode mandar o S-2200 completo até o dia 15 do mês seguinte, ou antes de qualquer outro evento não periódico.
 
 ---
 
@@ -54,7 +54,7 @@ São os eventos disparados por atos pontuais da rotina trabalhista. **Conferidos
 - **S-1200 e S-1299:** transmitir e fechar **até o dia 15 do mês seguinte** ao do período de apuração. **Se o dia 15 não for dia útil, o prazo passa para o próximo dia útil** (texto do MOS S-1.3; a versão anterior deste documento dizia "antecipa", o que **não é** o que o MOS atual diz). O S-1200 deve ser enviado antes do S-1299.
 - **S-1200 de desligamento:** exceção prevista no MOS: o evento periódico do trabalhador desligado vence **em até 10 dias após o desligamento**.
 - **S-1210:** **até o dia 15 do mês seguinte ou até o fechamento da folha do mês, o que ocorrer primeiro**.
-- **13º salário (apuração anual):** o MOS manda enviar S-1200 e S-1299 **entre 1º e 20 de dezembro**; a Nota Orientativa 2019.18 (de 2019) fala em "dia 20 de dezembro" e, sem expediente bancário, **antecipação** para o dia útil anterior. Há diferença de redação entre as duas fontes: para o 13º, **preciso confirmar** a regra do dia não útil.
+- **13º salário (apuração anual):** o MOS manda enviar S-1200 e S-1299 **entre 1º e 20 de dezembro**; a Nota Orientativa 2019.18 (de 2019) fala em "dia 20 de dezembro" e, sem expediente bancário, **antecipação** para o dia útil anterior. O MOS até a NO 13/2026 confirma a **antecipação** (conferido em 24/12/2026).
 - **Não mudam com o prazo do eSocial:** os prazos legais de recolhimento de tributos e do FGTS (a notícia oficial do Comitê Gestor e a Nota Orientativa dizem isso) e os prazos do empregador doméstico.
 
 ---

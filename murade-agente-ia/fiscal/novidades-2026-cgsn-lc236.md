@@ -21,8 +21,8 @@
 - **Vigência:** as mudanças da Resolução 190 produzem efeitos, em regra, a partir de **01/01/2027**. A vigência da 191 não foi informada.
 - **CBS e IBS no Simples:** passam a integrar expressamente os tributos do Simples Nacional (arrecadação, fiscalização e contencioso administrativo). A empresa pode permanecer no Simples e **recolher CBS e IBS pelo regime regular**; nesse caso esses valores deixam de ser recolhidos no DAS.
 - **Prazos de opção (conforme a notícia):**
-  - Ingresso no Simples (empresas não optantes): pedido de **1 a 30 de setembro de 2026**, com efeitos em 1º de janeiro do ano seguinte; cancelamento permitido até **30 de novembro**.
-  - Recolhimento de CBS/IBS fora do Simples no **primeiro semestre de 2027**: opção de **1 a 30 de setembro de 2026**; cancelamento até 30 de novembro, prazo que o CGSN pode prorrogar.
+  - Ingresso no Simples (empresas não optantes): pedido de **1º de setembro a 15 de outubro de 2026** (prazo ampliado pela Resolução CGSN 194/2026; antes era até 30/9), com efeitos em 1º/1/2027; pendências até 30/10/2026; cancelamento de **3/11 a 20/12/2026**.
+  - Recolhimento de CBS/IBS fora do Simples no **primeiro semestre de 2027**: opção de **1º de setembro a 30 de outubro de 2026** (Resolução CGSN 194/2026); cancelamento de 3/11 a 20/12/2026.
   - Segundo semestre de 2027: opção de **1 a 31 de março de 2027**, com efeitos de 1º de julho a 31 de dezembro; cancelamento até 31 de maio.
   - As opções continuam nos períodos seguintes, salvo renúncia expressa.
 - **Sublimite:** o sublimite de **R$ 3,6 milhões** passa a abranger também o IBS (além de ICMS e ISS). O limite adicional de exportação também fica em R$ 3,6 milhões, substituindo a referência anterior de R$ 1,8 milhão.
@@ -30,7 +30,7 @@
 - **Reconhecimento da receita** passa a ser ligado à emissão do documento fiscal.
 - **DEFIS:** segundo a notícia, a Defis é **substituída por informações enviadas no PGDAS-D entre janeiro e março de cada ano**. **Confirmado depois:** a Defis dos fatos de 2026 ainda é separada, até **31/03/2027** (art. 144-F, Resolução CGSN 196/2026); a mudança vale para os fatos de 2027 em diante. (Receita Federal, notícia sobre a Resolução CGSN 196/2026: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria, conferida em 20/12/2026).
 - **Regime de caixa (Resolução CGSN 196/2026, art. 144-C):** o que foi vendido ou prestado até 31/12/2026 e ainda não foi recebido, até parcela a vencer, entra na receita de **dezembro de 2026**; quando for recebido depois, não entra de novo.
-- **Atenção a prazos:** a janela de 1 a 30 de setembro de 2026 já passou; o cancelamento da opção vai até **30/11/2026**.
+- **Atenção a prazos:** os prazos de opção (15/10 e 30/10/2026) e de cancelamento (20/12/2026) já passaram. Fonte: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade (conferida em 24/12/2026).
 
 ## 3. Cronograma dos documentos fiscais eletrônicos da Reforma (Ato Conjunto RFB/CGIBS nº 4, de 30/07/2026, divulgado em 31/07/2026)
 Datas de **início da obrigatoriedade** (as datas são "previsões para planejamento e podem receber ajustes", segundo a própria página):

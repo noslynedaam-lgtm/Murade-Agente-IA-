@@ -25,7 +25,7 @@ export const PROVA: PerguntaProva[] = [
   q('sn-16', 'fiscal', 'serviço de limpeza e vigilância no simples é anexo 4?', 'lc123:18 cgsn140:25', 'Sim, Anexo IV, com a CPP fora do DAS.', 'vigilância|Anexo IV', '2026-12-19'),
   q('sn-17', 'fiscal', 'fator r quanto precisa ser a folha pra ir pro anexo 3', 'lc123:18 cgsn140:25 cgsn140:26 pronta:sn-fator-r', '28% ou mais da receita dos 12 meses.', '28%|0,28', '2026-12-19'),
   q('sn-18', 'fiscal', 'posso ser excluído de ofício do simples por não emitir nota', 'lc123:29 cgsn140:84', 'Sim: descumprimento reiterado da obrigação de emitir documento fiscal.', 'documento fiscal', '2026-12-19'),
-  q('sn-19', 'fiscal', 'perdi o prazo de opção pelo simples de 2027, ainda dá em janeiro?', 'sn-opcao-2027:', 'A opção para 2027 foi em setembro de 2026.', 'setembro de 2026'),
+  q('sn-19', 'fiscal', 'perdi o prazo de opção pelo simples de 2027, ainda dá em janeiro?', 'sn-opcao-2027:', 'Não: a opção para 2027 foi até 15/10/2026 (CGSN 194/2026).', '15 de outubro de 2026|15/10/2026'),
   q('sn-20', 'fiscal', 'mudou a multa do pgdas em 2026?', 'sn-multas-2026: lc123:38-A', 'Sim: conta do dia seguinte ao vencimento.', 'dia seguinte'),
   q('mei-01', 'fiscal', 'quanto o mei pode faturar em 2026', 'lc123:18-A cgsn140:100 pronta:mei-limite', 'R$ 81.000,00.', '81.000,00', '2026-12-19'),
   q('mei-02', 'fiscal', 'novo limite do mei 2027', 'lc238:2 cgsn198:1 pronta:mei-limite-2027', 'R$ 110.000,00.', '110.000,00'),
@@ -176,7 +176,7 @@ export const PROVA_NOVA: PerguntaProva[] = [
   q('nv-06', 'dp', 'gerente tem direito a hora extra', 'clt:62', 'Cargo de gestão fica fora.', 'gerente'),
   q('nv-07', 'dp', 'posso contratar menor de 18 como aprendiz', 'clt:428', 'De 14 a menos de 24 anos.', '14'),
   q('nv-08', 'dp', 'quem paga o exame admissional', 'clt:168 pronta:exames-medicos', 'O empregador.', 'empregador'),
-  q('nv-09', 'dp', 'funcionario quer vender um terço das férias', 'clt:143 pronta:ferias-abono', 'Pode converter 1/3.', 'terço'),
+  q('nv-09', 'dp', 'funcionario quer vender um terço das férias', 'clt:143 pronta:ferias-abono', 'Pode converter 1/3.', 'terço|1/3'),
   q('nv-10', 'dp', 'transferir funcionário para outra cidade precisa pagar adicional', 'clt:469', '25%.', '25%'),
   q('nv-11', 'dp', 'plantão 12 por 36 precisa de sindicato', 'clt:59-A pronta:escala-12x36', 'Pode por acordo individual escrito.', 'individual'),
   q('nv-12', 'dp', 'quanto a empresa paga de inss sobre a folha', 'lei8212:22 pronta:enc-patronal', '20% mais RAT.', '20%'),
@@ -210,9 +210,34 @@ export const PROVA_NOVA: PerguntaProva[] = [
   q('nv-40', 'dp', 'sexta parcela do seguro desemprego existe', 'lei7998:4', 'De 3 a 5 parcelas.', '3 a 5'),
 ];
 
+/** Terceira leva (24/12/2026): eSocial, DCTFWeb e EFD-Reinf, com a resposta lida no manual ou na página da Receita. */
+export const PROVA_3: PerguntaProva[] = [
+  q('es-01', 'dp', 'contratei um funcionário que começa amanhã, até quando mando no esocial', 'esocial-s2200: pronta:esocial-s2200', 'Até o dia anterior ao início.', 'dia anterior|imediatamente anterior'),
+  q('es-02', 'dp', 'mandei o registro preliminar s-2190, até quando envio a admissão completa', 'esocial-s2200: pronta:esocial-s2200', 'Dia 15 do mês seguinte ou antes de outro evento não periódico.', 'dia 15'),
+  q('es-03', 'dp', 'prorroguei o contrato de experiência, qual o prazo pra avisar o esocial', 'esocial-s2206: pronta:esocial-alteracoes', 'Dia útil seguinte ao da prorrogação.', 'dia útil seguinte|próximo dia útil'),
+  q('es-04', 'dp', 'funcionário trouxe atestado de 3 dias de gripe, tenho que informar no esocial?', 'esocial-s2230: pronta:esocial-s2230', 'Não é obrigatório para doença comum de até 15 dias, fora das exceções.', 'não é obrigatóri|não é obrigad|não precisa'),
+  q('es-05', 'dp', 'funcionário vai ficar afastado 40 dias por doença, prazo do s-2230', 'esocial-s2230: pronta:esocial-s2230', 'Até o 16º dia.', '16º dia|décimo sexto'),
+  q('es-06', 'dp', 'funcionário se machucou no serviço, até quando faço a cat', 'esocial-s2210:', 'Primeiro dia útil seguinte; morte, de imediato.', 'primeiro dia útil|1º dia útil&imediat'),
+  q('es-07', 'dp', 'prazo pra mandar o aso periódico no esocial', 'esocial-s2220:', 'Dia 15 do mês seguinte ao da emissão.', 'dia 15'),
+  q('es-08', 'dp', 'empresa sem funcionário tem que mandar esocial sem movimento todo mês?', 'esocial-s1299:', 'Não: só na primeira competência em que ocorrer.', 'primeira competência|não repete|primeiro mês'),
+  q('es-09', 'dp', 'desligamento no esocial caiu no domingo, antecipa ou prorroga', 'esocial-s2299: pronta:esocial-s2299', 'Antecipa.', 'antecipa'),
+  q('es-10', 'dp', 'fiz acordo na justiça do trabalho, quando informo no esocial', 'esocial-s2500:', 'Prazo da decisão ou dia 15 do mês seguinte.', 'dia 15'),
+  q('dw-01', 'dp', 'qual a multa por atrasar a dctfweb', 'dctfweb-manual: lei8212:32-A pronta:dctfweb-prazo', '2% ao mês, até 20%; mínimo R$ 200 ou R$ 500.', '2%&500,00'),
+  q('dw-02', 'dp', 'empresa parada precisa mandar dctfweb sem movimento de novo em janeiro', 'dctfweb-manual:', 'Não repete.', 'não repete|não precisa|não há necessidade'),
+  q('dw-03', 'fiscal', 'qual o prazo da reinf se o dia 15 cair no domingo', 'reinf-prazo: pronta:reinf-quem', 'Antecipa para o dia útil anterior.', 'antecipa'),
+  q('dw-04', 'fiscal', 'não tive retenção no mês, tenho que mandar a reinf zerada?', 'reinf-prazo: pronta:reinf-quem', 'Não envia nada.', 'nenhum evento|não precisa|não envia'),
+  q('dw-05', 'dp', 'a dctfweb ainda vence dia 15?', 'dctfweb-prazo: pronta:dctfweb-prazo', 'Não: último dia útil do mês seguinte.', 'último dia útil', '2026-12-24', true),
+  q('dw-06', 'dp', 'ouvi dizer que a dctfweb é até o dia 25, confere?', 'dctfweb-prazo: pronta:dctfweb-prazo', 'Não: a IN 2.248/2025 trocou pelo último dia útil.', 'último dia útil', '2026-12-24', true),
+  q('dw-07', 'contabil', 'escritório de contabilidade precisa declarar ao coaf que não teve nada suspeito?', 'cfc-coaf:', 'Sim, de 1º a 31 de janeiro.', '31 de janeiro'),
+  q('dw-08', 'fiscal', 'os benefícios fiscais de icms de goiás acabam em 31 de dezembro de 2026?', 'go-beneficios-2028:', 'Os autorizados por convênio citados foram prorrogados até 31/12/2028.', '31/12/2028|31 de dezembro de 2028'),
+];
+/** Banco inteiro: o que a prova diária percorre. */
+export const TODAS_AS_PROVAS: PerguntaProva[] = [...PROVA, ...PROVA_NOVA, ...PROVA_3];
+
 /** Perguntas a que falta um dado que muda a resposta: a Vex deve perguntar UMA coisa (e qual). */
 export const PROVA_AMBIGUAS: { q: string; falta: string }[] = [
   { q: 'quanto eu pago de imposto?', falta: 'regime' }, { q: 'qual imposto minha empresa paga', falta: 'regime' }, { q: 'qual a alíquota do icms?', falta: 'uf' }, { q: 'quanto é o icms', falta: 'uf' },
   { q: 'qual o prazo?', falta: 'assunto' }, { q: 'posso demitir?', falta: 'situacao' }, { q: 'quanto pago de rescisão?', falta: 'situacao' }, { q: 'qual a multa?', falta: 'assunto' },
   { q: 'tem que reter?', falta: 'servico' }, { q: 'qual a alíquota do iss?', falta: 'municipio' }, { q: 'esse produto tem substituição tributária?', falta: 'produto' }, { q: 'qual anexo do simples é a minha empresa?', falta: 'atividade' },
+  { q: 'qual o prazo do esocial?', falta: 'evento' }, { q: 'até quando mando no esocial', falta: 'evento' }, { q: 'tenho que informar o atestado no esocial?', falta: 'atestado' },
 ];

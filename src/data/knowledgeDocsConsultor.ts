@@ -197,18 +197,20 @@ export const BLOCOS_CONSULTOR_2026_11: KnowledgeDoc[] = [
 > **Fontes oficiais (conferidas em 20/11/2026):**
 > - [gov.br, "Declarar débitos e créditos tributários federais" (DCTFWeb/MIT), modificado em 12/11/2026](https://www.gov.br/pt-br/servicos/declarar-debitos-e-creditos-tributarios-federais): IN RFB 2.237/2024
 > - [gov.br, serviço EFD-Reinf, modificado em 29/07/2026](https://www.gov.br/pt-br/servicos/efd-reinf): IN RFB 2.043/2021
-> - [Manual de Orientação do eSocial S-1.3, consolidado até a NO S-1.3 12.2026](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-12-2026.pdf/@@download/file)
-> **Não conferido nesta revisão:** o valor da multa da DCTFWeb (MAED), o prazo da EFD-Reinf em si, os prazos de S-2200, S-2206, S-2230 e S-2299 (capítulo III do MOS não lido) e o prazo do informe de rendimentos após a extinção da DIRF. **Preciso confirmar** antes de afirmar.
+> - [Manual de Orientação do eSocial S-1.3, consolidado até a NO S-1.3 13/2026](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf)
+> **Não conferido nesta revisão:** o prazo do informe de rendimentos após a extinção da DIRF. **Preciso confirmar** antes de afirmar.
 
 ## 1. DCTFWeb (IN RFB 2.237/2024)
 - A **DCTF e a DCTFWeb foram unificadas**. O **MIT** (Módulo de Inclusão de Tributos) substitui o PGD DCTF para IRPJ, CSLL, PIS/Pasep, IPI, Cofins, CIDE, IOF e outros.
 - A DCTFWeb se alimenta do **eSocial, da EFD-Reinf e do MIT**.
 - **Prazo (regra mensal):** até o **último dia útil do mês seguinte** ao dos fatos geradores. (O prazo antigo do dia 15 valia até o período 12/2024.)
-- Atraso gera a **MAED** (o valor não está na página).
+- Atraso gera a **MAED**: 2% ao mês, até 20%, mínimo de R$ 200,00 sem fato gerador e de R$ 500,00 nos demais casos; o mínimo cai 50% para ME e EPP do Simples e 90% para MEI (Lei 8.212, art. 32-A; Manual da DCTFWeb; conferido em 24/12/2026).
+- **Sem movimento:** a DCTFWeb sem movimento vale até voltar a haver o que declarar; não repete em janeiro.
 - MEI com empregado e optantes do Simples com até 1 empregado podem assinar com conta gov.br nível prata ou ouro; empresas usam certificado digital.
 
 ## 2. EFD-Reinf (IN RFB 2.043/2021)
 - Obrigados, **mesmo imunes e isentos**, entre outros: quem **presta ou contrata serviços por cessão de mão de obra**; PJ responsáveis pela **retenção de PIS, Cofins e CSLL**; optantes pela **CPRB**; produtor rural PJ, agroindústria e adquirentes de produção rural; associações desportivas e patrocinadores; **quem pagou ou creditou rendimentos com IRRF**.
+- **Prazo:** até o **dia 15 do mês seguinte**; sem expediente bancário, **antecipa** para o dia útil anterior (Receita, pergunta 1.12, conferida em 24/12/2026). Sem nada a informar no mês, não envia nenhum evento.
 - Retenções ligadas ao **trabalho** vão pelo **eSocial**, não pela Reinf.
 - A DCTFWeb só fica disponível após o fechamento da Reinf e do eSocial.
 
@@ -386,23 +388,28 @@ export const BLOCOS_CONSULTOR_2026_11: KnowledgeDoc[] = [
     categoryLabel: 'DP / Trabalhista',
     filePath: 'dp-trabalhista/esocial-prazos-nao-periodicos-mos.md',
     title: 'eSocial: prazos de admissão (S-2200/S-2190), alterações (S-2205/S-2206), afastamento (S-2230), reintegração e desligamento (S-2299 em 10 dias)',
-    summary: 'Prazos do Manual de Orientação do eSocial S-1.3 (consolidado até a NO S-1.3 12.2026): S-2190 e S-2200 até o dia anterior ao início do trabalho; S-2205 e S-2206 até o dia 15 do mês seguinte; S-2230 de até 15 dias até o dia 15; S-2298 até o dia 15; S-2299 em até 10 dias do desligamento, antecipando se não for dia útil.',
+    summary: 'Prazos do Manual de Orientação do eSocial S-1.3 (consolidado até a NO S-1.3 13/2026): S-2190 e S-2200 até o dia anterior ao início do trabalho; S-2205 e S-2206 até o dia 15 do mês seguinte; S-2230 de até 15 dias até o dia 15; S-2298 até o dia 15; S-2299 em até 10 dias do desligamento, antecipando se não for dia útil.',
     tags: ['eSocial', 'S-2200', 'S-2190', 'S-2205', 'S-2206', 'S-2230', 'S-2298', 'S-2299', 'prazo admissão eSocial', 'prazo desligamento eSocial'],
     lastUpdated: CONFERIDO,
-    officialLink: 'https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-12-2026.pdf/@@download/file',
+    officialLink: 'https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf',
     officialLinkLabel: 'Manual de Orientação do eSocial S-1.3',
     content: `# eSocial: prazos dos eventos não periódicos (MOS S-1.3)
 
-> **Fonte oficial (conferida em 20/11/2026):** [Manual de Orientação do eSocial S-1.3, consolidado até a NO S-1.3 12.2026](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-12-2026.pdf/@@download/file), item "Prazo de envio" de cada evento.
-> **Não conferido nesta revisão:** prazos de S-2210 (CAT), S-2220, S-2240 e do S-2230 acima de 15 dias. **Preciso confirmar.**
+> **Fonte oficial (conferida em 20/11/2026):** [Manual de Orientação do eSocial S-1.3, consolidado até a NO S-1.3 13/2026](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf), item "Prazo de envio" de cada evento.
+> **Completado em 24/12/2026:** S-2210, S-2220, S-2240 e S-2230 acima de 15 dias.
 
 | Evento | Prazo de envio (MOS) |
 | :--- | :--- |
 | **S-2190** Registro preliminar | até o final do **dia imediatamente anterior** ao início da prestação do serviço |
-| **S-2200** Admissão | empregados: até o **dia imediatamente anterior** ao início da prestação dos serviços |
+| **S-2200** Admissão | empregados: até o **dia imediatamente anterior** ao início; se o S-2190 foi enviado no prazo, até o **dia 15 do mês seguinte** ou antes de outro evento não periódico |
 | **S-2205** Alteração cadastral | até o **dia 15 do mês seguinte** ao mês de referência |
 | **S-2206** Alteração contratual | até o **dia 15 do mês seguinte** ao da competência informada |
-| **S-2230** Afastamento de até 15 dias | até o **dia 15 do mês seguinte** ao da ocorrência |
+| **S-2206** Prorrogação do contrato de experiência | até o **dia útil seguinte** ao da prorrogação |
+| **S-2210** CAT | até o **primeiro dia útil seguinte**; morte: **imediato** |
+| **S-2220** ASO | até o **dia 15 do mês seguinte** à emissão (admissional: à admissão) |
+| **S-2230** Doença ou acidente do trabalho de até 15 dias | até o **dia 15 do mês seguinte** ao da ocorrência |
+| **S-2230** Afastamento por acidente ou doença com mais de 15 dias | até o **16º dia** |
+| **S-2240** Condições ambientais | até o **dia 15 do mês seguinte** à admissão ou à mudança |
 | **S-2298** Reintegração | até o **dia 15 do mês seguinte** ao da reintegração (dia não útil: primeiro dia útil seguinte) |
 | **S-2299** Desligamento | **até 10 dias** contados da data do desligamento (exclui-se o dia do desligamento); **se cair em dia não útil, antecipa para o dia útil anterior** |
 

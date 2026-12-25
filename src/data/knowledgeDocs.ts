@@ -717,7 +717,7 @@ O Departamento Pessoal (DP) deve estruturar todos os seus procedimentos operacio
 > - [Manual de Orientação do eSocial (MOS) S-1.3, consolidado até a NO S-1.3-07/2026 (gov.br)](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-07-2026.pdf), itens 10.3.2 e 10.3.4.1
 > - [Nota Orientativa 2019.18, prazo de envio de eventos (gov.br)](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/nota-orientativa-018-2019-prazo-de-envio-de-eventos.pdf)
 > - [Notícia oficial do Comitê Gestor sobre o prazo (gov.br, 04/06/2019)](https://www.gov.br/esocial/pt-br/noticias/comite-gestor-confirma-que-havera-mudanca-no-prazo-de-envio-do-fechamento-de-folha)
-> **Não conferido nesta revisão:** prazos de S-2205, S-2206, S-2210, S-2220, S-2230, S-2240 e S-2300 (o capítulo III do MOS, que traz o prazo de cada evento, não veio no texto lido); (a seção da DCTFWeb foi conferida em 20/11/2026); qualquer regra para empregador doméstico. **Diante de dúvida, o agente deve dizer "preciso confirmar" e indicar o MOS.**
+> **Não conferido nesta revisão:** (a seção da DCTFWeb foi conferida em 20/11/2026); qualquer regra para empregador doméstico. **Diante de dúvida, o agente deve dizer "preciso confirmar" e indicar o MOS.**
 
 ---
 
@@ -741,19 +741,19 @@ São os eventos disparados por atos pontuais da rotina trabalhista. **Conferidos
 | **S-2200** | Cadastramento Inicial e Admissão de Trabalhador | **Até o dia anterior ao início da prestação dos serviços** (Nota Orientativa 2019.18 e notícia oficial do Comitê Gestor). |
 | **S-2299** | Desligamento / Rescisão Contratual | **Até o 10º dia após a data da rescisão** (Nota Orientativa 2019.18 e notícia oficial). |
 
-**Prazos NÃO conferidos nesta revisão** (informação da versão anterior, mantida só como referência; **preciso confirmar no MOS, capítulo III**):
+**Conferidos em 24/12/2026** no [MOS S-1.3 consolidado até a NO 13/2026](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf), item "Prazo de envio" de cada evento:
 
-| Código | Descrição do Evento | Prazo informado antes (não conferido) |
+| Código | Descrição do Evento | Prazo oficial |
 | :--- | :--- | :--- |
-| S-2205 | Alteração de Dados Cadastrais | Dia 15 do mês seguinte (regra geral da Nota Orientativa 2019.18; o evento não é citado nominalmente). |
-| S-2206 | Alteração de Contrato de Trabalho | Dia 15 do mês seguinte (regra geral; não citado nominalmente). |
-| S-2210 | Comunicação de Acidente de Trabalho (CAT) | Primeiro dia útil seguinte à ocorrência; imediato em caso de morte (não conferido). |
-| S-2220 | Monitoramento da Saúde do Trabalhador (ASO) | Dia 15 do mês seguinte (não conferido). |
-| S-2230 | Afastamento Temporário | A Nota Orientativa diz apenas que valem os prazos próprios do evento: **preciso confirmar**. |
-| S-2240 | Condições Ambientais do Trabalho | Dia 15 do mês seguinte (regra geral; não citado nominalmente). |
-| S-2300 | Trabalhador Sem Vínculo (diretor não empregado, estagiário etc.) | Dia 15 do mês seguinte (regra geral; não citado nominalmente). |
+| S-2205 | Alteração de Dados Cadastrais | Dia 15 do mês seguinte. |
+| S-2206 | Alteração de Contrato de Trabalho | Dia 15 do mês seguinte, ou antes da folha do mês se mexer nos totais. **Prorrogação de contrato por prazo em dias (experiência): até o dia útil seguinte ao da prorrogação.** |
+| S-2210 | Comunicação de Acidente de Trabalho (CAT) | Primeiro dia útil seguinte à ocorrência; imediato em caso de morte. |
+| S-2220 | Monitoramento da Saúde do Trabalhador (ASO) | Dia 15 do mês seguinte à emissão do ASO (admissional: dia 15 do mês seguinte à admissão). |
+| S-2230 | Afastamento Temporário | Do trabalho, até 15 dias: dia 15 do mês seguinte. Mais de 15 dias: até o 16º dia. Mesma doença comum em 60 dias somando mais de 15 dias: no dia em que completar 16. Demais casos e retorno: dia 15 do mês seguinte. Doença comum de até 15 dias, fora desses casos, não é obrigatória. |
+| S-2240 | Condições Ambientais do Trabalho | Dia 15 do mês seguinte à admissão ou à mudança. |
+| S-2300 | Trabalhador Sem Vínculo (diretor não empregado, estagiário etc.) | Dia 15 do mês seguinte ao início. |
 
-> **Correção desta revisão:** a versão anterior dizia que o S-2200 podia ser enviado até o dia 15 do mês seguinte se houvesse S-2190. Essa regra **não foi confirmada**; o prazo oficial lido é **até o dia anterior ao início da prestação**.
+> Quando o dia 15 não é útil, esses prazos passam para o próximo dia útil. **S-2190:** quem enviou o registro preliminar no prazo pode mandar o S-2200 completo até o dia 15 do mês seguinte, ou antes de qualquer outro evento não periódico.
 
 ---
 
@@ -767,7 +767,7 @@ São os eventos disparados por atos pontuais da rotina trabalhista. **Conferidos
 - **S-1200 e S-1299:** transmitir e fechar **até o dia 15 do mês seguinte** ao do período de apuração. **Se o dia 15 não for dia útil, o prazo passa para o próximo dia útil** (texto do MOS S-1.3; a versão anterior deste documento dizia "antecipa", o que **não é** o que o MOS atual diz). O S-1200 deve ser enviado antes do S-1299.
 - **S-1200 de desligamento:** exceção prevista no MOS: o evento periódico do trabalhador desligado vence **em até 10 dias após o desligamento**.
 - **S-1210:** **até o dia 15 do mês seguinte ou até o fechamento da folha do mês, o que ocorrer primeiro**.
-- **13º salário (apuração anual):** o MOS manda enviar S-1200 e S-1299 **entre 1º e 20 de dezembro**; a Nota Orientativa 2019.18 (de 2019) fala em "dia 20 de dezembro" e, sem expediente bancário, **antecipação** para o dia útil anterior. Há diferença de redação entre as duas fontes: para o 13º, **preciso confirmar** a regra do dia não útil.
+- **13º salário (apuração anual):** o MOS manda enviar S-1200 e S-1299 **entre 1º e 20 de dezembro**; a Nota Orientativa 2019.18 (de 2019) fala em "dia 20 de dezembro" e, sem expediente bancário, **antecipação** para o dia útil anterior. O MOS até a NO 13/2026 confirma a **antecipação** (conferido em 24/12/2026).
 - **Não mudam com o prazo do eSocial:** os prazos legais de recolhimento de tributos e do FGTS (a notícia oficial do Comitê Gestor e a Nota Orientativa dizem isso) e os prazos do empregador doméstico.
 
 ---
@@ -775,7 +775,7 @@ São os eventos disparados por atos pontuais da rotina trabalhista. **Conferidos
 ## 2. A Integração com DCTFWeb e Fechamento Previdenciário
 
 > **Conferido em 20/11/2026:** [gov.br, "Declarar débitos e créditos tributários federais" (DCTFWeb/MIT), modificado em 12/11/2026](https://www.gov.br/pt-br/servicos/declarar-debitos-e-creditos-tributarios-federais) (IN RFB 2.237/2024) e [Lei 8.212/1991, art. 30, I, b (texto atualizado na Câmara)](https://www2.camara.leg.br/legin/fed/lei/1991/lei-8212-24-julho-1991-363647-normaatualizada-pl.html).
-> **Não conferido:** o valor da multa por atraso da DCTFWeb (MAED) e a regra do vencimento em dia sem expediente bancário.
+> **Conferido em 24/12/2026:** multa por atraso (MAED) de 2% ao mês, até 20%, mínimo de R$ 200,00 sem fato gerador e de R$ 500,00 nos demais casos (Lei 8.212, art. 32-A); o vencimento do dia 20 antecipa quando não há expediente bancário (art. 30, § 2º, II).
 
 1. A transmissão do fechamento (S-1299) no eSocial, junto com os eventos da EFD-Reinf e do MIT, alimenta a **DCTFWeb**. A DCTF e a DCTFWeb foram **unificadas** (IN RFB 2.237/2024).
 2. **Prazo de entrega da DCTFWeb (regra mensal): até o último dia útil do mês seguinte** ao dos fatos geradores. **Correção:** o prazo do dia 15 valeu só até o período de apuração 12/2024; versões anteriores desta base diziam dia 15.
@@ -1756,8 +1756,8 @@ Fonte: [Agência Câmara, 06/01/2026](https://www.camara.leg.br/noticias/1237089
 - **Vigência:** as mudanças da Resolução 190 produzem efeitos, em regra, a partir de **01/01/2027**. A vigência da 191 não foi informada.
 - **CBS e IBS no Simples:** passam a integrar expressamente os tributos do Simples Nacional (arrecadação, fiscalização e contencioso administrativo). A empresa pode permanecer no Simples e **recolher CBS e IBS pelo regime regular**; nesse caso esses valores deixam de ser recolhidos no DAS.
 - **Prazos de opção (conforme a notícia):**
-  - Ingresso no Simples (empresas não optantes): pedido de **1 a 30 de setembro de 2026**, com efeitos em 1º de janeiro do ano seguinte; cancelamento permitido até **30 de novembro**.
-  - Recolhimento de CBS/IBS fora do Simples no **primeiro semestre de 2027**: opção de **1 a 30 de setembro de 2026**; cancelamento até 30 de novembro, prazo que o CGSN pode prorrogar.
+  - Ingresso no Simples (empresas não optantes): pedido de **1º de setembro a 15 de outubro de 2026** (prazo ampliado pela Resolução CGSN 194/2026; antes era até 30/9), com efeitos em 1º/1/2027; pendências até 30/10/2026; cancelamento de **3/11 a 20/12/2026**.
+  - Recolhimento de CBS/IBS fora do Simples no **primeiro semestre de 2027**: opção de **1º de setembro a 30 de outubro de 2026** (Resolução CGSN 194/2026); cancelamento de 3/11 a 20/12/2026.
   - Segundo semestre de 2027: opção de **1 a 31 de março de 2027**, com efeitos de 1º de julho a 31 de dezembro; cancelamento até 31 de maio.
   - As opções continuam nos períodos seguintes, salvo renúncia expressa.
 - **Sublimite:** o sublimite de **R$ 3,6 milhões** passa a abranger também o IBS (além de ICMS e ISS). O limite adicional de exportação também fica em R$ 3,6 milhões, substituindo a referência anterior de R$ 1,8 milhão.
@@ -1765,7 +1765,7 @@ Fonte: [Agência Câmara, 06/01/2026](https://www.camara.leg.br/noticias/1237089
 - **Reconhecimento da receita** passa a ser ligado à emissão do documento fiscal.
 - **DEFIS:** segundo a notícia, a Defis é **substituída por informações enviadas no PGDAS-D entre janeiro e março de cada ano**. **Confirmado depois:** a Defis dos fatos de 2026 ainda é separada, até **31/03/2027** (art. 144-F, Resolução CGSN 196/2026); a mudança vale para os fatos de 2027 em diante. (Receita Federal, notícia sobre a Resolução CGSN 196/2026: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria, conferida em 20/12/2026).
 - **Regime de caixa (Resolução CGSN 196/2026, art. 144-C):** o que foi vendido ou prestado até 31/12/2026 e ainda não foi recebido, até parcela a vencer, entra na receita de **dezembro de 2026**; quando for recebido depois, não entra de novo.
-- **Atenção a prazos:** a janela de 1 a 30 de setembro de 2026 já passou; o cancelamento da opção vai até **30/11/2026**.
+- **Atenção a prazos:** os prazos de opção (15/10 e 30/10/2026) e de cancelamento (20/12/2026) já passaram. Fonte: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade (conferida em 24/12/2026).
 
 ## 3. Cronograma dos documentos fiscais eletrônicos da Reforma (Ato Conjunto RFB/CGIBS nº 4, de 30/07/2026, divulgado em 31/07/2026)
 Datas de **início da obrigatoriedade** (as datas são "previsões para planejamento e podem receber ajustes", segundo a própria página):

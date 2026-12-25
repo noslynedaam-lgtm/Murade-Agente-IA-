@@ -65,16 +65,16 @@ export class RoboLeis {
 
   /** Uma volta completa, uma norma por vez com pausa. Começa pelas que nunca foram lidas e pelas mais antigas. */
   async volta(): Promise<Record<'nova' | 'igual' | 'mudou' | 'falhou', number>> {
-    const c = { nova: 0, igual: 0, mudou: 0, falhou: 0 }; if (this.rodando) return c; this.rodando = true; const seguidas = new Map<string, number>();
+    const c = { nova: 0, igual: 0, mudou: 0, falhou: 0 }; if (this.rodando) return c; this.rodando = true; const falhas: string[] = []; const seguidas = new Map<string, number>();
     try {
       const fila = (this.o.normas ?? NORMAS).filter((n) => n.robo).sort((a, b) => (this.estado.normas[a.id]?.conferidoEm || (a.partida ? '1' : '0')).localeCompare(this.estado.normas[b.id]?.conferidoEm || (b.partida ? '1' : '0')));
       for (const n of fila) {
-        const host = new URL(n.link).hostname; if ((seguidas.get(host) ?? 0) >= 4) { c.falhou++; continue; } // site fora do ar: não insiste
+        const host = new URL(n.link).hostname; if ((seguidas.get(host) ?? 0) >= 4) { c.falhou++; falhas.push(`${n.id} (pulada: ${host} fora do ar)`); continue; } // site fora do ar: não insiste
         this.atual = n.curto; let r: keyof typeof c; try { r = await this.lerNorma(n); } catch (e) { r = 'falhou'; const f = (this.estado.normas[n.id] ??= { hash: '', lidoEm: '', conferidoEm: '', artigos: 0 }); f.erro = String((e as Error)?.message ?? e).slice(0, 160); f.erroEm = this.hoje().toISOString(); }
-        c[r]++; seguidas.set(host, r === 'falhou' ? (seguidas.get(host) ?? 0) + 1 : 0); if (r !== 'igual') await this.salvar().catch(() => undefined);
+        c[r]++; if (r === 'falhou') falhas.push(`${n.id} (${this.estado.normas[n.id]?.erro ?? 'sem motivo'})`); seguidas.set(host, r === 'falhou' ? (seguidas.get(host) ?? 0) + 1 : 0); if (r !== 'igual') await this.salvar().catch(() => undefined);
         await dormir(this.o.pausaMs ?? 5_000);
       }
-      this.estado.ultimaVolta = this.hoje().toISOString(); await this.salvar(); console.log(`[leis] em dia: ${c.nova} novas, ${c.mudou} mudaram, ${c.igual} iguais, ${c.falhou} falharam`);
+      this.estado.ultimaVolta = this.hoje().toISOString(); await this.salvar(); console.log(`[leis] em dia: ${c.nova} novas, ${c.mudou} mudaram, ${c.igual} iguais, ${c.falhou} falharam${falhas.length ? `: ${falhas.join('; ').slice(0, 1500)}` : ''}`);
     } finally { this.rodando = false; this.atual = ''; }
     return c;
   }

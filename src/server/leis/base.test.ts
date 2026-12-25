@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { PROVA, PROVA_NOVA, type PerguntaProva } from '../../data/provaLeis';
+import { PROVA, PROVA_3, PROVA_NOVA, TODAS_AS_PROVAS, type PerguntaProva } from '../../data/provaLeis';
 import { FICHAS } from '../../data/fichasLei';
 import { RESPOSTAS_PRONTAS } from '../consultor/respostasProntas';
 import { BaseDeLeis } from './base';
@@ -20,10 +20,11 @@ test('prova da busca: o artigo certo está entre os 5 primeiros (150 perguntas) 
   const erros = PROVA.filter((p) => achou(p) < 0); const novas = PROVA_NOVA.filter((p) => achou(p) < 0);
   console.log(`busca: ${PROVA.length - erros.length}/${PROVA.length}; segunda leva: ${PROVA_NOVA.length - novas.length}/${PROVA_NOVA.length}; fora: ${[...erros, ...novas].map((p) => p.id).join(' ') || 'nenhuma'}`);
   assert.ok(PROVA.length >= 120); assert.ok(erros.length <= 4, erros.map((p) => p.id).join(' ')); assert.ok(novas.length <= 4, novas.map((p) => p.id).join(' '));
+  const terceira = PROVA_3.filter((p) => achou(p) < 0); assert.ok(PROVA_3.length >= 10); assert.deepEqual(terceira.map((p) => p.id), []);
 });
 test('prova da resposta: a chave de cada pergunta está escrita no texto oficial guardado ou na ficha/resposta conferida', () => {
   const faltas: string[] = [];
-  for (const p of [...PROVA, ...PROVA_NOVA]) {
+  for (const p of TODAS_AS_PROVAS) {
     const textos = p.espera.map((e) => { const k = e.indexOf(':'); const a = e.slice(0, k); const c = e.slice(k + 1);
       if (a === 'pronta') return RESPOSTAS_PRONTAS.filter((x) => x.id.startsWith(c)).map((x) => x.resposta).join('\n');
       return `${base.lerArtigo(a, c, 80_000)?.texto ?? ''}\n${FICHAS.filter((f) => f.norma === a && f.artigo.toUpperCase() === c.toUpperCase()).map((f) => f.resumo).join('\n')}`; });
@@ -33,7 +34,7 @@ test('prova da resposta: a chave de cada pergunta está escrita no texto oficial
   assert.deepEqual(faltas, []);
 });
 test('leve e rápida: abre em menos de 2 s, gasta menos de 180 MB e responde em menos de 150 ms', () => {
-  const ms = [...PROVA, ...PROVA_NOVA].map((p) => { const i = performance.now(); base.buscar(`${p.q} `, { max: 6 }); return performance.now() - i; }).sort((a, b) => a - b);
+  const ms = TODAS_AS_PROVAS.map((p) => { const i = performance.now(); base.buscar(`${p.q} `, { max: 6 }); return performance.now() - i; }).sort((a, b) => a - b);
   const mb = (process.memoryUsage().rss - antes) / 1e6; console.log(`abrir ${msAbrir.toFixed(0)} ms; memória +${mb.toFixed(0)} MB; busca mediana ${ms[ms.length >> 1].toFixed(0)} ms, 95% ${ms[Math.floor(ms.length * 0.95)].toFixed(0)} ms`);
   assert.ok(msAbrir < 2000); assert.ok(mb < 180, String(mb)); assert.ok(ms[Math.floor(ms.length * 0.95)] < 150);
 });
