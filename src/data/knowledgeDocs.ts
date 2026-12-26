@@ -1767,14 +1767,16 @@ Fonte: [Agência Câmara, 06/01/2026](https://www.camara.leg.br/noticias/1237089
 - **Regime de caixa (Resolução CGSN 196/2026, art. 144-C):** o que foi vendido ou prestado até 31/12/2026 e ainda não foi recebido, até parcela a vencer, entra na receita de **dezembro de 2026**; quando for recebido depois, não entra de novo.
 - **Atenção a prazos:** os prazos de opção (15/10 e 30/10/2026) e de cancelamento (20/12/2026) já passaram. Fonte: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade (conferida em 24/12/2026).
 
-## 3. Cronograma dos documentos fiscais eletrônicos da Reforma (Ato Conjunto RFB/CGIBS nº 4, de 30/07/2026, divulgado em 31/07/2026)
-Datas de **início da obrigatoriedade** (as datas são "previsões para planejamento e podem receber ajustes", segundo a própria página):
-- **03/08/2026:** BP-e (passageiros, exceto transporte aéreo, urbano, semiurbano e metropolitano), CT-e, CT-e OS, DC-e, GTV-e, MDF-e, NF3e, **NF-e**, **NFC-e** e NFS-e Via (pedágio).
-- **01/10/2026:** **NFS-e** (exceto serviços específicos), NFCom, DIR e DeRE (1ª fase).
-- **15/11/2026:** DeRE (2ª fase).
-- **01/12/2026:** BP-e (transporte semiurbano, metropolitano ou aéreo), NF-e ABI, NFAg, NFGas, NFS-e Plataformas, NF-e para não contribuintes do ICMS, NFS-e para serviços específicos, para bens imateriais, Condomínios e Locações.
-- **01/01/2027:** documentos fiscais do **Simples Nacional** (NF-e, NFC-e, CT-e, NFS-e e outros), Duimp, NF-e de Importação, DeRE (3ª fase) e NF-e de Combustíveis (tributação monofásica).
-- **Atualização (24/12/2026):** pelo comunicado conjunto, o optante do Simples que não escolheu o regime regular **não precisa mudar procedimentos nem destacar CBS/IBS até 28/02/2027**; os atos técnicos ainda serão ajustados. Fonte: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs
+## 3. Cronograma dos documentos fiscais eletrônicos da Reforma (Ato Conjunto RFB/CGIBS nº 4, de 30/07/2026, alterado pelos nº 7, de 11/11/2026, e nº 27, de 22/12/2026)
+Datas de **início da obrigatoriedade**, conferidas em 25/12/2026 na [página da Receita](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma) atualizada em 24/12/2026:
+- **03/08/2026:** BP-e (exceto aéreo, urbano, semiurbano e metropolitano), CT-e, CT-e OS, DC-e, GTV-e, MDF-e, NF3e, **NF-e**, **NFC-e** e NFS-e Via (pedágio).
+- **01/10/2026:** **NFS-e** de serviços em geral (exceto serviços específicos), NFCom, DIR e DeRE (1ª fase).
+- **01/12/2026:** NF-e para não contribuintes do ICMS. **15/12/2026:** primeira entrega mensal da DeRE.
+- **01/01/2027:** demais serviços na NFS-e, NFGas, NFAg, Duimp, NF-e de Importação e de Combustíveis, DeRE transacional. **15/02/2027:** novos eventos mensais da DeRE.
+- **01/03/2027:** optantes do **Simples Nacional** que não escolheram o regime regular; NFS-e de **locação e arrendamento**, **condomínios**, bens imateriais e plataformas; NF-e ABI (venda de imóveis); BP-e semiurbano, metropolitano e aéreo.
+- As datas antigas (condomínio, locação e plataformas em 01/12/2026; Simples em 01/01/2027) **não valem mais**.
+- **Até 28/02/2027** o destaque é teste, sem recolhimento, e o optante do Simples que não escolheu o regime regular **não precisa mudar procedimentos**. Erro de destaque não gera responsabilização até essa data, se cumpridos os requisitos do programa de conformidade de 2026. Fonte: https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria
+- **NFS-e pelo Emissor Nacional (Simples):** ME e EPP prestadoras de serviço, para competências a partir de **01/11/2026** (Resolução CGSN 191/2026). É outra obrigação, que já vale. Fonte: https://www.gov.br/nfse/pt-br/noticias/nfs-e-informa-diretrizes-sobre-a-obrigatoriedade-da-emissao-da-nfs-e-nacional-para-optantes-do-simples-nacional
 - O ato prevê um **programa de orientação** e prazo adicional de regularização para contribuintes que demonstrem cooperação; a página afirma que **não é uma prorrogação geral**.
 - **Preciso confirmar:** quem deve destacar CBS e IBS nas notas, as penalidades e a aplicação ao seu cliente, no Ato Conjunto e nas notas técnicas.`
   },

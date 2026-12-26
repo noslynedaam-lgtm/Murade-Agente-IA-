@@ -510,13 +510,13 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
     id: 'ferias-pagamento', area: 'dp', conferidoEm: NOV, blocoBase: B.clt, fontes: [F.clt],
     perguntas: ['Com quantos dias de antecedência tenho que pagar as férias?', 'Qual o prazo de pagamento das férias?', 'Férias pagas fora do prazo pagam em dobro?'],
     chaves: [['feria'], ['pagar', 'prazo', 'antecedencia', 'dobro']],
-    resposta: 'As férias (e o abono, se houver) devem ser pagas até 2 dias antes do início (CLT, art. 145). E devem ser concedidas nos 12 meses seguintes ao período aquisitivo; concedidas fora desse prazo, são pagas em dobro (art. 137).',
+    resposta: 'As férias (e o abono, se houver) devem ser pagas até 2 dias antes do início (CLT, art. 145). E devem ser concedidas nos 12 meses seguintes ao período aquisitivo; concedidas fora desse prazo, são pagas em dobro (art. 137). Só o atraso no pagamento não gera mais a dobra: o STF derrubou a Súmula 450 do TST (ADPF 501).',
   },
   {
-    id: 'ferias-abono', area: 'dp', conferidoEm: NOV, blocoBase: B.clt, fontes: [F.clt],
+    id: 'ferias-abono', area: 'dp', exceto: ['obrigar', 'obrigado', 'recusar', 'negar'], conferidoEm: NOV, blocoBase: B.clt, fontes: [F.clt],
     perguntas: ['O empregado pode vender 10 dias de férias?', 'Como funciona o abono pecuniário de férias?', 'Quanto das férias pode ser convertido em dinheiro?'],
     chaves: [['abonopecuniario', 'vender']],
-    resposta: 'Sim. O empregado pode converter 1/3 das férias em abono pecuniário (CLT, art. 143) — nos 30 dias, são 10 dias. O abono é pago junto com as férias, até 2 dias antes do início (art. 145).',
+    resposta: 'Sim, se o empregado quiser: a escolha é dele, e a empresa não pode impor. Ele pode converter 1/3 das férias em abono pecuniário (CLT, art. 143): nos 30 dias, são 10 dias. O pedido é feito até 15 dias antes do fim do período aquisitivo. O abono é pago junto com as férias, até 2 dias antes do início (art. 145).',
   },
   {
     id: 'ferias-proporcionais', area: 'dp', conferidoEm: NOV, blocoBase: B.clt, fontes: [F.clt],

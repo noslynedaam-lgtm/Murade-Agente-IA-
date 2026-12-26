@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { PROVA, PROVA_3, PROVA_NOVA, TODAS_AS_PROVAS, type PerguntaProva } from '../../data/provaLeis';
+import { PROVA, PROVA_3, PROVA_4, PROVA_NOVA, TODAS_AS_PROVAS, type PerguntaProva } from '../../data/provaLeis';
 import { FICHAS } from '../../data/fichasLei';
 import { RESPOSTAS_PRONTAS } from '../consultor/respostasProntas';
 import { BaseDeLeis } from './base';
@@ -21,6 +21,7 @@ test('prova da busca: o artigo certo está entre os 5 primeiros (150 perguntas) 
   console.log(`busca: ${PROVA.length - erros.length}/${PROVA.length}; segunda leva: ${PROVA_NOVA.length - novas.length}/${PROVA_NOVA.length}; fora: ${[...erros, ...novas].map((p) => p.id).join(' ') || 'nenhuma'}`);
   assert.ok(PROVA.length >= 120); assert.ok(erros.length <= 4, erros.map((p) => p.id).join(' ')); assert.ok(novas.length <= 4, novas.map((p) => p.id).join(' '));
   const terceira = PROVA_3.filter((p) => achou(p) < 0); assert.ok(PROVA_3.length >= 10); assert.deepEqual(terceira.map((p) => p.id), []);
+  assert.ok(PROVA_4.length >= 20); assert.deepEqual(PROVA_4.filter((p) => achou(p) < 0).map((p) => p.id), []);
 });
 test('prova da resposta: a chave de cada pergunta está escrita no texto oficial guardado ou na ficha/resposta conferida', () => {
   const faltas: string[] = [];

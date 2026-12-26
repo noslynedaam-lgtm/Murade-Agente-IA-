@@ -9,7 +9,7 @@ import { amostraDoDia, faltouNaResposta, provaDaBusca, rodarProva } from './prov
 
 const base = await new BaseDeLeis().abrir(path.resolve('dados/leis/partida')); const g = { tipo: 'pasta' as const, ler: async () => null, gravar: async () => undefined };
 test('amostra rotativa: poucas por dia, muda todo dia e passa por todas as perguntas', () => {
-  const vistas = new Set<string>(); for (let i = 0; i < 45; i++) for (const p of amostraDoDia(new Date(Date.UTC(2026, 11, 24 + i)).toISOString().slice(0, 10))) vistas.add(p.id);
+  const vistas = new Set<string>(); for (let i = 0; i < Math.ceil(TODAS_AS_PROVAS.length / 5) + 1; i++) for (const p of amostraDoDia(new Date(Date.UTC(2026, 11, 24 + i)).toISOString().slice(0, 10))) vistas.add(p.id);
   assert.equal(vistas.size, TODAS_AS_PROVAS.length); assert.equal(new Set(TODAS_AS_PROVAS.map((p) => p.id)).size, vistas.size);
 });
 test('conferência da resposta aceita a forma curta do valor e aponta o que faltou', () => {

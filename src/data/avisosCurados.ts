@@ -45,4 +45,12 @@ export const AVISOS_CURADOS: Curado[] = [
     oQueFazer: ['Leia junto com o aviso do adiamento: em janeiro e fevereiro de 2027 não há CBS nem IBS a pagar.'], afeta: [], ajustado: {},
     mesmo: /amplia\w* prazo.*(cbs|ibs)/, de: '2026-12-10', ate: '2027-01-15', conferidoEm: '2026-12-24',
   },
+  {
+    chave: 'notas-reforma-datas', assunto: 'Reforma tributária', titulo: 'Notas com CBS e IBS: novas datas para Simples, aluguel e condomínio',
+    resumo: 'O Ato Conjunto 27/2026 mudou o calendário das notas da reforma. Simples que não escolheu o regime regular, aluguel e condomínio começam em 1º/3/2027. Os demais serviços que ainda faltavam na NFS-e começam em 1º/1/2027.',
+    link: 'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma', fonte: 'receita', data: '2026-12-24',
+    desdeQuando: '1º/1/2027 ou 1º/3/2027, conforme o documento.', vigencia: '2027-03-01', niveis: { fiscal: 'importante', contabil: 'importante' },
+    oQueFazer: ['Veja na página da Receita a data do documento que cada cliente emite.', 'Cliente do Simples que não escolheu o regime regular não muda a nota até 28/2/2027.'], afeta: [], ajustado: {},
+    mesmo: /cronograma.*documentos? fisca|ato conjunto.* 27\b/, de: '2026-12-22', ate: '2027-01-31', conferidoEm: '2026-12-25',
+  },
 ];

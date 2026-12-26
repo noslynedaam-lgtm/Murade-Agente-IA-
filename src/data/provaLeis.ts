@@ -231,8 +231,40 @@ export const PROVA_3: PerguntaProva[] = [
   q('dw-07', 'contabil', 'escritório de contabilidade precisa declarar ao coaf que não teve nada suspeito?', 'cfc-coaf:', 'Sim, de 1º a 31 de janeiro.', '31 de janeiro'),
   q('dw-08', 'fiscal', 'os benefícios fiscais de icms de goiás acabam em 31 de dezembro de 2026?', 'go-beneficios-2028:', 'Os autorizados por convênio citados foram prorrogados até 31/12/2028.', '31/12/2028|31 de dezembro de 2028'),
 ];
+/** Quarta leva (25/12/2026): FGTS Digital, casos difíceis de férias, 13º e rescisão, e notas fiscais da reforma. */
+export const PROVA_4: PerguntaProva[] = [
+  q('fd-01', 'dp', 'fiz um acordo na justiça do trabalho agora em dezembro, o fgts sai por qual guia', 'fgts-processo:', 'FGTS Digital, com o S-2500 (sentença ou acordo desde 1º/5/2026).', 'FGTS Digital&S-2500', '2026-12-25'),
+  q('fd-02', 'dp', 'posso pagar o fgts do acordo trabalhista direto na conta do funcionário?', 'fgts-processo:', 'Não: não substitui o depósito na conta vinculada.', 'conta vinculada', '2026-12-25'),
+  q('fd-03', 'dp', 'o juiz parcelou o acordo trabalhista em 6 vezes, posso parcelar o fgts junto?', 'fgts-processo-prazo:', 'Não: o FGTS vence no dia 20 do mês seguinte ao da sentença ou do acordo.', 'não vale|não se aplica|não pode|não é possível&dia 20', '2026-12-25'),
+  q('fd-04', 'dp', 'fgts de processo trabalhista ainda é na sefip 660?', 'fgts-processo:', 'Só para sentença ou acordo até 30/4/2026 e casos antigos; depois, FGTS Digital.', 'FGTS Digital&30/4/2026|30/04/2026|1º/5/2026|1º/05/2026|01/05/2026|1º de maio de 2026|maio de 2026', '2026-12-25', true),
+  q('fd-05', 'dp', 'funcionário saiu dia 5, o fgts do mês passado vence quando', 'fgts-duvidas:', 'Junto com o rescisório, em até 10 dias da saída.', '10 dias', '2026-12-25'),
+  q('fd-06', 'dp', 'saiu o dissídio depois que demiti o funcionário, como pago o fgts da diferença', 'fgts-duvidas:', 'Remuneração pós-contrato no S-1200 do mês em que ficou devida, com multa complementar.', 'S-1200&complementar', '2026-12-25'),
+  q('fd-07', 'dp', 'em quantas vezes dá para parcelar o fgts atrasado', 'fgts-parcelamento:', 'Em regra até 85 parcelas.', '85', '2026-12-25'),
+  q('fd-08', 'dp', 'o fgts de novembro de 2026 foi suspenso em goiás?', 'fgts-calamidade:', 'Não: a suspensão vale só para Tupanciretã (RS).', 'Tupanciretã', '2026-12-25'),
+  q('fd-09', 'dp', 'funcionário com saque aniversário demitido sem justa causa, a empresa paga os 40%?', 'lei8036:20-D', 'Sim; ele saca só a multa.', 'multa', '2026-12-25'),
+  q('fd-10', 'dp', 'tem que depositar fgts de quem está afastado por acidente de trabalho', 'lei8036:15', 'Sim (art. 15, § 5º).', 'acidente do trabalho|acidente de trabalho', '2026-12-25'),
+  q('fr-01', 'dp', 'paguei as férias com atraso, tenho que pagar em dobro?', 'ferias-dobra-stf: pronta:ferias-pagamento', 'Não: a Súmula 450 caiu no STF (ADPF 501); a dobra é para férias concedidas fora do prazo.', '450|ADPF 501|concedidas', '2026-12-25', true),
+  q('fr-02', 'dp', 'funcionário ficou 8 meses encostado no inss, tem direito a férias?', 'clt:133', 'Perde o direito daquele período (mais de 6 meses).', '6 meses|seis meses', '2026-12-25'),
+  q('fr-03', 'dp', 'ferias coletivas para funcionario com 4 meses de casa', 'clt:140', 'Férias proporcionais e novo período aquisitivo.', 'proporcionais', '2026-12-25'),
+  q('fr-04', 'dp', 'como calcula férias de vendedor comissionado', 'clt:142', 'Média das comissões dos 12 meses anteriores à concessão.', '12 meses|doze meses', '2026-12-25'),
+  q('fr-05', 'dp', 'funcionário pediu para vender férias em cima da hora, sou obrigado a aceitar?', 'clt:143', 'Só se pediu até 15 dias antes do fim do período aquisitivo.', '15 dias|quinze dias', '2026-12-25'),
+  q('fr-06', 'dp', 'um terço de férias paga inss patronal?', 'ferias-inss-terco:', 'Sim nas gozadas (Tema 985); não nas indenizadas.', '985|gozadas', '2026-12-25'),
+  q('fr-07', 'dp', 'abono de férias desconta imposto de renda', 'ferias-ir:', 'Não.', 'abono pecuniário', '2026-12-25'),
+  q('fr-08', 'dp', 'posso obrigar o funcionário a vender 10 dias de férias?', 'clt:143', 'Não: a escolha é do empregado.', 'escolha é dele|do empregado|o empregado', '2026-12-25'),
+  q('rs-01', 'dp', 'pediu demissão com 7 meses de empresa, recebe férias proporcionais?', 'sumula-261: clt:146 pronta:ferias-proporcionais', 'Sim (Súmula 261 do TST).', 'direito|1/12', '2026-12-25'),
+  q('rs-02', 'dp', 'quem é mandado embora por justa causa recebe décimo terceiro', 'dec10854:82', 'Não recebe o 13º proporcional.', 'justa causa', '2026-12-25'),
+  q('rs-03', 'dp', 'funcionário faleceu, para quem eu pago a rescisão', 'falecimento-verbas:', 'Dependentes habilitados na Previdência; sem eles, sucessores com alvará.', 'dependentes&alvará', '2026-12-25'),
+  q('rs-04', 'dp', 'demiti um mês antes da data base, tem multa?', 'data-base-30:', 'Indenização de 1 salário, se faltarem até 30 dias.', '1 salário|um salário', '2026-12-25'),
+  q('rs-05', 'dp', 'dei o aviso prévio e me arrependi, posso cancelar a demissão?', 'clt:489', 'Só se o empregado aceitar.', 'outra parte|aceit', '2026-12-25'),
+  q('rs-06', 'dp', 'acabou o contrato de experiência, paga 13 proporcional?', 'lei4090:1 dec10854:82', 'Sim.', 'prazo determinado|contratos a prazo|proporcional', '2026-12-25'),
+  q('nt-01', 'fiscal', 'empresa do simples tem que destacar ibs e cbs na nota em janeiro de 2027?', 'docs-reforma: reforma-adiada:', 'Não, se ficou no Simples puro: começa em 1º/3/2027.', '1º/3/2027|28/02/2027|1º de março de 2027', '2026-12-25', true),
+  q('nt-02', 'fiscal', 'quando começa a nota de aluguel com ibs e cbs', 'docs-reforma:', '1º/3/2027.', '1º/3/2027|1º/03/2027|01/03/2027|1º de março de 2027', '2026-12-25'),
+  q('nt-05', 'fiscal', 'condomínio já tem que emitir nota da taxa com ibs e cbs?', 'docs-reforma:', 'Ainda não: começa em 1º/3/2027.', '1º/3/2027|1º/03/2027|01/03/2027|1º de março de 2027', '2026-12-25', true),
+  q('nt-03', 'fiscal', 'errei o destaque da cbs na nota, vou ser multado?', 'reforma-destaque-erro:', 'Não até 28/2/2027, cumpridos os requisitos do programa de conformidade.', '28/2/2027|28/02/2027|28 de fevereiro de 2027', '2026-12-25'),
+  q('nt-04', 'fiscal', 'prestador de serviço do simples pode continuar emitindo nota pela prefeitura?', 'nfse-nacional-simples:', 'Não: Emissor Nacional desde a competência de 1º/11/2026.', 'Emissor Nacional', '2026-12-25', true),
+];
 /** Banco inteiro: o que a prova diária percorre. */
-export const TODAS_AS_PROVAS: PerguntaProva[] = [...PROVA, ...PROVA_NOVA, ...PROVA_3];
+export const TODAS_AS_PROVAS: PerguntaProva[] = [...PROVA, ...PROVA_NOVA, ...PROVA_3, ...PROVA_4];
 
 /** Perguntas a que falta um dado que muda a resposta: a Vex deve perguntar UMA coisa (e qual). */
 export const PROVA_AMBIGUAS: { q: string; falta: string }[] = [
@@ -240,4 +272,5 @@ export const PROVA_AMBIGUAS: { q: string; falta: string }[] = [
   { q: 'qual o prazo?', falta: 'assunto' }, { q: 'posso demitir?', falta: 'situacao' }, { q: 'quanto pago de rescisão?', falta: 'situacao' }, { q: 'qual a multa?', falta: 'assunto' },
   { q: 'tem que reter?', falta: 'servico' }, { q: 'qual a alíquota do iss?', falta: 'municipio' }, { q: 'esse produto tem substituição tributária?', falta: 'produto' }, { q: 'qual anexo do simples é a minha empresa?', falta: 'atividade' },
   { q: 'qual o prazo do esocial?', falta: 'evento' }, { q: 'até quando mando no esocial', falta: 'evento' }, { q: 'tenho que informar o atestado no esocial?', falta: 'atestado' },
+  { q: 'posso descontar?', falta: 'desconto' }, { q: 'tem direito a férias?', falta: 'ferias' }, { q: 'ele recebe décimo terceiro?', falta: 'decimo' },
 ];

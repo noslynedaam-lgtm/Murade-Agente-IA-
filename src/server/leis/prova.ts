@@ -17,7 +17,7 @@ export function provaDaBusca(base: BaseDeLeis): ResultadoProva['busca'] {
   const todas = TODAS_AS_PROVAS; const fora = todas.filter((p) => !base.buscar(p.q, { max: 5, area: p.area }).achados.some((x) => p.espera.some((e) => e === `${x.norma}:${x.artigo}` || (e.startsWith('pronta:') && x.norma.startsWith(e)))));
   return { total: todas.length, acertos: todas.length - fora.length, fora: fora.map((p) => p.id) };
 }
-/** Amostra do dia: anda pela lista inteira e recomeça (208 perguntas = volta completa em 42 dias). */
+/** Amostra do dia: anda pela lista inteira e recomeça (237 perguntas = volta completa em 48 dias). */
 export function amostraDoDia(hoje: string, qtd = AMOSTRA_POR_DIA): PerguntaProva[] { const t = TODAS_AS_PROVAS; const d = Math.floor(Date.parse(hoje) / 86_400_000); return Array.from({ length: qtd }, (_, i) => t[(d * qtd + i) % t.length]); }
 /** Resposta certa: traz a chave (ou a forma curta dela, como "4,8 milhões"). O que faltar vai para REVISÃO humana, não é dado como erro certo. */
 export function faltouNaResposta(p: PerguntaProva, resposta: string): string[] {
