@@ -16,7 +16,7 @@ Pedido do dono (24/12/2026): a Vex precisa saber as leis de verdade, de fonte of
 - **Novidades** (`novidades.ts`): 9 canais, 45 s depois de subir e às 6h, 9h, 12h, 15h, 18h e 21h de Brasília. Classificação urgente/importante/comum em `avisos.ts` (sem IA); resumo só do texto da página oficial; avisos conferidos em `src/data/avisosCurados.ts`; o Fiscal, o DP e o Contábil buscam em `/api/consultor/leis-novidades`.
 - **Resenha do Planalto**: o endereço em portaldalegislacao.presidencia.gov.br recusou o servidor ("fetch failed", 24/12/2026). Passou a ser lida em www.planalto.gov.br (página aberta e conferida em 24/12/2026); a antiga ficou de reserva. O endereço de 2027 segue o mesmo desenho, na pasta `_ato2027-2030`, e precisa ser conferido em janeiro.
 - **Resposta** (`responder.ts`): pergunta o que falta → resposta pronta → cache → IA com os trechos → `validador.ts`.
-- **Prova** (`prova.ts`): todo dia, 208 perguntas na busca (sem custo) e 5 com a IA real, em rodízio (volta completa em 42 dias). Resultado em `/api/leis/situacao` (dono) e no log, que diz o que faltou em cada resposta. O teste também confere que a resposta pronta não atende a pergunta errada.
+- **Prova** (`prova.ts`): todo dia, 237 perguntas na busca (sem custo) e 5 com a IA real, em rodízio (volta completa em 48 dias). Resultado em `/api/leis/situacao` (dono) e no log, que diz o que faltou em cada resposta. O teste também confere que a resposta pronta não atende a pergunta errada.
 - **Desligar os robôs**: `LEIS_ROBO=desligado`.
 - **Sem banco**, o que o robô baixou se perde a cada publicação e é baixado de novo (cerca de 6 a 10 minutos). Com `DATABASE_URL`, fica guardado. O login não muda.
 
@@ -97,9 +97,11 @@ Coberto só por bloco da base e resposta pronta (sem texto da norma): FGTS Digit
 
 Coberto por ficha conferida em 24/12/2026: prazo de cada evento do eSocial (MOS S-1.3 até a NO 13/2026), DCTFWeb (prazo, multa, sem movimento) e EFD-Reinf (prazo, sem movimento). O texto das IN RFB 2.237, 2.043 e 2.248 não abriu.
 
+Coberto por ficha conferida em 25/12/2026: FGTS Digital (processo trabalhista, NO 12/2026; saída entre os dias 1 e 9; complemento e dissídio; parcelamento e CRF; suspensão só em Tupanciretã), casos difíceis de férias, 13º e rescisão (CLT 131 a 143, 467, 481 a 491; Decreto 10.854, art. 82; Leis 6.858 e 7.238; Súmula 261; ADPF 501), INSS e IR sobre férias (posição da PGFN), calendário das notas da reforma (Atos Conjuntos 4, 7 e 27/2026) e NFS-e pelo Emissor Nacional para o Simples (Resolução CGSN 191/2026).
+
 ## Fila (na ordem)
-1. **CONFAZ (Convênio 142/2018)**: é a única norma que ainda falha (o site demora demais para o servidor); continua o texto de 19/12/2026. **Busca em produção**: nv-24 (herança em Goiás) e nv-31 (limitada de um sócio) fora dos 5 primeiros; ajustar com os textos inteiros.
-2. **Próximo assunto**: FGTS Digital (multa e juros por atraso, processo trabalhista, Nota Orientativa de 11/2026, suspensão por calamidade) e férias, 13º e rescisão com casos difíceis.
+1. **CONFAZ (Convênio 142/2018)**: única norma que ainda falha. Esperar 5 minutos não resolveu (25/12/2026): a leitura inteira terminou em menos de 9 minutos, sinal de que a conexão nem abre. O log (a partir da próxima publicação) separa "não aceitou a conexão" de "demorou demais". Continua o texto de 19/12/2026; procurar outro endereço oficial ou conferir à mão uma vez por mês.
+2. **Próximo assunto**: DCTFWeb e INSS em casos difíceis (retificação, compensação, retenção de 11%), depois ISS e PIS/Cofins. Do FGTS falta ler o PDF da NO 12/2026, o Manual 1.70 e o Edital 1/2025 (não abriram): valor da parcela mínima **a confirmar**.
 3. **Reforma**: acompanhar o referendo do STF sobre o início em 1º/3/2027 (ADIs 8.053 e 8.071) e os atos que vão ajustar prazos (Ato Conjunto 15/2026 é anterior ao adiamento). Atualizar `ADIAMENTO` em `fichasLei.ts`. A imprensa diz que o referendo foi para o Plenário presencial, sem data; o site do STF não abriu, **a confirmar**.
 4. **Janeiro de 2027**: confirmar o endereço da resenha de 2027 no Portal da Legislação; tabelas do INSS, IRRF e salário-família de 2027; valor do DAS-MEI; sublimites de 2027.
 5. **Partida federal**: quando o robô tiver lido CLT, FGTS, INSS, CTN e as demais, embutir esses textos em `dados/leis`, para não depender da internet depois de cada publicação.
@@ -108,7 +110,7 @@ Coberto por ficha conferida em 24/12/2026: prazo de cada evento do eSocial (MOS 
 8. **ISS de Goiânia** (LC 344/2021 e regulamento): a prefeitura publica em PDF; falta leitor de PDF ou fichas por artigo.
 9. **NF-e e NFS-e**: o portal da NF-e não abriu para conferência e a lista de notícias da NFS-e carrega por aplicativo. Ficaram fora dos canais.
 10. **Convênio ICMS 142/2018**: o CONFAZ não abriu para conferência direta em 24/12/2026 (o endereço aparece na busca oficial). Há texto de 19/12/2026.
-11. **A confirmar**: multa da EFD-Reinf; número do ato e lista dos benefícios de ICMS de Goiás prorrogados até 31/12/2028; DCTFWeb do 13º quando 20/12 não é dia útil; Edital SIT 4/2026 (FGTS suspenso, quais municípios); texto do Ato Conjunto 12/2026 (documentos fiscais) e do Decreto 13.194/2026.
+11. **A confirmar**: multa da EFD-Reinf; número do ato e lista dos benefícios de ICMS de Goiás prorrogados até 31/12/2028; DCTFWeb do 13º quando 20/12 não é dia útil; IR sobre férias no pedido de demissão; férias proporcionais na justa causa diante da Convenção 132 da OIT (a CLT, art. 146, nega); Resolução CFC 1.777 (Decore), vigência e texto; atos conjuntos 9 a 27/2026, lidos só pelo título, menos o calendário do nº 27; texto do Ato Conjunto 12/2026 (documentos fiscais) e do Decreto 13.194/2026.
 12. Blocos da base com "preciso confirmar": conferir um a um e trocar por regra com fonte.
 
 ## Registro das rodadas
@@ -128,3 +130,14 @@ Coberto por ficha conferida em 24/12/2026: prazo de cada evento do eSocial (MOS 
 - **Prova em produção** (com os textos inteiros baixados, antes do segundo ajuste): busca 203 de 208 (fora: ir-08, nv-17, nv-24, nv-27, nv-31; sinônimos ajustados depois, conferir no próximo log). IA real: 4 de 5; a quinta (ct-03) estava certa e a chave da prova é que era estreita. Custo da prova: US$ 0,04.
 - **Aprendido**: a busca muda quando o robô troca os resumos pelos textos inteiros. O número que vale é o do log de produção, não o do teste.
 - **Fim da rodada, em produção**: 61 de 62 normas lidas (Anexos VIII e IX do RCTE passaram a entrar); busca 206 de 208; IA real 5 de 5. Ainda não provado: as outras perguntas com a IA real (5 por dia).
+
+### 25/12/2026, terceira rodada (noite)
+- **Novidades**: nenhuma norma nova achada desde 24/12 nas páginas consultadas (feriado). Consultadas: Receita, eSocial, FGTS Digital, Comitê Gestor do IBS, NFS-e, Economia de Goiás e CFC. Não consultados à mão: Diário Oficial direto, SPED, INSS, CONFAZ e portal da NF-e. A Receita atualizou o calendário das notas em 24/12, com o Ato Conjunto 27/2026.
+- **Corrigido na base (estava vencido)**: calendário das notas da reforma. A base dizia locação, condomínio e plataformas em 1º/12/2026 e Simples em 1º/1/2027; agora é 1º/3/2027.
+- **Faltava na base**: NFS-e só pelo Emissor Nacional para ME e EPP do Simples, desde a competência de 1º/11/2026.
+- **Resposta pronta corrigida**: "posso obrigar a vender férias?" recebia "Sim". Agora a resposta diz que a escolha é do empregado.
+- **Assunto da noite**: FGTS Digital e casos difíceis de férias, 13º e rescisão (cerca de 35 fichas novas, 260 no total).
+- **Prova**: 29 perguntas novas (237 no total) e 3 ambíguas novas (18). No teste, busca 237 de 237. As perguntas novas foram escritas junto com as fichas, então esse número não mede pergunta nunca vista. nv-24 e nv-31 ganharam palavras nas fichas depois de falhar em produção.
+- **Limite da leitura**: as páginas foram abertas por ferramenta que devolve resumo, não o texto bruto. Artigo que virar cálculo deve ser reconferido no texto inteiro que o robô baixa.
+- **Fim da rodada, em produção**: 61 de 62 normas lidas (falta o Convênio 142); conferidor 45 de 45; todos os canais de notícia lidos; busca 237 de 237 com os textos inteiros; IA real 5 de 5 (US$ 0,02). Ainda não provado: a maior parte das perguntas com a IA real (5 por dia).
+- A mensagem nova de erro do CONFAZ foi gravada sem publicar; entra no ar na próxima publicação.

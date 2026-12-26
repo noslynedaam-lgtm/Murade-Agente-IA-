@@ -101,7 +101,6 @@ export const NORMAS: Norma[] = [
   go('rcte20', 'RCTE-GO, Anexo XX (DIFAL do Simples Nacional)', 'RCTE-GO, Anexo XX', 'goias icms difal simples nacional apuracao pagamento', 'Rcte/Anexos/ANEXO_20_DA_APURACAO_E_DO_PAGAMENTO_DO_ICMS_DIFAL_SN.htm', /\banexo (20|xx)\b/, 1.2, 3),
 ];
 for (const n of NORMAS) if (n.id === 'rcte8' || n.id === 'rcte9') n.pesada = 200 * 1024 * 1024; // "página grande demais" no servidor em 25/12/2026
-  else if (n.id === 'conv142') n.pesada = 60 * 1024 * 1024; // CONFAZ lento: passou de 90 s três vezes em 25/12/2026; no modo pesado a espera é de 5 minutos
 export const NORMA_POR_ID = new Map(NORMAS.map((n) => [n.id, n]));
 
 /** Normas citadas pelo nome/apelido na pergunta (texto já normalizado). */

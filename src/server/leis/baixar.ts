@@ -43,5 +43,5 @@ export async function baixar(url: string, o: { etag?: string; modificado?: strin
       return { estado: 'ok', corpo, tipo, etag: r.headers.get('etag') ?? undefined, modificado: r.headers.get('last-modified') ?? undefined };
     }
     return { estado: 'falhou', motivo: 'redirecionamentos demais' };
-  } catch (e) { const causa = (e as any)?.cause?.code ?? (e as any)?.cause?.message; const m = `${String((e as Error)?.message ?? e)}${causa ? ` (${String(causa).slice(0, 60)})` : ''}`; return { estado: 'falhou', motivo: /abort|timeout/i.test(m) ? 'o site demorou demais' : m.slice(0, 120) }; }
+  } catch (e) { const causa = (e as any)?.cause?.code ?? (e as any)?.cause?.message; const m = `${String((e as Error)?.message ?? e)}${causa ? ` (${String(causa).slice(0, 60)})` : ''}`; return { estado: 'falhou', motivo: /CONNECT_TIMEOUT|ETIMEDOUT/i.test(m) ? 'o site não aceitou a conexão do servidor' : /abort|timeout/i.test(m) ? 'o site demorou demais' : m.slice(0, 120) }; }
 }
